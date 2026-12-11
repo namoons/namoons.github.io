@@ -116,7 +116,7 @@
 
   function armDown() {
     return [
-      path("M68 174 C61 192 59 210 58 226", P.blazerHi, null, 27),
+      path("M68 174 C61 192 59 210 58 226", null, P.blazerHi, 27),
       circ(57, 228, 11, P.skin)
     ];
   }
@@ -126,12 +126,13 @@
     var a = [];
     if (key === "cheers") {
       /* 오른팔 번쩍, 맥주잔 */
-      a.push(path("M168 168 C182 156 190 144 192 132", P.blazerHi, null, 30));
-      a.push(circ(193, 128, 12, P.skin));
-      a.push(rect(176, 84, 34, 42, 5, P.gold, P.goldDark, 2.5));
-      a.push(path("M210 92 C219 92 219 112 210 112", null, P.goldDark, 5));
-      a.push(rect(176, 78, 34, 12, 6, "#FFFFFF", P.goldDark, 2));
-      a.push(rect(176, 98, 34, 7, 0, "#F2B32B"));
+      a.push(path("M168 168 C182 154 192 136 196 120", null, P.blazerHi, 30));
+      a.push(path("M190 134 C193 128 195 124 196 119", null, P.shirt, 25));
+      a.push(circ(197, 113, 12, P.skin));
+      a.push(rect(180, 70, 34, 42, 5, P.gold, P.goldDark, 2.5));
+      a.push(path("M214 78 C223 78 223 98 214 98", null, P.goldDark, 5));
+      a.push(rect(180, 64, 34, 12, 6, "#FFFFFF", P.goldDark, 2));
+      a.push(rect(180, 84, 34, 7, 0, "#F2B32B"));
       a.push(star(56, 52, 11, P.brand));
       a.push(star(198, 50, 8, P.mint));
       a.push(star(64, 104, 6, P.mint));
@@ -140,7 +141,7 @@
     }
     if (key === "happy") {
       /* 오른팔로 커피 들고 있음 */
-      a.push(path("M168 166 C170 182 166 194 158 200", P.blazerHi, null, 27));
+      a.push(path("M168 166 C170 182 166 194 158 200", null, P.blazerHi, 27));
       a.push(circ(155, 204, 11, P.skin));
       a.push(rect(150, 178, 26, 28, 4, P.shirt, P.cardLine, 2.5));
       a.push(rect(148, 172, 30, 8, 4, P.coffee));
@@ -153,7 +154,8 @@
     }
     if (key === "meh") {
       /* 손바닥 위 동전 하나 */
-      a.push(path("M168 166 C170 182 166 194 158 202", P.blazerHi, null, 27));
+      a.push(path("M168 166 C170 182 166 194 158 202", null, P.blazerHi, 27));
+      a.push(path("M162 190 C160 194 158 198 157 201", null, P.shirt, 23));
       a.push(path("M144 208 C144 196 168 196 168 208 C168 214 144 214 144 208 Z", P.skin));
       a.push(path("M144 207 C150 211 162 211 168 207", null, P.skinShade, 3));
       a.push(circ(156, 192, 11, P.gold, P.goldDark, 2.5));
@@ -163,8 +165,8 @@
     }
     if (key === "sweat") {
       /* 서류를 두 손으로 붙잡고 덜덜 */
-      a.push(path("M70 174 C75 189 82 195 88 198", P.blazerHi, null, 26));
-      a.push(path("M170 174 C165 189 158 195 152 198", P.blazerHi, null, 26));
+      a.push(path("M70 174 C75 189 82 195 88 198", null, P.blazerHi, 26));
+      a.push(path("M170 174 C165 189 158 195 152 198", null, P.blazerHi, 26));
       a.push(rect(78, 140, 84, 66, 4, P.paper, P.cardLine, 2.5));
       a.push(rect(88, 152, 64, 5, 2.5, "#C9D5EE"));
       a.push(rect(88, 165, 64, 5, 2.5, "#C9D5EE"));
@@ -181,26 +183,28 @@
       return a;
     }
     /* broke — 텅 빈 지갑을 펼쳐 들고 눈물 */
-    a.push(path("M70 174 C74 190 80 200 86 206", P.blazerHi, null, 26));
-    a.push(path("M170 174 C166 190 160 200 154 206", P.blazerHi, null, 26));
+    a.push(path("M70 174 C74 190 80 200 86 206", null, P.blazerHi, 26));
+    a.push(path("M170 174 C166 190 160 200 154 206", null, P.blazerHi, 26));
     a.push(rect(90, 184, 58, 38, 8, P.leather, P.leatherDark, 2.5));
     a.push(rect(95, 189, 48, 27, 5, P.cream));
     a.push(rect(95, 189, 48, 27, 5, null, "#E4D6BC", 1.4));
-    a.push(path("M95 203 L143 203", null, "#E8DCC6", 2));
+    /* 카드 한 장 없는 빈 칸 */
+    a.push(rect(99, 193, 22, 11, 2.5, null, "#DCCDB0", 1.6));
+    a.push(circ(130, 210, 5, "#E4D6BC"));
     a.push(rect(110, 214, 18, 5, 2.5, P.leatherLite));
     a.push(path("M92 190 C92 186 95 183 99 183 L139 183 C143 183 146 186 146 190", null, P.leatherLite, 3));
     a.push(circ(88, 208, 10, P.skin));
     a.push(circ(152, 208, 10, P.skin));
     /* 지갑에서 날아오른 좀벌레 (점선 비행 궤적) */
-    a.push(line(160, 178, 165, 170, "#C3CDE4", 2.2));
-    a.push(line(167, 176, 172, 166, "#C3CDE4", 2.2));
-    a.push(path("M172 162 C166 150 154 152 156 162 C158 170 168 170 172 162 Z", "#E1E8F6"));
-    a.push(path("M172 162 C178 150 190 152 188 162 C186 170 176 170 172 162 Z", "#EDF2FB"));
-    a.push(path("M172 168 C168 174 160 173 160 167 Z", "#E1E8F6"));
-    a.push(path("M172 168 C176 174 184 173 184 167 Z", "#EDF2FB"));
-    a.push(ell(172, 166, 2.6, 7, "#8A9AB8"));
-    a.push(path("M170 159 C167 154 164 153 162 154", null, "#8A9AB8", 1.8));
-    a.push(path("M174 159 C177 154 180 153 182 154", null, "#8A9AB8", 1.8));
+    a.push(line(160, 152, 166, 144, "#C3CDE4", 2.2));
+    a.push(line(166, 154, 172, 146, "#C3CDE4", 2.2));
+    a.push(path("M186 124 C180 112 168 114 170 124 C172 132 182 132 186 124 Z", "#E1E8F6", "#C7D4EE", 1.6));
+    a.push(path("M186 124 C192 112 204 114 202 124 C200 132 190 132 186 124 Z", "#EDF2FB", "#C7D4EE", 1.6));
+    a.push(path("M186 130 C182 136 174 135 174 129 Z", "#E1E8F6", "#C7D4EE", 1.4));
+    a.push(path("M186 130 C190 136 198 135 198 129 Z", "#EDF2FB", "#C7D4EE", 1.4));
+    a.push(ell(186, 127, 2.6, 7, "#8A9AB8"));
+    a.push(path("M184 121 C181 116 178 115 176 116", null, "#8A9AB8", 1.8));
+    a.push(path("M188 121 C191 116 194 115 196 116", null, "#8A9AB8", 1.8));
     /* 텅 빈 지갑에서 떨어지는 먼지 */
     a.push(circ(120, 226, 2.2, "#C9D5EE"));
     a.push(circ(130, 231, 1.8, "#C9D5EE"));
@@ -237,7 +241,7 @@
       a.push(line(128, 87, 144, 87, P.ink, 5));
       a.push(line(97, 72, 110, 70, P.ink, 3.2));
       a.push(line(143, 72, 130, 70, P.ink, 3.2));
-      a.push(path("M112 106 C117 110 123 110 128 106", null, P.ink, 4));
+      a.push(path("M111 111 C117 106 124 106 129 111", null, P.ink, 4));
       return a;
     }
     if (key === "sweat") {
