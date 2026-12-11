@@ -12,6 +12,30 @@
   var isDemo = true;
   var applying = false;
 
+  /* ---------------- 직장인 캐릭터 리액션 (mood.js) ---------------- */
+  function moodHtml(m) {
+    return (window.MyeongseMood && m) ? window.MyeongseMood.markup(m.k, m.q) : "";
+  }
+  /* 피부양자 판정 → 5단계 표정 (탈락=거지꼴, 경계=위기, 유지=무난/환호) */
+  function dependentMood(j, premiumTotal, potentialTotal, propLimit) {
+    if (j.status === "lose")
+      return { k: "broke", q: "피부양자 탈락… 이제 매달 " + won(premiumTotal) + "이 그냥 나갑니다ㅠ" };
+    if (j.tone === "border")
+      return { k: "sweat", q: "경계선! 한 끗만 넘으면 매달 " + won(potentialTotal) + "이 시작됩니다" };
+    var ri = j.incomeTotal / 20000000;
+    var rp = propLimit > 0 ? j.propertyTotal / propLimit : 0;
+    if (Math.max(ri, rp) <= 0.5)
+      return { k: "cheers", q: "여유 만만! 올해도 건보료 0원으로 버팁니다" };
+    return { k: "happy", q: "지금은 안전합니다. 요건 유지 중!" };
+  }
+  /* 보수 외 소득 추가 보험료 → 5단계 표정 */
+  function sideMood(r) {
+    if (r.excess <= 0) return { k: "happy", q: "추가 보험료 0원! 이 정도면 무난합니다" };
+    if (r.total >= 100000) return { k: "broke", q: "매달 " + won(r.total) + " 추가… 부수입이 독이 됐습니다ㅠ" };
+    if (r.total >= 30000) return { k: "sweat", q: "매달 " + won(r.total) + " 더 나갑니다. 거지꼴 직전!" };
+    return { k: "meh", q: "매달 " + won(r.total) + "… 커피 한 잔 값이네요" };
+  }
+
   /* ---------------- 입력 도우미 ---------------- */
   function digits(v) { return String(v == null ? "" : v).replace(/[^\d]/g, ""); }
   function numOf(id) {
@@ -264,6 +288,7 @@
       line = "지금은 부양요건·소득요건·재산요건을 모두 충족합니다. 탈락하면 월 <b>" + won(out.potential.total) + "</b>이 나갑니다.";
     }
     var propLimit = j.relation === "sibling" ? 180000000 : (j.propertyTotal > 540000000 ? 900000000 : 540000000);
+    var mood = dependentMood(j, out.premium.total, out.potential.total, propLimit);
     var gauges = gauge("소득 (연)", j.incomeTotal, 20000000, "기준 2,000만원 · 초과하면 탈락") +
       gauge("재산세 과표", j.propertyTotal, propLimit,
         j.relation === "sibling" ? "형제자매 기준 1.8억원" : "기본 5.4억원 · 소득 1,000만원 초과 시 9억원");
@@ -274,6 +299,7 @@
       "· 재산세 과표 " + won(j.propertyTotal) + " / 기준 " + manwon(propLimit),
       lose ? "· 탈락 시 월 " + won(out.premium.total) + " (연 " + won(out.premium.total * 12) + ")"
            : "· 탈락 시 예상 월 " + won(out.potential.total),
+      "· 김명세 대리: " + mood.q,
       "직접 계산: https://myeongse.kr/health/"
     ].join("\n");
 
@@ -284,6 +310,7 @@
       '<div class="verdict-head"><span class="verdict-pill">피부양자 판정</span><span class="verdict-stamp">2027년 기준</span></div>' +
       '<p class="verdict-label">' + label + "</p>" +
       '<p class="verdict-amount ' + amountCls + '">' + amountText + (lose ? "" : "") + "</p>" +
+      moodHtml(mood) +
       '<p class="verdict-line">' + line + "</p>" +
       gauges +
       '<div class="verdict-actions">' + copyButton() + "</div></div>";
@@ -343,11 +370,13 @@
   function renderSide(out) {
     var annual = manOf("sideAnnual");
     var r = HealthCalc.sideIncome({ annual: annual, year: 2027 });
+    var mood = sideMood(r);
     lastSummary = annual <= 0 ? "" : [
       "[명세] 보수 외 소득 추가 보험료",
       "· 연 보수 외 소득 " + won(annual),
       r.excess > 0 ? "· 2,000만원 초과분 " + won(r.excess) + " → 월 추가 " + won(r.total) + " (연 " + won(r.total * 12) + ")"
                    : "· 2,000만원 이하로 추가 보험료 없음",
+      "· 김명세 대리: " + mood.q,
       "직접 계산: https://myeongse.kr/health/"
     ].join("\n");
     var html = '<div class="result-card">' +
@@ -362,6 +391,7 @@
         '<div class="verdict-head"><span class="verdict-pill">추가 보험료</span><span class="verdict-stamp">2027년 기준</span></div>' +
         '<p class="verdict-label">보수 외 소득 기준</p>' +
         '<p class="verdict-amount pos">추가 없음</p>' +
+        moodHtml(mood) +
         '<p class="verdict-line">연 보수 외 소득 <b>' + manwon(annual) + "</b>은 기준 2,000만원 이하입니다.</p>" +
         gauge("보수 외 소득 (연)", annual, r.threshold, "기준 " + manwon(r.threshold) + " · 초과분에만 보험료") +
         '<div class="verdict-actions">' + copyButton() + "</div></div>" +
@@ -371,6 +401,7 @@
       '<div class="verdict-head"><span class="verdict-pill">추가 보험료</span><span class="verdict-stamp">2027년 기준</span></div>' +
       '<p class="verdict-label">매달 더해지는 금액</p>' +
       '<p class="verdict-amount neg">' + won(r.total) + "</p>" +
+      moodHtml(mood) +
       '<p class="verdict-line">연 보수 외 소득 <b>' + manwon(annual) + "</b> 중 기준 2,000만원 초과분 <b>" + won(r.excess) +
       "</b>에 소득월액보험료가 붙습니다 (연 " + won(r.total * 12) + ").</p>" +
       gauge("보수 외 소득 (연)", annual, r.threshold, "기준 " + manwon(r.threshold) + " · 초과분에만 보험료") +

@@ -197,6 +197,48 @@
     };
   }
 
+  /* ---------------- 직장인 캐릭터 리액션 (mood.js) ---------------- */
+  function moodHtml(m) {
+    return (window.MyeongseMood && m) ? window.MyeongseMood.markup(m.k, m.q) : "";
+  }
+  /* 퇴직금 실수령액 → 5단계 표정 */
+  function severanceMood(s) {
+    if (!s.eligible) {
+      if (!s.wageOk) return { k: "meh", q: "임금을 넣어야 퇴직금이 나옵니다. 지금은 0원!" };
+      return { k: "broke", q: "퇴직금 지급 대상이 아닙니다… 내 돈은 어디로?" };
+    }
+    var n = s.net;
+    if (n >= 20000000) return { k: "cheers", q: "실수령 " + won(n) + "! 이 정도면 한턱 크게 내야겠는데요!" };
+    if (n >= 5000000) return { k: "happy", q: "실수령 " + won(n) + ". 나쁘지 않아, 소소하게 챙겼다!" };
+    if (n >= 1000000) return { k: "meh", q: "에게~~ 겨우 " + won(n) + "… 근속에 비해 쥐꾸리네요!" };
+    return { k: "sweat", q: "실수령 " + won(n) + "… 이게 퇴직금인가 싶습니다ㅠ" };
+  }
+  /* 실업급여 총액 → 5단계 표정 */
+  function unemploymentMood(u) {
+    if (!u.wageOk) return { k: "meh", q: "임금을 넣어야 급여액이 나옵니다. 일단 보류!" };
+    if (!u.reasonOk) return { k: "broke", q: "자발적 퇴사는 원칙적으로 수급 제한… 사정이 있으면 인정될 수 있어요" };
+    if (!u.daysOk) return { k: "broke", q: "피보험 180일 미달… 다음엔 채워서 나가야 합니다ㅠ" };
+    var t = u.total;
+    if (t >= 10000000) return { k: "cheers", q: "총 " + won(t) + "! 당분간은 든든합니다. 새 출발 응원해요!" };
+    if (t >= 4000000) return { k: "happy", q: "총 " + won(t) + ". 나쁘지 않아, 숨 돌릴 만합니다!" };
+    if (t >= 1500000) return { k: "meh", q: "총 " + won(t) + "… 월세 내면 끝이네요!" };
+    return { k: "sweat", q: "총 " + won(t) + "… 거지꼴 직전, 새 일자리부터 찾아요!" };
+  }
+  /* IRP 절세액 → 5단계 표정 */
+  function irpMood(i) {
+    if (i.saving <= 0) return { k: "meh", q: "퇴직소득세가 0원… IRP로 옮겨도 절세는 없습니다." };
+    if (i.saving >= 1000000) return { k: "cheers", q: "세금 " + won(i.saving) + "이 사라졌습니다! IRP 대박!" };
+    if (i.saving >= 300000) return { k: "happy", q: won(i.saving) + " 절세. 나쁘지 않은 선택입니다!" };
+    return { k: "meh", q: "절세 " + won(i.saving) + "… 커피 몇 잔 값이네요!" };
+  }
+  /* 연차수당 → 5단계 표정 */
+  function leaveMood(l) {
+    if (!l.unusedDays || l.pay <= 0) return { k: "broke", q: "미사용 연차 0일… 돈은 0원, 대신 푹 쉬셨죠?" };
+    if (l.pay >= 3000000) return { k: "cheers", q: won(l.pay) + "! 연차 안 쓴 게 이렇게 돈이 됩니다!" };
+    if (l.pay >= 1000000) return { k: "happy", q: won(l.pay) + ". 나쁘지 않아, 소소하게 챙겼다!" };
+    return { k: "meh", q: "에게~~ 겨우 " + won(l.pay) + ". 그냥 쉴 걸 그랬나?" };
+  }
+
   function renderSeverance(s) {
     var title = "퇴직금·퇴직소득세";
     if (!s.hireDate || !s.lastWorkDate || s.errors.length) {
@@ -229,6 +271,7 @@
       }
     }
 
+    var mood = severanceMood(s);
     var rows = [
       ["재직일수", nf.format(s.serviceDays) + "일", dateText(s.hireDate) + " → " + dateText(s.lastWorkDate) + " (다음 날 퇴직)"],
       ["근속연수", s.serviceYears + "년", "1년 미만 월수는 1년으로 올림"],
@@ -267,6 +310,7 @@
       "· 퇴직금(세전): " + won(s.pay),
       s.eligible ? "· 세금 " + won(s.tax.total) + " → 실수령 " + won(s.net) + " (실효세율 " + pct(s.tax.effectiveRate, 2) + ")" : "· " + sub,
       "· 근속 " + s.tax.years + "년 기준 · 지급일 " + dateText(s.lastWorkDate),
+      "· 김명세 대리: " + mood.q,
       "직접 계산: https://myeongse.kr/retire/"
     ].join("\n");
 
@@ -277,6 +321,7 @@
       '<div class="verdict-head"><span class="verdict-pill">퇴직금 판정</span><span class="verdict-stamp">세금까지 반영</span></div>' +
       '<p class="verdict-label">' + (s.eligible ? "세후 실수령액" : "지급 여부") + "</p>" +
       '<p class="verdict-amount ' + (s.eligible ? "pos" : "neg") + '">' + (s.eligible ? won(s.net) : "지급 대상 아님") + "</p>" +
+      moodHtml(mood) +
       '<p class="verdict-line">' + (s.eligible
         ? "퇴직금 <b>" + won(s.pay) + "</b>에서 퇴직소득세·지방소득세 <b>" + won(s.tax.total) + "</b>을 빼면 실수령 <b class=\"is-good\">" + won(s.net) + "</b>입니다."
         : sub) + "</p>" +
@@ -353,12 +398,14 @@
       ["총 예상 수령액", won(u.total), "1일 × " + u.benefitDays + "일", "sum"]
     ];
 
+    var mood = unemploymentMood(u);
     lastSummary = [
       "[명세] 실업급여(구직급여)",
       "· 이직일 " + dateText(u.retirementDate) + " · " + u.year + "년 기준",
       u.eligible ? "· 1일 " + won(u.daily) + " × " + u.benefitDays + "일 = 총 " + won(u.total)
                  : "· " + headline,
       u.eligible ? "· 월 환산 약 " + won(u.monthlyEquivalent) + " · 7일 대기 후 지급" : "· 고용센터 최종 판정 필요",
+      "· 김명세 대리: " + mood.q,
       "직접 계산: https://myeongse.kr/retire/"
     ].join("\n");
 
@@ -369,6 +416,7 @@
       '<div class="verdict-head"><span class="verdict-pill">실업급여 판정</span><span class="verdict-stamp">' + u.year + "년 기준</span></div>" +
       '<p class="verdict-label">' + (u.eligible ? "총 예상 수령액" : "수급 자격") + "</p>" +
       '<p class="verdict-amount ' + (u.eligible ? "" : "neg") + '">' + (u.eligible ? won(u.total) : headline) + "</p>" +
+      moodHtml(mood) +
       '<p class="verdict-line">' + (u.eligible
         ? "1일 <b>" + won(u.daily) + "</b> × 소정급여일수 <b>" + u.benefitDays + "</b>일 · 월 환산 약 <b>" + won(u.monthlyEquivalent) + "</b>"
         : sub) + "</p>" +
@@ -420,12 +468,14 @@
       ["절감액", signedWon(i.saving), "일시금 대비", "sum"]
     ];
 
+    var mood = irpMood(i);
     lastSummary = [
       "[명세] IRP 연금 vs 일시금",
       "· 퇴직금 " + won(i.severancePay) + " (근속 " + i.serviceYears + "년)",
       "· 일시금 세금 " + won(i.lump.total) + " → IRP 연금 세금 " + won(i.pension.total),
       "· 절감액 " + signedWon(i.saving) + " (" + i.payoutYears + "년 수령 기준)",
       "· 연 수령액 " + won(i.pension.annualPay) + " · 연 세금 약 " + won(i.pension.annualTotal),
+      "· 김명세 대리: " + mood.q,
       "직접 계산: https://myeongse.kr/retire/"
     ].join("\n");
 
@@ -436,6 +486,7 @@
       '<div class="verdict-head"><span class="verdict-pill">IRP 절세 판정</span><span class="verdict-stamp">' + i.payoutYears + "년 수령</span></div>" +
       '<p class="verdict-label">일시금 대비 절감액</p>' +
       '<p class="verdict-amount pos">' + (i.saving > 0 ? signedWon(i.saving) : won(0)) + "</p>" +
+      moodHtml(mood) +
       '<p class="verdict-line">' + (i.saving > 0
         ? "일시금으로 받으면 세금 <b>" + won(i.lump.total) + "</b>, IRP 연금으로 받으면 <b class=\"is-good\">" + won(i.pension.total) + "</b>입니다."
         : "퇴직소득세가 0원이라 IRP 연금수령의 절세 효과도 없습니다.") + "</p>" +
@@ -482,11 +533,13 @@
       ["미사용 연차", l.unusedDays + "일", ""],
       ["연차수당", won(l.pay), "1일 통상임금 × 미사용 일수", "sum"]
     ];
+    var mood = leaveMood(l);
     lastSummary = [
       "[명세] 미사용 연차수당",
       "· 연차수당: " + won(l.pay),
       "· 1일 통상임금 " + won(l.dailyOrdinary) + " × " + l.unusedDays + "일",
       "· 월 통상임금 " + won(l.monthlyOrdinary) + " · 주 " + l.weeklyHours + "시간",
+      "· 김명세 대리: " + mood.q,
       "직접 계산: https://myeongse.kr/retire/"
     ].join("\n");
 
@@ -497,6 +550,7 @@
       '<div class="verdict-head"><span class="verdict-pill">연차수당 판정</span><span class="verdict-stamp">2026년 기준</span></div>' +
       '<p class="verdict-label">받을 연차수당</p>' +
       '<p class="verdict-amount">' + headline + "</p>" +
+      moodHtml(mood) +
       '<p class="verdict-line">월 통상임금 <b>' + won(l.monthlyOrdinary) + "</b> 기준 · 퇴직금과 별도로 받는 돈</p>" +
       '<div class="verdict-actions">' + copyButton() + "</div></div>" +
       '<p class="result-sub">' + sub + "</p>" +

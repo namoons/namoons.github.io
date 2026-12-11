@@ -289,6 +289,27 @@ body {
   margin-top: 14px; padding-top: 11px; border-top: 1px dashed #e2e8f5;
   font-size: 10.5px; font-weight: 600; color: #8994a8;
 }
+/* 히어로 목업 카드 속 캐릭터 한 줄 */
+.hr-mood {
+  display: flex; align-items: center; gap: 4px;
+  margin-top: 12px; padding: 5px 10px 5px 4px;
+  border-radius: 14px; background: linear-gradient(120deg, #eef5ff, #f7fbff);
+  border: 1px solid #e4ecfb;
+}
+.hr-mood-fig { flex: 0 0 auto; width: 50px; height: 50px; margin: -9px 0 -8px 0; }
+.hr-mood-fig svg { display: block; width: 100%; height: 100%; }
+.hr-mood-say { margin: 0; font-size: 11.4px; font-weight: 800; line-height: 1.45; color: #1b2b45; letter-spacing: -.01em; }
+.hr-mood-say b { color: var(--brand); font-weight: 800; }
+.hr-mood-say { flex: 1 1 auto; min-width: 0; }
+.hr-mood-tag {
+  flex: 0 0 auto; font-size: 10px; font-weight: 800; color: #fff;
+  background: #00a87c; padding: 3px 8px; border-radius: 999px; letter-spacing: .01em;
+}
+@media (max-width: 420px) {
+  .hr-mood-tag { display: none; }
+  .hr-mood-say { font-size: 11px; }
+}
+
 .hero-float {
   position: absolute; z-index: 2; display: inline-flex; align-items: center; gap: 6px;
   padding: 8px 12px; border-radius: 12px; font-size: 11.5px; font-weight: 800;
@@ -663,6 +684,42 @@ body.single-mode .pair-grid { grid-template-columns: 1fr; }
 .vbar-val { font-weight: 800; font-variant-numeric: tabular-nums; color: #22314e; white-space: nowrap; }
 .vbar-row.is-best .vbar-name { color: var(--green); }
 .verdict-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 15px; }
+
+/* 직장인 캐릭터 “김명세 대리” 리액션 */
+.mood {
+  display: flex; align-items: flex-end; gap: 6px;
+  margin: 12px 0 2px;
+}
+.mood-fig { flex: 0 0 auto; width: 88px; height: 88px; margin: 0 0 -10px -6px; }
+.mood-fig svg { display: block; width: 100%; height: 100%; }
+.mood-say {
+  position: relative; flex: 1 1 auto; min-width: 0;
+  margin: 0 0 8px 4px; padding: 7px 11px 8px;
+  border-radius: 12px; border: 1px solid #e2e8f6;
+  background: #fff;
+  box-shadow: 0 10px 20px -18px rgba(23, 42, 84, .8);
+}
+.mood-say::before {
+  content: ""; position: absolute; left: -5px; bottom: 13px;
+  width: 9px; height: 9px; background: #fff;
+  border-left: 1px solid #e2e8f6; border-bottom: 1px solid #e2e8f6;
+  transform: rotate(45deg); border-bottom-left-radius: 2px;
+}
+.mood-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.mood-tag { font-size: 10.5px; font-weight: 700; color: #7a87a0; letter-spacing: .01em; white-space: nowrap; }
+.mood-tag b { margin-left: 4px; font-weight: 800; color: var(--mood, #2f5bff); }
+.mood-scale { display: inline-flex; align-items: flex-end; gap: 2px; flex: 0 0 auto; }
+.mood-scale i { display: block; width: 3px; height: 9px; border-radius: 2px; background: #e3e9f6; }
+.mood-scale i.on { background: var(--mood, #2f5bff); }
+.mood-quote {
+  margin: 2px 0 0; font-size: 13px; font-weight: 800; line-height: 1.45;
+  color: #1b2b45; letter-spacing: -.012em;
+}
+@media (max-width: 560px) {
+  .mood-fig { width: 76px; height: 76px; margin-left: -8px; }
+  .mood-quote { font-size: 12.4px; line-height: 1.42; }
+  .mood-say { padding: 6px 10px 7px; margin-bottom: 7px; }
+}
 .btn-copy {
   display: inline-flex; align-items: center; justify-content: center; gap: 7px;
   border: 0; border-radius: 12px; padding: 10px 14px; cursor: pointer;

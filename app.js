@@ -12,6 +12,30 @@
   var isDemo = true;        // 첫 진입은 예시 데이터 상태
   var applying = false;     // 예시·초기화로 값을 넣는 중에는 '사용자 수정'으로 보지 않음
 
+  /* ---------------- 직장인 캐릭터 리액션 (mood.js) ---------------- */
+  function moodHtml(m) {
+    return (window.MyeongseMood && m) ? window.MyeongseMood.markup(m.k, m.q) : "";
+  }
+  /* 환급액(연, 소득세 기준) → 5단계 표정. 배분 최적화로 더 아낀 금액(diff)은 한 단계 끌어올립니다. */
+  function refundMood(refund, diff, prepaid) {
+    if (prepaid <= 0) {
+      if (diff >= 300000) return { k: "happy", q: "배분만 바꿔도 " + won(diff) + " 아꼈습니다. 이 정도면 잘 챙긴 편!" };
+      return { k: "meh", q: "기납부세액을 넣으면 환급액까지 나옵니다. 지금은 세금만 보이는 중!" };
+    }
+    var up = diff >= 300000 && refund > 0;
+    if (refund >= 1000000 || (up && refund >= 300000))
+      return { k: "cheers", q: "Cheers! 이 정도면 오늘 치킨에 맥주 각!" };
+    if (refund >= 300000)
+      return { k: "happy", q: "나쁘지 않아. 소소하게 챙겼다!" };
+    if (refund > 0)
+      return { k: "meh", q: "에게~~ 겨우 " + won(refund) + "… 커피 몇 잔 값이네!" };
+    if (refund === 0)
+      return { k: "meh", q: "딱 맞았네. 한 푼도 안 돌려받고, 한 푼도 안 냅니다!" };
+    if (-refund <= 300000)
+      return { k: "sweat", q: "추가 납부 " + won(-refund) + ". 거지꼴 직전, 한 끗 차이!" };
+    return { k: "broke", q: "거지꼴 확정… " + won(-refund) + "이 월급에서 빠져나갑니다ㅠ" };
+  }
+
   /* ---------------- 입력 도우미 ---------------- */
   function digits(v) {
     return String(v == null ? "" : v).replace(/[^\d]/g, "");
@@ -609,10 +633,12 @@
     }
 
     var local = (opt.total.refund >= 0 ? "+" : "−") + won(Math.abs(Math.floor(opt.total.refund * 1.1)));
+    var mood = refundMood(opt.total.refund, diff, opt.total.prepaid);
     return '<div class="verdict">' +
       '<div class="verdict-head"><span class="verdict-pill">최적 분할 판정</span><span class="verdict-stamp">2026년 귀속</span></div>' +
       '<p class="verdict-label">' + line.sub + "</p>" +
       '<p class="verdict-amount ' + line.cls + '">' + line.big + "</p>" +
+      moodHtml(mood) +
       '<p class="verdict-line">' + sentence + "</p>" +
       '<p class="verdict-meta"><span>지방소득세 포함 <b>' + local + "</b></span><span>결정세액 합계 <b>" + won(opt.total.determinedTax) + "</b></span></p>" +
       '<div class="verdict-bars">' + scenarioBars(out) + "</div>" +
@@ -622,6 +648,8 @@
   function coupleSummary(out) {
     var opt = out.optimal, h = out.household, rows = [];
     var line = refundLine(opt.total);
+    var diff0 = opt.total.refund - out.bestSingle.total.refund;
+    var mm = refundMood(opt.total.refund, diff0, opt.total.prepaid);
     rows.push("[명세] 2026년 귀속 연말정산 — 맞벌이 최적 분할");
     rows.push("· " + line.sub + ": " + line.big);
     rows.push("· 지방소득세 포함: " + (opt.total.refund >= 0 ? "+" : "−") + won(Math.abs(Math.floor(opt.total.refund * 1.1))));
@@ -630,6 +658,7 @@
     var diff = opt.total.refund - out.bestSingle.total.refund;
     if (opt.total.prepaid > 0 && diff > 0) rows.push("· 한쪽에 몰아줄 때보다 " + won(diff) + " 더 환급");
     rows.push("· 결정세액 합계 " + won(opt.total.determinedTax));
+    rows.push("· 김명세 대리: " + mm.q);
     rows.push("직접 계산: https://myeongse.kr/");
     return rows.join("\n");
   }
@@ -675,6 +704,7 @@
     var line = refundLine(out.scenario.total);
     var t = out.scenario.total;
     var local = (t.refund >= 0 ? "+" : "−") + won(Math.abs(Math.floor(t.refund * 1.1)));
+    var mood = refundMood(t.refund, 0, t.prepaid);
 
     lastSummary = [
       "[명세] 2026년 귀속 연말정산 — 1인·외벌이",
@@ -682,6 +712,7 @@
       "· 지방소득세 포함: " + local,
       "· 총급여 " + manwon(p.gross) + " · 결정세액 " + won(p.determinedTax),
       "· 적용 공제: " + singlePlan(out).slice(0, 4).map(plain).join(" / "),
+      "· 김명세 대리: " + mood.q,
       "직접 계산: https://myeongse.kr/"
     ].join("\n");
 
@@ -692,6 +723,7 @@
       '<div class="verdict-head"><span class="verdict-pill">환급 진단</span><span class="verdict-stamp">1인·외벌이</span></div>' +
       '<p class="verdict-label">' + line.sub + "</p>" +
       '<p class="verdict-amount ' + line.cls + '">' + line.big + "</p>" +
+      moodHtml(mood) +
       '<p class="verdict-meta"><span>지방소득세 포함 <b>' + local + "</b></span><span>결정세액 <b>" + won(p.determinedTax) + "</b></span></p>" +
       '<div class="verdict-actions">' + copyButton() + "</div></div>" +
       '<div class="plan" style="margin-top:14px"><h3>적용된 공제</h3><ul>' +

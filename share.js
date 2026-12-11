@@ -128,7 +128,8 @@
       sentence: txt(pick(".verdict-line", root)),
       meta: [],
       bars: [],
-      kind: "none"
+      kind: "none",
+      mood: null
     };
     if (amountEl) {
       var cl = amountEl.className || "";
@@ -189,6 +190,20 @@
         data.legend = [];
         for (var L = 0; L < legend.length; L++) data.legend.push(txt(legend[L]));
       }
+    }
+
+    /* 직장인 캐릭터 리액션 (mood.js) */
+    var moodEl = pick(".mood", root);
+    if (moodEl) {
+      var tagEl = pick(".mood-tag", moodEl);
+      var nameEl = tagEl ? tagEl.querySelector("b") : null;
+      var nameTxt = nameEl ? txt(nameEl) : "";
+      var whoTxt = tagEl ? txt(tagEl).replace(nameTxt, "").trim() : "";
+      data.mood = {
+        key: moodEl.getAttribute("data-mood") || "meh",
+        label: (whoTxt || "김명세 대리") + (nameTxt ? " · " + nameTxt : ""),
+        quote: txt(pick(".mood-quote", moodEl))
+      };
     }
 
     return data;
@@ -327,6 +342,46 @@
   }
 
 
+  /* 오른쪽 열: 캐릭터 + 등급 칩 + 대사 (흰 카드 안) */
+  function drawMoodColumn(ctx, mood, x, y, w, h) {
+    var Mood = window.MyeongseMood;
+    var meta = Mood.tier(mood.key);
+    var fig = Math.min(w - 30, 176);
+    var mid = x + w / 2;
+
+    /* 구분선 */
+    ctx.save();
+    ctx.strokeStyle = "#eef2fb";
+    ctx.lineWidth = 2;
+    ctx.beginPath();
+    ctx.moveTo(x - 12, y + 8);
+    ctx.lineTo(x - 12, y + h - 8);
+    ctx.stroke();
+    ctx.restore();
+
+    Mood.draw(ctx, mood.key, mid - fig / 2, y, fig);
+
+    /* 등급 칩 */
+    font(ctx, 16, 800);
+    var label = mood.label || ("김명세 대리 · " + meta.name);
+    var pw = Math.min(w - 8, ctx.measureText(label).width + 34);
+    var chipY = y + fig + 16;
+    roundRect(ctx, mid - pw / 2, chipY, pw, 32, 16);
+    ctx.fillStyle = meta.color;
+    ctx.fill();
+    tracking(ctx, 0);
+    text(ctx, label, mid, chipY + 21.5, 16, 800, "#ffffff", "center");
+
+    /* 대사 */
+    if (mood.quote) {
+      font(ctx, 17, 700);
+      var ql = wrap(ctx, mood.quote, w - 6, 4);
+      ql.forEach(function (ln, i) {
+        text(ctx, ln, mid, chipY + 58 + i * 25, 17, 700, "#33415c", "center");
+      });
+    }
+  }
+
   /* ---------------- 카드 렌더링 ---------------- */
   function render(canvas, data) {
     var ctx = canvas.getContext("2d");
@@ -367,6 +422,11 @@
     var x0 = cx + 42;
     var x1 = cx + cw - 42;
     var innerW = x1 - x0;
+    /* 캐릭터가 있으면 오른쪽 열(232px)을 내어 주고 본문 폭을 줄입니다 */
+    var mood = (data.mood && window.MyeongseMood) ? data.mood : null;
+    var moodW = mood ? 232 : 0;
+    var contentW = innerW - moodW;
+    var right = x0 + contentW;
 
     var fy = cy + chh - 46;              // 푸터 기준선
     var dividerY = fy - 30;
@@ -388,7 +448,7 @@
         ctx.fillStyle = pg;
         ctx.fill();
         text(ctx, data.pill, x0 + pw / 2, y + 23.4, 18, 800, "#ffffff", "center");
-        if (data.stamp) text(ctx, data.stamp, x1, y + 22.4, 17, 600, COLORS.muted, "right");
+        if (data.stamp) text(ctx, data.stamp, right, y + 22.4, 17, 600, COLORS.muted, "right");
       }
     });
 
@@ -407,7 +467,7 @@
       : data.tone === "bad" ? COLORS.red
       : data.tone === "warn" ? COLORS.amber : COLORS.ink;
     tracking(ctx, -2);
-    var size = fitSize(ctx, amount, innerW - (suffix ? 60 : 0), 74, 850, 40);
+    var size = fitSize(ctx, amount, contentW - (suffix ? 60 : 0), 74, 850, 40);
     var amountH = Math.round(size * 0.84);
     blocks.push({
       h: amountH, gap: data.label ? 8 : 14,
@@ -430,7 +490,7 @@
     if (data.sentence) {
       var sSize = 24;
       font(ctx, sSize, 500);
-      var lines = wrap(ctx, data.sentence, innerW, 3);
+      var lines = wrap(ctx, data.sentence, contentW, 3);
       blocks.push({
         h: lines.length * 37, gap: 16,
         draw: function (y) {
@@ -453,13 +513,13 @@
             rows.forEach(function (r, i) {
               var ry = y + i * rowH;
               text(ctx, r.name, x0, ry + 18, 19, 700, "#46536c");
-              var vSize = fitSize(ctx, r.value, innerW * 0.62, 18, 700, 11);
-              text(ctx, r.value, x1, ry + 18, vSize, 700, COLORS.ink2, "right");
-              roundRect(ctx, x0, ry + 30, innerW, 12, 6);
+              var vSize = fitSize(ctx, r.value, contentW * 0.62, 18, 700, 11);
+              text(ctx, r.value, right, ry + 18, vSize, 700, COLORS.ink2, "right");
+              roundRect(ctx, x0, ry + 30, contentW, 12, 6);
               ctx.fillStyle = "#e8eefc";
               ctx.fill();
-              var gw = Math.max(3, Math.round(innerW * (r.pct / 100)));
-              var gf = ctx.createLinearGradient(x0, 0, x0 + innerW, 0);
+              var gw = Math.max(3, Math.round(contentW * (r.pct / 100)));
+              var gf = ctx.createLinearGradient(x0, 0, x0 + contentW, 0);
               if (r.neg) { gf.addColorStop(0, "#ff8a8e"); gf.addColorStop(1, "#e5484d"); }
               else if (r.warn) { gf.addColorStop(0, "#ffc46b"); gf.addColorStop(1, "#f59e0b"); }
               else { gf.addColorStop(0, "#7f9dff"); gf.addColorStop(1, COLORS.brand); }
@@ -471,7 +531,7 @@
           }
           var nameW = 168;
           var trackX = x0 + nameW + 14;
-          var trackW = innerW - nameW - 14 - 178;
+          var trackW = contentW - nameW - 14 - 178;
           rows.forEach(function (r, i) {
             var ry = y + i * rowH + 16;
             text(ctx, r.name, x0, ry, 19, 700, r.best ? COLORS.green : "#4a5670");
@@ -487,7 +547,7 @@
             roundRect(ctx, trackX, ry - 14, w, 14, 7);
             ctx.fillStyle = fg;
             ctx.fill();
-            text(ctx, r.value, x1, ry, 19, 800, COLORS.ink2, "right");
+            text(ctx, r.value, right, ry, 19, 800, COLORS.ink2, "right");
           });
         }
       });
@@ -498,7 +558,7 @@
           var stackH = 18;
           var sx = x0;
           data.stack.forEach(function (seg) {
-            var sw = Math.max(2, (innerW * seg.pct) / 100);
+            var sw = Math.max(2, (contentW * seg.pct) / 100);
             var sg = ctx.createLinearGradient(sx, 0, sx + sw, 0);
             if (seg.kind === "tax") { sg.addColorStop(0, "#ffd166"); sg.addColorStop(1, "#f59e0b"); }
             else { sg.addColorStop(0, "#3ee0b0"); sg.addColorStop(1, "#00a87d"); }
@@ -526,6 +586,14 @@
       b.draw(Math.round(y));
       y += b.h;
     });
+
+    /* 오른쪽 열 — 김명세 대리 표정 + 한 줄 대사 */
+    if (mood) {
+      var colW = innerW - contentW - 22;
+      var colH = Math.min(176 + 16 + 32 + 58 + 75, contentBottom - contentTop - 20);
+      var colTop = contentTop + Math.max(6, ((contentBottom - contentTop) - colH) / 2);
+      drawMoodColumn(ctx, mood, x0 + contentW + 22, colTop, colW, contentBottom - contentTop - 20);
+    }
 
     /* 보조 수치 — 카드 하단에 고정 */
     if (data.meta.length) {

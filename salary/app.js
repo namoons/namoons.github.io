@@ -11,6 +11,28 @@
   var isDemo = true;
   var applying = false;
 
+  /* ---------------- 직장인 캐릭터 리액션 (mood.js) ---------------- */
+  function moodHtml(m) {
+    return (window.MyeongseMood && m) ? window.MyeongseMood.markup(m.k, m.q) : "";
+  }
+  /* 2026→2027 월 실수령 변화폭 → 5단계 표정 */
+  function compareMood(delta) {
+    if (delta >= 100000) return { k: "cheers", q: "2027년엔 월 " + won(delta) + "이 더 들어옵니다. 소득세가 줄었네요!" };
+    if (delta > 0) return { k: "happy", q: "2027년이 월 " + won(delta) + " 더 들어옵니다. 나쁘지 않아!" };
+    if (delta === 0) return { k: "meh", q: "2026년과 2027년이 똑같습니다. 바뀐 게 없네요." };
+    if (delta >= -20000) return { k: "meh", q: "에게~~ 월 " + won(-delta) + "이 스쳐 갑니다. 커피 한 잔 값!" };
+    if (delta >= -50000) return { k: "sweat", q: "월 " + won(-delta) + "이 사라집니다. 거지꼴 직전!" };
+    return { k: "broke", q: "월 " + won(-delta) + " 감소… 연봉이 그대로인데 월급이 줄었습니다ㅠ" };
+  }
+  /* 이직 제안의 세후 월 차액·실질 인상률 → 5단계 표정 */
+  function offerMood(gap, realRaise) {
+    if (gap < 0) return { k: "broke", q: "이직하는데 세후 월급이 " + won(-gap) + " 줄어듭니다. 이건 아니지…" };
+    if (gap === 0) return { k: "meh", q: "이직해도 세후로는 똑같습니다. 커리어로 따져야겠네요." };
+    if (realRaise >= 0.2 || gap >= 500000) return { k: "cheers", q: "세후로 월 " + won(gap) + " 더! 이 정도면 이직은 성공각!" };
+    if (realRaise >= 0.08 || gap >= 150000) return { k: "happy", q: "세후 월 " + won(gap) + " 증가. 나쁘지 않은 제안입니다!" };
+    return { k: "meh", q: "인상은 인상인데… 세금 떼니 월 " + won(gap) + ", 쥐꼬리네요!" };
+  }
+
   /* ---------------- 숫자·문자 도우미 ---------------- */
   function digits(v) { return String(v == null ? "" : v).replace(/[^\d]/g, ""); }
   function numOf(id) {
@@ -359,6 +381,7 @@
         won(mw.monthly) + "보다 <b>" + won(-mw.gap) + "</b> 낮습니다. 최저임금은 비과세를 포함한 세전 임금으로 판단합니다.</div>";
 
     var delta = d.monthlyNet;
+    var mood = compareMood(delta);
     var verdictLine = delta < 0
       ? "2027년에는 같은 연봉이면 월 <b class=\"is-warn\">" + won(Math.abs(delta)) + "</b> 덜 받습니다 (연 " + won(Math.abs(d.annualNet)) + "). 국민연금 5.0%·장기요양 13.90% 인상 영향입니다."
       : (delta > 0
@@ -370,6 +393,7 @@
       "· 2027년 세후 월급: " + won(b.monthly.net) + " (세전 월 " + won(b.monthly.gross) + ")",
       "· 2026년 대비: " + signedWon(d.monthlyNet) + " (연 " + signedWon(d.annualNet) + ")",
       "· 공제율 " + pct(b.effectiveRate) + " · 2027년 국민연금 5.0% 반영",
+      "· 김명세 대리: " + mood.q,
       "직접 계산: https://myeongse.kr/salary/"
     ].join("\n");
 
@@ -380,6 +404,7 @@
       '<div class="verdict-head"><span class="verdict-pill">실수령 판정</span><span class="verdict-stamp">2027년 1월부터</span></div>' +
       '<p class="verdict-label">세후 월 실수령액</p>' +
       '<p class="verdict-amount">' + won(b.monthly.net) + "</p>" +
+      moodHtml(mood) +
       '<p class="verdict-line">' + verdictLine + "</p>" +
       '<p class="verdict-meta"><span>세전 월 <b>' + won(b.monthly.gross) + "</b></span><span>공제율 <b>" + pct(b.effectiveRate) + "</b></span></p>" +
       verdictBars([
@@ -464,6 +489,7 @@
     }
 
     var better = d.monthlyNet > 0;
+    var mood = offerMood(d.monthlyNet, d.realRaise);
 
     lastSummary = [
       "[명세] 이직 세후 월 차액",
@@ -471,6 +497,7 @@
       "· 현 직장 월 " + won(o.current.monthly.net) + " → 이직 제안 월 " + won(o.offer.monthly.net),
       "· 세전 총보상 " + signedPct(d.nominalRaise) + " → 실질 인상률 " + signedPct(d.realRaise),
       "· 세금·4대보험을 빼면 인상분의 " + pct(d.totalComp > 0 ? d.annualNet / d.totalComp : 0, 0) + "가 손에 들어옵니다",
+      "· 김명세 대리: " + mood.q,
       "직접 계산: https://myeongse.kr/salary/"
     ].join("\n");
 
@@ -481,6 +508,7 @@
       '<div class="verdict-head"><span class="verdict-pill">이직 판정</span><span class="verdict-stamp">세후 기준</span></div>' +
       '<p class="verdict-label">세후 월 실수령 차액</p>' +
       '<p class="verdict-amount ' + clsOf(d.monthlyNet) + '">' + headline + "</p>" +
+      moodHtml(mood) +
       '<p class="verdict-line">실질 인상률 <b>' + signedPct(d.realRaise) + "</b> — 세전 총보상은 " + signedPct(d.nominalRaise) +
         " 늘지만, 세금·4대보험을 빼면 인상분의 <b>" + pct(d.totalComp > 0 ? d.annualNet / d.totalComp : 0, 0) +
         "</b>가 손에 들어옵니다.</p>" +
