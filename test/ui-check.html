@@ -147,9 +147,9 @@
   async function salary(win, d) {
     ok("첫 진입 예시 배지", !!d.querySelector(".demo-badge"), d.querySelector(".demo-badge") && d.querySelector(".demo-badge").textContent);
     ok("첫 진입 2027 월 실수령 3,608,707원", has(d, "3,608,707원"));
-    ok("도구(내 조건 입력하기)", !!byText(d, ".result-tools .btn-tool", "내 조건 입력하기").length);
+    ok("도구(내 조건 입력하기)", !!byText(d, ".result-tools .btn-tool", "내 장부 펴기").length);
 
-    click(win, d, byText(d, ".result-tools .btn-tool", "내 조건 입력하기")[0]);
+    click(win, d, byText(d, ".result-tools .btn-tool", "내 장부 펴기")[0]);
     await sleep(220);
     ok("빈 상태 안내", has(d, "연봉을 입력하면 결과가 나타납니다"));
     ok("빈 상태에서 예시 배지 사라짐", !d.querySelector(".demo-badge"));

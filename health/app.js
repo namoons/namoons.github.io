@@ -173,7 +173,7 @@
     if (isDemo) {
       return '<div class="result-tools">' +
         '<span class="demo-badge">본보기 장부로 셈 중</span>' +
-        '<span class="demo-text">아래 숫자는 예시입니다. 한 칸이라도 고치면 이 배지가 사라집니다.</span>' +
+        '<span class="demo-text">아래 숫자는 본보기요. 한 칸이라도 고치면 이 배지가 사라지오.</span>' +
         '<button type="button" class="btn-tool is-primary" data-act="clear">내 장부 펴기</button>' +
         "</div>";
     }
