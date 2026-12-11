@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>명세 소개 — 무료 연말정산·월급·건보료 계산기 | 운영 원칙과 공식 출처</title>
+<title>명세 소개 — 무료 연말정산·월급·건보료·퇴직금 계산기 | 운영 원칙과 공식 출처</title>
 <meta name="description" content="명세는 2026년 귀속 연말정산, 2027년 월급 실수령액, 건강보험 피부양자·지역건보료를 브라우저에서 바로 계산하는 무료 생활 금융 계산기입니다. 만든 이유, 계산 원칙과 공식 출처(국세청·기획재정부·보건복지부·고용노동부·법제처), 갱신 방식, 모의계산의 한계와 문의 방법을 안내합니다.">
 <meta name="keywords" content="명세, 명세 소개, 연말정산 계산기, 월급 실수령액 계산기, 계산기 출처, 국세청, 4대보험 요율, 모의계산">
 <meta name="robots" content="index,follow,max-image-preview:large">
@@ -13,7 +13,7 @@
 <meta property="og:type" content="website">
 <meta property="og:locale" content="ko_KR">
 <meta property="og:site_name" content="명세">
-<meta property="og:title" content="명세 소개 — 무료 연말정산·월급 계산기">
+<meta property="og:title" content="명세 소개 — 무료 연말정산·월급·퇴직금 계산기">
 <meta property="og:description" content="왜 만들었고, 어떤 공식 자료로 계산하며, 매년 어떻게 갱신하는지. 모의계산의 한계와 문의 방법까지 솔직하게 적었습니다.">
 <meta property="og:url" content="https://myeongse.kr/about/">
 <meta property="og:image" content="https://myeongse.kr/og-image.png">
@@ -21,10 +21,12 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="명세 — 연말정산 · 월급 실수령 계산기">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="명세 소개 — 무료 연말정산·월급 계산기">
+<meta name="twitter:title" content="명세 소개 — 무료 연말정산·월급·퇴직금 계산기">
 <meta name="twitter:description" content="만든 이유, 계산 원칙과 공식 출처, 갱신 방식, 모의계산의 한계를 안내합니다.">
 <meta name="twitter:image" content="https://myeongse.kr/og-image.png">
-<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='9' fill='%231d4ed8'/><rect x='8.6' y='6.4' width='14.8' height='19.2' rx='3' fill='white'/><g stroke='%231d4ed8' stroke-width='2.2' stroke-linecap='round'><path d='M12 12.4h8'/><path d='M12 16.4h8'/><path d='M12 20.4h4.6'/></g></svg>">
+<link rel="icon" href="../favicon.ico" sizes="32x32">
+<link rel="icon" type="image/svg+xml" href="../favicon.svg">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
 <link rel="stylesheet" href="../styles.css">
 <script type="application/ld+json">
 {
@@ -46,7 +48,7 @@
       "name": "명세",
       "url": "https://myeongse.kr/",
       "logo": "https://myeongse.kr/og-image.png",
-      "description": "세법과 4대보험 요율을 반영해 연말정산·월급 실수령액을 무료로 계산해 주는 생활 금융 계산기 서비스.",
+      "description": "세법과 4대보험·퇴직 기준을 반영해 연말정산·월급 실수령액·퇴직금·건보료를 무료로 계산해 주는 생활 금융 계산기 서비스.",
       "sameAs": ["https://github.com/namoons/namoons.github.io"]
     }
   ]
@@ -71,6 +73,7 @@
         <a class="calc-tab" href="../">연말정산</a>
         <a class="calc-tab" href="../salary/"><span class="tab-full">월급·이직 비교</span><span class="tab-short">월급</span></a>
         <a class="calc-tab" href="../health/"><span class="tab-full">건보료·피부양자</span><span class="tab-short">건보료</span></a>
+        <a class="calc-tab" href="../retire/"><span class="tab-full">퇴직금·실업급여</span><span class="tab-short">퇴직금</span></a>
       </nav>
     </div>
     <div class="head-right">
@@ -87,10 +90,10 @@
 
 <main>
   <section id="intro" class="wrap prose policy-head">
-    <p class="eyebrow">사이트 소개 · 최근 업데이트 2026년 11월 22일</p>
+    <p class="eyebrow">사이트 소개 · 최근 업데이트 2026년 12월 11일</p>
     <h1>명세는 어떤 사이트인가요?</h1>
     <p class="lede">
-      명세(내 돈이 어디서 얼마씩 빠지는지 항목별로 보여 주는 ‘명세서’)는 <strong>연말정산</strong>·<strong>월급 실수령액</strong>·<strong>건보료</strong>처럼 매년 기준이 바뀌는
+      명세(내 돈이 어디서 얼마씩 빠지는지 항목별로 보여 주는 ‘명세서’)는 <strong>연말정산</strong>·<strong>월급 실수령액</strong>·<strong>퇴직금</strong>·<strong>건보료</strong>처럼 매년 기준이 바뀌는
       돈 계산을, 회원가입 없이 모바일과 PC에서 바로 해 볼 수 있게 만든 <strong>무료 생활 금융 계산기</strong>입니다.
       이 페이지에는 무엇을 근거로 계산하는지, 매년 어떻게 갱신하는지, 어디까지 믿고 쓸 수 있는지를
       숨기지 않고 적었습니다.
@@ -126,7 +129,7 @@
     <p>
       사이트 운영비를 위해 구글 애드센스 광고를 신청·연동하고 있습니다. 광고는 제3자(Google) 쿠키를 사용할 수
       있지만, 계산기에 입력한 값은 광고와 무관하게 서버로 전송되지 않습니다. 자세한 내용은
-      <a href="/privacy/">개인정보처리방침 4장</a>에 적어 두었습니다.
+      <a href="../privacy/">개인정보처리방침 4장</a>에 적어 두었습니다.
     </p>
   </section>
 
@@ -154,7 +157,7 @@
           <tr>
             <th scope="row">법제처 국가법령정보센터</th>
             <td data-label="활용 자료">소득세법(제47조·제50조·제51조·제55조·제59조의2~4), 조세특례제한법, 국민연금법 제88조 및 부칙, 국민건강보험법</td>
-            <td data-label="쓰이는 곳">두 계산기 공통</td>
+            <td data-label="쓰이는 곳">네 계산기 공통</td>
           </tr>
           <tr>
             <th scope="row">기획재정부</th>
@@ -168,8 +171,8 @@
           </tr>
           <tr>
             <th scope="row">고용노동부</th>
-            <td data-label="활용 자료">고용보험료율(실업급여), 최저임금 고시, 고용보험 제도개편 방안</td>
-            <td data-label="쓰이는 곳">월급·이직 비교 계산기</td>
+            <td data-label="활용 자료">퇴직금·평균임금·통상임금, 구직급여 상·하한과 소정급여일수, 최저임금 고시, 연차수당</td>
+            <td data-label="쓰이는 곳">월급·이직 비교, 퇴직금·실업급여 계산기</td>
           </tr>
           <tr>
             <th scope="row">국민연금공단</th>
@@ -196,7 +199,7 @@
 
   <section id="tools" class="wrap prose">
     <h2>지금 제공 중인 도구</h2>
-    <p>세 계산기 모두 설치·회원가입 없이 바로 쓸 수 있고, 입력한 값은 브라우저 밖으로 나가지 않습니다.</p>
+    <p>네 계산기 모두 설치·회원가입 없이 바로 쓸 수 있고, 입력한 값은 브라우저 밖으로 나가지 않습니다.</p>
     <div class="tool-grid">
       <a class="tool-card" href="../">
         <span class="tool-tag">2026년 귀속 · 2027년 1~2월 정산 기준</span>
@@ -222,6 +225,15 @@
         <p>
           부모님·배우자를 피부양자로 올려둔 경우, 소득 2,000만원과 재산세 과표 5.4억·9억 기준으로 유지·탈락을
           판정하고 탈락하면 매달 내는 지역건보료(소득분·재산분·장기요양)를 계산합니다.
+        </p>
+        <span class="tool-go">계산하러 가기 →</span>
+      </a>
+      <a class="tool-card" href="../retire/">
+        <span class="tool-tag">2026년 확정 기준 · 2027년 최저임금 반영</span>
+        <h3>퇴직금 · 실업급여 계산기</h3>
+        <p>
+          재직일수와 3개월 임금으로 퇴직금·퇴직소득세를 계산하고, 평균임금이 통상임금보다 낮을 때의 보정,
+          IRP 연금수령 절세, 실업급여 1일 상한·하한과 소정급여일수, 연차수당까지 한 화면에서 확인합니다.
         </p>
         <span class="tool-go">계산하러 가기 →</span>
       </a>
@@ -322,7 +334,7 @@
 <footer class="site-foot">
   <div class="wrap">
     <p class="foot-note"><strong>명세</strong> · 모든 계산은 브라우저 안에서만 처리되며 입력값은 저장·전송되지 않습니다. · <a href="../privacy/">개인정보처리방침</a></p>
-    <p class="foot-links"><a href="../">연말정산 계산기</a><span>·</span><a href="../salary/">월급·이직 비교</a><span>·</span><a href="../health/">건보료·피부양자</a><span>·</span><a href="./" aria-current="page">명세 소개</a><span>·</span><a href="https://docs.google.com/forms/d/e/1FAIpQLSdM2LkD_MTW02ze4NGLR78Rl7Qn0htY8W3W7yBpHonKxBE9bA/viewform" target="_blank" rel="noopener">오류 제보 · 개선 의견</a><span>·</span>최근 업데이트 2026. 11. 22.</p>
+    <p class="foot-links"><a href="../">연말정산 계산기</a><span>·</span><a href="../salary/">월급·이직 비교</a><span>·</span><a href="../health/">건보료·피부양자</a><span>·</span><a href="../retire/">퇴직금·실업급여</a><span>·</span><a href="./" aria-current="page">명세 소개</a><span>·</span><a href="https://docs.google.com/forms/d/e/1FAIpQLSdM2LkD_MTW02ze4NGLR78Rl7Qn0htY8W3W7yBpHonKxBE9bA/viewform" target="_blank" rel="noopener">오류 제보 · 개선 의견</a><span>·</span>최근 업데이트 2026. 12. 11.</p>
   </div>
 </footer>
 </body>

@@ -23,7 +23,9 @@
 <meta name="twitter:title" content="2027 건강보험 피부양자 탈락 계산기 — 명세">
 <meta name="twitter:description" content="소득·재산 기준으로 피부양자 유지/탈락과 탈락 시 월 건보료를 계산합니다.">
 <meta name="twitter:image" content="https://myeongse.kr/og-image.png">
-<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='9' fill='%231d4ed8'/><rect x='8.6' y='6.4' width='14.8' height='19.2' rx='3' fill='white'/><g stroke='%231d4ed8' stroke-width='2.2' stroke-linecap='round'><path d='M12 12.4h8'/><path d='M12 16.4h8'/><path d='M12 20.4h4.6'/></g></svg>">
+<link rel="icon" href="../favicon.ico" sizes="32x32">
+<link rel="icon" type="image/svg+xml" href="../favicon.svg">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
 <link rel="stylesheet" href="../styles.css">
 <!-- Google AdSense -->
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6744466373036767" crossorigin="anonymous"></script>
@@ -44,6 +46,7 @@
         <a class="calc-tab" href="../">연말정산</a>
         <a class="calc-tab" href="../salary/"><span class="tab-full">월급·이직 비교</span><span class="tab-short">월급</span></a>
         <a class="calc-tab is-active" href="./" aria-current="page"><span class="tab-full">건보료·피부양자</span><span class="tab-short">건보료</span></a>
+        <a class="calc-tab" href="../retire/"><span class="tab-full">퇴직금·실업급여</span><span class="tab-short">퇴직금</span></a>
       </nav>
     </div>
     <div class="head-right">
@@ -51,6 +54,7 @@
         <a href="#calc">계산하기</a>
         <a href="#criteria">피부양자 기준</a>
         <a href="#property">재산 5.4억·9억</a>
+        <a href="#cases">경계 사례</a>
         <a href="#faq">자주 묻는 질문</a>
       </nav>
       <a class="head-about" href="../about/">명세 소개</a>
@@ -78,6 +82,7 @@
     <a href="#calc">계산기</a>
     <a href="#criteria">피부양자 기준</a>
     <a href="#property">재산 5.4억·9억</a>
+    <a href="#cases">경계 사례</a>
     <a href="#timing">11월 자료</a>
     <a href="#faq">자주 묻는 질문</a>
   </nav>
@@ -310,6 +315,57 @@
     </div>
   </section>
 
+  <!-- 경계 사례 -->
+  <section id="cases" class="wrap prose">
+    <h2>경계 사례 — 1만원, 1,000만원 차이로 갈리는 판정</h2>
+    <p>
+      피부양자 판정은 '2,000만원 이하', '5.4억원 이하'처럼 <strong>경계값을 포함</strong>합니다. 아래 값은 이 계산기로 산출한 것으로,
+      관계는 부모님·동거·만 68세, 소득은 근로소득, 재산은 주택 재산세 과표, 기준월은 2026년 11월로 맞췄습니다.
+    </p>
+    <div class="table-wrap">
+      <table>
+        <caption class="sr-only">소득·재산·사업소득 경계값별 피부양자 판정</caption>
+        <thead>
+          <tr><th scope="col">조건</th><th scope="col">판정</th><th scope="col">탈락 시 월 보험료</th><th scope="col">이유</th></tr>
+        </thead>
+        <tbody>
+          <tr><th scope="row">소득 1,950만원</th><td data-label="판정">유지</td><td data-label="월 보험료">0원</td><td data-label="이유">2,000만원 이하</td></tr>
+          <tr><th scope="row">소득 2,000만원</th><td data-label="판정">유지</td><td data-label="월 보험료">0원</td><td data-label="이유">기준과 정확히 같음(이하)</td></tr>
+          <tr><th scope="row">소득 2,001만원</th><td data-label="판정"><span class="case-tag warn">탈락</span></td><td data-label="월 보험료">68,278원</td><td data-label="이유">소득 2,000만원 초과</td></tr>
+          <tr><th scope="row">재산 5.4억 · 소득 900만원</th><td data-label="판정">유지</td><td data-label="월 보험료">0원</td><td data-label="이유">5.4억 이하</td></tr>
+          <tr><th scope="row">재산 5억 4,010만원 · 소득 900만원</th><td data-label="판정">유지</td><td data-label="월 보험료">0원</td><td data-label="이유">5.4억 초과지만 소득 1,000만원 이하</td></tr>
+          <tr><th scope="row">재산 6억 · 소득 1,000만원</th><td data-label="판정">유지</td><td data-label="월 보험료">0원</td><td data-label="이유">소득 1,000만원 이하</td></tr>
+          <tr><th scope="row">재산 6억 · 소득 1,100만원</th><td data-label="판정"><span class="case-tag warn">탈락</span></td><td data-label="월 보험료">233,144원</td><td data-label="이유">5.4억 초과 + 소득 1,000만원 초과</td></tr>
+          <tr><th scope="row">재산 9억 · 소득 1,000만원</th><td data-label="판정">유지</td><td data-label="월 보험료">0원</td><td data-label="이유">9억 이하 + 소득 1,000만원 이하</td></tr>
+          <tr><th scope="row">재산 9억 10만원</th><td data-label="판정"><span class="case-tag warn">탈락</span></td><td data-label="월 보험료">265,625원</td><td data-label="이유">9억 초과</td></tr>
+          <tr><th scope="row">사업소득 500만원 · 미등록</th><td data-label="판정">유지</td><td data-label="월 보험료">0원</td><td data-label="이유">사업소득 500만원 이하 예외</td></tr>
+          <tr><th scope="row">사업소득 500만원 · 사업자등록</th><td data-label="판정"><span class="case-tag warn">탈락</span></td><td data-label="월 보험료">34,122원</td><td data-label="이유">등록 사업소득은 예외 없음</td></tr>
+          <tr><th scope="row">사업소득 510만원 · 미등록</th><td data-label="판정"><span class="case-tag warn">탈락</span></td><td data-label="월 보험료">34,804원</td><td data-label="이유">500만원 초과</td></tr>
+          <tr><th scope="row">형제자매 재산 1.8억 · 만 70세</th><td data-label="판정">유지</td><td data-label="월 보험료">0원</td><td data-label="이유">형제자매 한도 1.8억 이하</td></tr>
+          <tr><th scope="row">형제자매 재산 1억 8,010만원 · 만 70세</th><td data-label="판정"><span class="case-tag warn">탈락</span></td><td data-label="월 보험료">92,986원</td><td data-label="이유">형제자매 한도 초과</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="muted">
+      월 보험료는 2027년 건강보험료율 7.19%와 장기요양 13.90%를 적용한 값입니다. 재산 점수당 211.5원과 월 상·하한은
+      2027년 고시 전이라 2026년 값을 가정했으므로, 실제 고지액과 차이가 날 수 있습니다. 소득이 2,000만원을 넘어도
+      사업소득 500만원 예외처럼 다른 요건이 겹치면 결과가 달라질 수 있으니, 계산기에 실제 소득 종류를 넣어 확인하세요.
+    </p>
+
+    <h3>같은 재산 6억, 소득 900만원과 1,100만원</h3>
+    <div class="table-wrap">
+      <table>
+        <caption class="sr-only">재산 6억원에서 소득에 따른 월 지역건보료</caption>
+        <thead><tr><th scope="col">소득</th><th scope="col">판정</th><th scope="col">건강보험료</th><th scope="col">장기요양</th><th scope="col">월 합계</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">900만원</th><td data-label="판정">유지</td><td data-label="건강보험">0원</td><td data-label="장기요양">0원</td><td data-label="합계">0원</td></tr>
+          <tr><th scope="row">1,100만원</th><td data-label="판정"><span class="case-tag warn">탈락</span></td><td data-label="건강보험">204,692원</td><td data-label="장기요양">28,452원</td><td data-label="합계"><strong>233,144원</strong></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="muted">소득 200만원 차이로 매달 23만원 가까운 보험료가 새로 생깁니다. 연간으로는 279만원이 넘습니다.</p>
+  </section>
+
   <!-- 시점 -->
   <section id="timing" class="wrap prose">
     <h2>11월에 자료가 바뀝니다</h2>
@@ -400,6 +456,17 @@
         <p>가능합니다. 소득월액 조정 신청을 한 뒤 직장가입자 자격 변동일부터 90일 이내에 신고하면 변동일로 소급되고, 90일을 넘으면 신고일부터 적용됩니다.</p></details>
       <details><summary>다른 자녀 밑으로 옮기면 달라지나요?</summary>
         <p>부양요건(동거·형제자매 소득)과 그 직장가입자의 세대 구성에 따라 달라질 수 있습니다. 소득·재산요건은 후보자 본인 기준이라 바뀌지 않습니다.</p></details>
+      <details><summary>소득이 정확히 2,000만원이면 유지되나요?</summary>
+        <p>네. 기준이 '2,000만원 이하'라서 정확히 2,000만원은 유지됩니다. 2,001만원부터 초과로 탈락합니다.
+          다만 소득 합계에는 근로·사업·연금·이자·배당·기타소득이 모두 들어가고, 비과세소득은 빠집니다. 1만원 차이로
+          판정이 갈릴 수 있으니 국민건강보험공단의 소득 자료를 먼저 확인하세요.</p></details>
+      <details><summary>재산이 5.4억을 넘으면 무조건 탈락하나요?</summary>
+        <p>아닙니다. 5.4억 초과~9억 이하 구간은 연 소득이 1,000만원 이하면 유지됩니다. 9억을 넘으면 소득과 무관하게
+          탈락합니다. 재산은 후보자 본인 지분의 재산세 과세표준이고, 부부 합산 규정은 없습니다.</p></details>
+      <details><summary>형제자매는 재산 1.8억도 넘으면 안 되나요?</summary>
+        <p>네. 형제자매는 재산세 과표 1.8억원 이하라는 별도 기준이 있습니다. 1.8001억원이면 탈락하고, 이 경우
+          만 70세·동거 조건을 충족해도 재산요건에서 걸립니다. 형제자매는 30세 미만·65세 이상·등록 장애인·국가유공
+          상이자 중 하나여야 하는 부양요건도 함께 충족해야 합니다.</p></details>
       <details><summary>공단 모의계산과 결과가 다릅니다. 어느 쪽을 믿어야 하나요?</summary>
         <p>공단의 최종 판정이 기준입니다. 이 계산기는 공개된 법령·고시로 참고값을 내는 모의계산이고, 2027년 점수당 금액·상하한은 아직 고시 전이라
           2026년 값을 가정했습니다. 차이가 크면 공단(1577-1000)에 확인하세요.</p></details>
@@ -450,7 +517,7 @@
 <footer class="site-foot">
   <div class="wrap">
     <p class="foot-note"><strong>명세</strong> · 모든 계산은 브라우저 안에서만 처리되며 입력값은 저장·전송되지 않습니다. · <a href="../privacy/">개인정보처리방침</a></p>
-    <p class="foot-links"><a href="../">연말정산 계산기</a><span>·</span><a href="../salary/">월급·이직 비교</a><span>·</span><a href="./">건보료·피부양자</a><span>·</span><a href="../about/">명세 소개</a><span>·</span><a href="https://docs.google.com/forms/d/e/1FAIpQLSdM2LkD_MTW02ze4NGLR78Rl7Qn0htY8W3W7yBpHonKxBE9bA/viewform" target="_blank" rel="noopener">오류 제보 · 개선 의견</a><span>·</span>최근 업데이트 2026. 11. 22.</p>
+    <p class="foot-links"><a href="../">연말정산 계산기</a><span>·</span><a href="../salary/">월급·이직 비교</a><span>·</span><a href="./">건보료·피부양자</a><span>·</span><a href="../retire/">퇴직금·실업급여</a><span>·</span><a href="../about/">명세 소개</a><span>·</span><a href="https://docs.google.com/forms/d/e/1FAIpQLSdM2LkD_MTW02ze4NGLR78Rl7Qn0htY8W3W7yBpHonKxBE9bA/viewform" target="_blank" rel="noopener">오류 제보 · 개선 의견</a><span>·</span>최근 업데이트 2026. 12. 11.</p>
   </div>
 </footer>
 
@@ -496,6 +563,9 @@
         { "@type": "Question", "name": "탈락하면 한 달에 얼마를 내나요?", "acceptedAnswer": { "@type": "Answer", "text": "건강보험료(소득분+재산분)에 장기요양보험료(건강보험료의 13.90%)가 붙습니다. 2027년 요율 기준입니다." } },
         { "@type": "Question", "name": "소득이 줄었는데 다시 피부양자로 돌아갈 수 있나요?", "acceptedAnswer": { "@type": "Answer", "text": "가능합니다. 소득월액 조정 신청 후 90일 이내 신고하면 변동일로 소급되고, 90일을 넘으면 신고일부터 적용됩니다." } },
         { "@type": "Question", "name": "다른 자녀 밑으로 옮기면 달라지나요?", "acceptedAnswer": { "@type": "Answer", "text": "부양요건과 그 직장가입자의 세대 구성에 따라 달라질 수 있습니다. 소득·재산요건은 후보자 본인 기준이라 바뀌지 않습니다." } },
+        { "@type": "Question", "name": "소득이 정확히 2,000만원이면 유지되나요?", "acceptedAnswer": { "@type": "Answer", "text": "네. 기준이 2,000만원 이하라서 정확히 2,000만원은 유지되고 2,001만원부터 탈락합니다. 소득 합계에는 근로·사업·연금·이자·배당·기타소득이 들어가고 비과세소득은 빠집니다." } },
+        { "@type": "Question", "name": "재산이 5.4억을 넘으면 무조건 탈락하나요?", "acceptedAnswer": { "@type": "Answer", "text": "아닙니다. 5.4억 초과~9억 이하 구간은 연 소득 1,000만원 이하면 유지되고, 9억을 넘으면 소득과 무관하게 탈락합니다. 재산은 후보자 본인 지분의 재산세 과세표준입니다." } },
+        { "@type": "Question", "name": "형제자매는 재산 1.8억도 넘으면 안 되나요?", "acceptedAnswer": { "@type": "Answer", "text": "네. 형제자매는 재산세 과표 1.8억원 이하라는 별도 기준이 있어 1.8001억원이면 탈락합니다. 30세 미만·65세 이상·등록 장애인·국가유공 상이자 중 하나여야 하는 부양요건도 함께 충족해야 합니다." } },
         { "@type": "Question", "name": "공단 모의계산과 결과가 다릅니다. 어느 쪽을 믿어야 하나요?", "acceptedAnswer": { "@type": "Answer", "text": "공단의 최종 판정이 기준입니다. 이 계산기는 공개된 법령·고시로 참고값을 내는 모의계산입니다." } }
       ]
     }

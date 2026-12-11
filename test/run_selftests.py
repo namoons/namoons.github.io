@@ -36,6 +36,7 @@ if __name__ == "__main__":
         ("calc.js", "test/selftest.js"),
         ("salary/calc.js", "salary/test/selftest.js"),
         ("health/calc.js", "health/test/selftest.js"),
+        ("retire/calc.js", "retire/test/selftest.js"),
     ]
     total_fail = 0
     for calc, test in pairs:

@@ -1,5 +1,6 @@
 User-agent: *
 Allow: /
 Disallow: /salary/test/
+Disallow: /retire/test/
 
 Sitemap: https://myeongse.kr/sitemap.xml
