@@ -9,6 +9,9 @@
 
   var BRAND = "명세";
   var SITE = "myeongse.kr";
+  /* 공유 링크 표식 — 공유·복사로 나가는 주소에만 붙입니다.
+     <link rel="canonical">과 og:url은 그대로 두어 검색 색인에 영향이 없게 합니다. */
+  var SHARE_V = "2";
   var FONT = '"Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", system-ui, sans-serif';
 
   var CARD_W = 1200;
@@ -54,6 +57,50 @@
     return location.origin + location.pathname;
   }
 
+  /* 주소에 v=2를 한 번만 붙입니다. 이미 v가 있으면 값만 2로 바꾸고,
+     다른 쿼리·해시는 그대로 둡니다. */
+  function withVersion(url) {
+    if (!url) return url;
+
+    var hash = "";
+    var h = String(url).indexOf("#");
+    if (h >= 0) { hash = String(url).slice(h); url = String(url).slice(0, h); }
+
+    var q = String(url).indexOf("?");
+    var base = q >= 0 ? String(url).slice(0, q) : String(url);
+    var parts = q >= 0 ? String(url).slice(q + 1).split("&") : [];
+    var out = [];
+    var placed = false;
+
+    for (var i = 0; i < parts.length; i++) {
+      var p = parts[i];
+      if (!p) continue;
+      var key = p.split("=")[0];
+      if (key === "v") {
+        if (!placed) { out.push("v=" + SHARE_V); placed = true; }
+        continue;
+      }
+      out.push(p);
+    }
+    if (!placed) out.unshift("v=" + SHARE_V);
+
+    return base + "?" + out.join("&") + hash;
+  }
+
+  /* 공유 주소 — canonical을 기준으로 하되 v=2를 붙입니다. */
+  function shareUrl() {
+    return withVersion(canonUrl());
+  }
+
+  /* 복사할 글 안의 명세 주소에도 같은 표식을 붙입니다(방서 복사 등).
+     다른 사이트 주소는 건드리지 않습니다. */
+  function versionedText(text) {
+    return String(text == null ? "" : text)
+      .replace(/(https?:\/\/(?:www\.)?myeongse\.kr(?:\/[^\s<>"'()]*)?)/g, function (m) {
+        return withVersion(m);
+      });
+  }
+
   function buildPayload(summary) {
     var lines = String(summary || "").split("\n");
     var title = BRAND + " — 세금·보험료 계산기";
@@ -62,7 +109,7 @@
       lines = lines.slice(1);
     }
     var body = lines.filter(function (l) { return l.indexOf("직접 계산:") !== 0; }).join("\n").trim();
-    return { title: title, text: body, url: canonUrl() };
+    return { title: title, text: body, url: shareUrl() };
   }
 
   function copyToClipboard(text, cb) {
@@ -87,7 +134,7 @@
   }
 
   function copyFallback(summary, note) {
-    copyToClipboard(summary, function (ok) {
+    copyToClipboard(versionedText(summary), function (ok) {
       toast(ok ? (note || "이 브라우저에는 소문낼 창이 없어 결과 요약을 복사했소. 톡방에 붙여 보시오.")
         : "붓이 막혔소. 화면의 요약을 길게 눌러 복사해 주세요.");
     });
@@ -763,6 +810,8 @@
   window.MYShare = {
     share: share,
     saveImage: saveImage,
+    shareUrl: shareUrl,
+    versioned: versionedText,
     copyText: function (summary) { copyFallback(summary, "방서(결과 요약)를 복사했소. 톡방에 붙여 보시오."); }
   };
 })();

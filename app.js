@@ -1017,7 +1017,7 @@
       var act = btn.getAttribute("data-act");
       if (act === "clear") clearAll(true);
       else if (act === "demo") applyDemo();
-      else if (act === "copy") copyText(lastSummary);
+      else if (act === "copy") copyText(window.MYShare ? MYShare.versioned(lastSummary) : lastSummary);
       else if (act === "share") { if (window.MYShare) MYShare.share(lastSummary); else copyText(lastSummary); }
       else if (act === "image") { if (window.MYShare) MYShare.saveImage(lastSummary, btn); else copyText(lastSummary); }
     });

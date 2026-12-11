@@ -616,7 +616,7 @@
       var btn = e.target.closest("[data-act]");
       if (!btn) return;
       var act = btn.getAttribute("data-act");
-      if (act === "copy") { copyText(lastSummary); return; }
+      if (act === "copy") { copyText(window.MYShare ? MYShare.versioned(lastSummary) : lastSummary); return; }
       if (act === "share") { if (window.MYShare) MYShare.share(lastSummary); else copyText(lastSummary); return; }
       if (act === "image") { if (window.MYShare) MYShare.saveImage(lastSummary, btn); else copyText(lastSummary); return; }
       if (act === "clear") clearAll(true);
