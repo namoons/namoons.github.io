@@ -1,6 +1,6 @@
 /* 퇴직금·실업급여 계산기 전용 스타일 (공통 스타일은 ../styles.css) */
 
-.title-em { font-style: normal; font-weight: 500; color: #8a94a6; font-size: 13px; }
+.title-em { font-style: normal; font-weight: 500; color: #8a7550; font-size: 14px; }
 
 /* 계산 모드 탭이 4개라 작은 화면에서는 가로로 넘겨 봅니다. */
 .mode-tabs {
@@ -13,15 +13,15 @@
 /* ---------- 결과 내역 ---------- */
 .section-label {
   display: flex; align-items: baseline; justify-content: space-between; gap: 8px;
-  margin: 20px 0 9px; font-size: 13px; font-weight: 700; color: #2c3852;
+  margin: 20px 0 9px; font-size: 14.5px; font-weight: 700; color: #3a3026;
 }
-.section-label span { font-size: 11.5px; font-weight: 500; color: var(--muted); }
+.section-label span { font-size: 13px; font-weight: 500; color: var(--muted); }
 
 .bk-value.neg { color: var(--red); }
 .bk-value.pos { color: var(--green); }
 
 .diff-banner.warn {
-  background: #fff7ed; border-color: #fed7aa; color: #9a3412;
+  background: #f7ead0; border-color: #dcb97a; color: #7a4f0c;
 }
 .diff-banner b { font-variant-numeric: tabular-nums; }
 
@@ -30,32 +30,33 @@
 @media (max-width: 520px) { .offer-cards { grid-template-columns: 1fr; } }
 .offer-card {
   display: flex; flex-direction: column; gap: 4px; padding: 14px 15px;
-  border: 1px solid var(--line); border-radius: 14px; background: #fbfcfe;
+  border: 1px solid #d6c39c; border-radius: 4px; background: #f9f2e1;
 }
 .offer-card.is-best {
-  border-color: #b9c9f5; background: linear-gradient(180deg, #f4f7ff, #fff);
-  box-shadow: 0 0 0 3px rgba(29, 78, 216, .06);
+  border-color: #b39d75; background: linear-gradient(180deg, #fdf8ea, #f9f0da);
+  box-shadow: 0 0 0 3px rgba(155, 41, 32, .05);
 }
-.oc-name { font-size: 11.5px; font-weight: 700; color: #5b6a80; }
+.oc-name { font-size: 13px; font-weight: 700; color: #5b4a33; }
 .oc-badge {
-  display: inline-block; margin-left: 4px; padding: 1px 7px; border-radius: 999px;
-  background: var(--brand); color: #fff; font-size: 10px; font-weight: 700; vertical-align: 1px;
+  display: inline-block; margin-left: 4px; padding: 1px 7px; border-radius: 2px;
+  background: var(--seal, #9b2920); color: #fdf1d8; font-size: 12.5px; font-weight: 700; vertical-align: 1px;
+  font-family: var(--serif);
 }
 .oc-net {
   font-size: 20px; font-weight: 600; letter-spacing: var(--num-track);
   font-variant-numeric: tabular-nums; line-height: 1.3;
 }
-.oc-meta { font-size: 11.5px; color: var(--muted); line-height: 1.5; }
+.oc-meta { font-size: 13px; color: var(--muted); line-height: 1.6; }
 
 /* ---------- 폼 보정 ---------- */
 .form-foot { margin-top: 14px; }
-.field-label em { font-style: normal; font-weight: 500; color: #8a94a6; }
+.field-label em { font-style: normal; font-weight: 500; color: #8a7550; font-size: 13.5px; }
 .field-check-row { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 4px; }
 .field-check-row .check { margin-top: 0; }
 
 /* ---------- 작은 화면 ---------- */
 @media (max-width: 560px) {
-  .mode-tab { padding: 8px 13px; font-size: 12.5px; }
+  .mode-tab { padding: 8px 13px; font-size: 13.5px; }
   .result-big { font-size: 28px; }
   .calc-side { padding-top: 4px; }
 }

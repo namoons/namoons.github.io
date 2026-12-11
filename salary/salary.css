@@ -1,29 +1,29 @@
 /* 월급·이직 비교 계산기 전용 스타일 (공통 스타일은 ../styles.css) */
 
-.title-em { font-style: normal; font-weight: 500; color: #8a94a6; font-size: 13px; }
+.title-em { font-style: normal; font-weight: 500; color: #8a7550; font-size: 14px; }
 
 /* ---------- 결과 비교 표 ---------- */
 .section-label {
   display: flex; align-items: baseline; justify-content: space-between; gap: 8px;
-  margin: 20px 0 9px; font-size: 13px; font-weight: 700; color: #2c3852;
+  margin: 20px 0 9px; font-size: 14.5px; font-weight: 700; color: #3a3026;
 }
-.section-label span { font-size: 11.5px; font-weight: 500; color: var(--muted); }
+.section-label span { font-size: 13px; font-weight: 500; color: var(--muted); }
 
 .cmp-table {
-  border: 1px solid var(--line); border-radius: 14px; background: #fff; overflow: hidden;
+  border: 1px solid #cdb992; border-radius: 5px; background: #faf3e2; overflow: hidden;
 }
 .cmp-head, .cmp-row {
   display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1fr);
   gap: 8px; align-items: center;
 }
 .cmp-head {
-  background: #f7f9fd; padding: 9px 13px; font-size: 11.5px; font-weight: 700; color: #5b6a80;
+  background: #f0e3c6; padding: 9px 13px; font-size: 13.5px; font-weight: 700; color: #4a3b27;
   border-bottom: 1px solid var(--line);
 }
-.cmp-row { padding: 9px 13px; border-bottom: 1px solid #f0f3f8; font-size: 12.5px; }
+.cmp-row { padding: 10px 13px; border-bottom: 1px solid #e8dcc2; font-size: 14px; }
 .cmp-row:last-child { border-bottom: 0; }
-.cmp-label { color: #2c3852; font-weight: 500; line-height: 1.45; min-width: 0; }
-.cmp-label .sub { display: block; color: var(--muted); font-weight: 400; font-size: 10.5px; margin-top: 2px; }
+.cmp-label { color: #3a3026; font-weight: 500; line-height: 1.45; min-width: 0; }
+.cmp-label .sub { display: block; color: var(--muted); font-weight: 400; font-size: 13px; margin-top: 2px; }
 .cmp-cell {
   text-align: right; font-weight: 600; letter-spacing: var(--num-track);
   font-variant-numeric: tabular-nums; white-space: nowrap;
@@ -33,7 +33,7 @@
 .cmp-cell.delta.neg { color: var(--red); }
 .cmp-cell.delta { color: var(--muted); }
 .cmp-row.is-sum {
-  background: #f9fbff; border-top: 1px solid var(--line-strong);
+  background: #f1e3c6; border-top: 1px solid var(--line-strong);
   font-weight: 700;
 }
 .cmp-row.is-sum .cmp-label, .cmp-row.is-sum .cmp-cell { font-weight: 700; }
@@ -45,14 +45,14 @@
     grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 3px 8px; padding: 12px 13px;
   }
-  .cmp-label { grid-column: 1 / -1; font-size: 12.5px; }
-  .cmp-label .sub { font-size: 10.5px; margin-top: 1px; }
+  .cmp-label { grid-column: 1 / -1; font-size: 13.5px; }
+  .cmp-label .sub { font-size: 13px; margin-top: 1px; }
   .cmp-row .cmp-cell {
     display: flex; flex-direction: column; gap: 1px;
-    text-align: left; font-size: 11.5px; letter-spacing: 0; white-space: normal;
+    text-align: left; font-size: 13px; letter-spacing: 0; white-space: normal;
   }
   .cmp-row .cmp-cell::before {
-    font-size: 10px; font-weight: 600; color: #8a94a6; letter-spacing: 0;
+    font-size: 12px; font-weight: 600; color: #8a7550; letter-spacing: 0;
   }
   .cmp-row .cmp-cell:nth-child(2)::before { content: "2026년"; }
   .cmp-row .cmp-cell:nth-child(3)::before { content: "2027년"; }
@@ -60,21 +60,22 @@
   .cmp-table.is-offer .cmp-row .cmp-cell:nth-child(2)::before { content: "현 직장"; }
   .cmp-table.is-offer .cmp-row .cmp-cell:nth-child(3)::before { content: "이직 제안"; }
   .cmp-row.is-sum { margin-top: 6px; border-radius: 10px; }
-  .cmp-row.is-sum .cmp-cell { font-size: 10.5px; }
-  .cmp-row.is-sum .cmp-cell::before { font-size: 9.5px; }
+  .cmp-row.is-sum .cmp-cell { font-size: 13px; }
+  .cmp-row.is-sum .cmp-cell::before { font-size: 12px; }
 }
 
 /* ---------- 최저임금 확인 ---------- */
 .mw-check {
-  margin-top: 12px; padding: 12px 14px; border-radius: 12px; background: #f8fafd;
-  border: 1px solid var(--line); font-size: 12.5px; color: #3c4a60; line-height: 1.6;
+  margin-top: 12px; padding: 12px 14px; border-radius: 4px; background: #f5ecd8;
+  border: 1px solid #d6c39c; font-size: 14px; line-height: 1.65; color: #3d3325; line-height: 1.6;
 }
 .mw-check b { font-variant-numeric: tabular-nums; }
 .mw-badge {
-  display: inline-block; margin-right: 6px; padding: 2px 8px; border-radius: 999px;
-  font-size: 11px; font-weight: 700;
+  display: inline-block; margin-right: 6px; padding: 3px 8px; border-radius: 3px;
+  font-size: 13px; font-weight: 700;
 }
 .mw-badge.ok { background: var(--green-weak); color: var(--green); }
+.mw-badge { border-radius: 2px; font-family: var(--serif); }
 .mw-badge.warn { background: #fdeceb; color: var(--red); }
 
 /* ---------- 이직 카드 ---------- */
@@ -82,30 +83,41 @@
 @media (max-width: 520px) { .offer-cards { grid-template-columns: 1fr; } }
 .offer-card {
   display: flex; flex-direction: column; gap: 4px; padding: 14px 15px;
-  border: 1px solid var(--line); border-radius: 14px; background: #fbfcfe;
+  border: 1px solid #d6c39c; border-radius: 4px; background: #f9f2e1;
 }
 .offer-card.is-best {
-  border-color: #b9c9f5; background: linear-gradient(180deg, #f4f7ff, #fff);
-  box-shadow: 0 0 0 3px rgba(29, 78, 216, .06);
+  border-color: #b39d75; background: linear-gradient(180deg, #fdf8ea, #f9f0da);
+  box-shadow: 0 0 0 3px rgba(155, 41, 32, .05);
 }
-.oc-name { font-size: 11.5px; font-weight: 700; color: #5b6a80; }
+.oc-name { font-size: 13px; font-weight: 700; color: #5b4a33; }
 .oc-badge {
-  display: inline-block; margin-left: 4px; padding: 1px 7px; border-radius: 999px;
-  background: var(--brand); color: #fff; font-size: 10px; font-weight: 700; vertical-align: 1px;
+  display: inline-block; margin-left: 4px; padding: 2px 7px; border-radius: 2px;
+  background: var(--seal, #9b2920); color: #fdf1d8; font-size: 12.5px; font-weight: 700; vertical-align: 1px;
+  font-family: var(--serif);
 }
 .oc-net {
   font-size: 21px; font-weight: 600; letter-spacing: var(--num-track);
   font-variant-numeric: tabular-nums; line-height: 1.3;
 }
-.oc-meta { font-size: 11.5px; color: var(--muted); line-height: 1.5; }
+.oc-meta { font-size: 13px; color: var(--muted); line-height: 1.6; }
 
 /* ---------- 계산기 폼 보정 ---------- */
 #formOffer .person-name { margin-bottom: 8px; }
 #formCompare .form-foot, #formOffer .form-foot { margin-top: 14px; }
-.field-label em { font-style: normal; font-weight: 500; color: #8a94a6; }
-.warn-text { color: #b45309; }
+.field-label em { font-style: normal; font-weight: 500; color: #8a7550; font-size: 13.5px; }
+.warn-text { color: #8a5f14; }
 
 /* ---------- 작은 화면 미니바 ---------- */
 @media (max-width: 980px) {
   .calc-side { padding-top: 4px; }
+}
+
+/* 360px — 비교 표 숫자가 잘리지 않도록 여백만 살짝 줄입니다 */
+@media (max-width: 400px) {
+  .cmp-row { padding-left: 9px; padding-right: 9px; column-gap: 5px; }
+  .cmp-row .cmp-cell { letter-spacing: -.05em; }
+}
+@media (max-width: 400px) {
+  .cmp-row.is-sum { padding-left: 6px; padding-right: 6px; }
+  .cmp-row.is-sum .cmp-cell { letter-spacing: -.07em; }
 }
