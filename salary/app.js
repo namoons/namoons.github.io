@@ -219,10 +219,16 @@
     } else fallback();
   }
   function copyButton() {
-    return '<button type="button" class="btn-copy" data-act="copy">' +
+    return '<button type="button" class="btn-copy" data-act="share">' +
+      '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="17.5" cy="5.5" r="2.6" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="6.5" cy="12" r="2.6" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.5" cy="18.5" r="2.6" fill="none" stroke="currentColor" stroke-width="2"/><path d="m8.9 10.7 6.2-3.6M8.9 13.3l6.2 3.6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>' +
+      '공유하기</button>' +
+      '<button type="button" class="btn-copy is-soft" data-act="image">' +
+      '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4.5" width="18" height="15" rx="3" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="8.6" cy="10" r="1.6" fill="currentColor"/><path d="m5.2 17 4.4-4.4 2.9 2.9 2.4-2.4 3.9 3.9" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>' +
+      '이미지 저장</button>' +
+      '<button type="button" class="btn-copy is-ghost" data-act="copy">' +
       '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="12" rx="2.4" fill="none" stroke="currentColor" stroke-width="2"/><path d="M15 6.2V5a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h1.2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>' +
-      '내 결과 요약 복사</button>' +
-      '<span class="copy-note">톡방·메모에 붙여 넣어 공유하세요</span>';
+      '결과 요약 복사</button>' +
+      '<span class="copy-note">톡방에 붙여 넣거나 이미지 한 장으로 저장하세요</span>';
   }
   function verdictBars(rows) {
     var max = Math.max.apply(null, rows.map(function (r) { return Math.abs(r.value); }).concat([1]));
@@ -675,6 +681,8 @@
       if (act === "clear") clearAll();
       else if (act === "demo") applyDemo();
       else if (act === "copy") copyText(lastSummary);
+      else if (act === "share") { if (window.MYShare) MYShare.share(lastSummary); else copyText(lastSummary); }
+      else if (act === "image") { if (window.MYShare) MYShare.saveImage(lastSummary, btn); else copyText(lastSummary); }
     });
 
     /* 단위 가드 환산: 포커스 아웃 재렌더로 click이 사라질 수 있어 mousedown도 받습니다. */
