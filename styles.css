@@ -1255,8 +1255,8 @@ ol.steps li::before {
   overflow: hidden;
 }
 .ad-poster__slot .adsbygoogle { display: block; width: 100%; }
-.ad-poster__slot:has(> ins.adsbygoogle) .ad-poster__ph,
 .ad-poster__slot.is-filled .ad-poster__ph { display: none; }
+.ad-poster__slot:has(> ins.adsbygoogle) .ad-poster__ph { display: none; }
 .ad-poster__ph { padding: 22px 18px; text-align: center; }
 .ad-poster__ph-k {
   display: inline-block; margin-bottom: 8px; padding: 2px 8px; border-radius: 3px;
