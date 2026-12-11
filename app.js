@@ -53,6 +53,57 @@
     });
   }
 
+  /* ---------------- 복사·토스트 (결과 공유) ---------------- */
+  var lastSummary = "";
+  function plain(html) {
+    return String(html).replace(/<[^>]+>/g, "").replace(/\s+/g, " ").trim();
+  }
+  function toast(msg) {
+    var t = document.getElementById("mToast");
+    if (!t) {
+      t = document.createElement("div");
+      t.id = "mToast";
+      t.className = "m-toast";
+      t.setAttribute("role", "status");
+      t.setAttribute("aria-live", "polite");
+      document.body.appendChild(t);
+    }
+    t.textContent = msg;
+    t.classList.add("is-on");
+    clearTimeout(t._hide);
+    t._hide = setTimeout(function () { t.classList.remove("is-on"); }, 2400);
+  }
+  function copyText(text) {
+    function done(ok) {
+      toast(ok ? "결과 요약을 복사했습니다. 톡방에 붙여 넣어 보세요."
+        : "복사가 막혔습니다. 화면의 요약을 길게 눌러 복사해 주세요.");
+    }
+    function fallback() {
+      try {
+        var ta = document.createElement("textarea");
+        ta.value = text;
+        ta.setAttribute("readonly", "");
+        ta.style.position = "fixed";
+        ta.style.top = "-1000px";
+        ta.style.opacity = "0";
+        document.body.appendChild(ta);
+        ta.select();
+        var ok = document.execCommand("copy");
+        document.body.removeChild(ta);
+        done(ok);
+      } catch (e) { done(false); }
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function () { done(true); }, fallback);
+    } else fallback();
+  }
+  function copyButton() {
+    return '<button type="button" class="btn-copy" data-act="copy">' +
+      '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="12" rx="2.4" fill="none" stroke="currentColor" stroke-width="2"/><path d="M15 6.2V5a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h1.2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>' +
+      '내 결과 요약 복사</button>' +
+      '<span class="copy-note">톡방·메모에 붙여 넣어 공유하세요</span>';
+  }
+
   /* ---------------- 자녀 행 ---------------- */
   var SCHOOL_LABEL = {
     preschool: "미취학·취학전",
@@ -495,36 +546,115 @@
       "</div></details>";
   }
 
-  function renderCouple(out) {
+  function allocSummary(out) {
+    var a = out.optimal.alloc, h = out.household, parts = [];
+    if (h.children.length) {
+      var nW = a.childOwner.filter(function (o) { return o === 1; }).length;
+      var nH = a.childOwner.length - nW;
+      if (nW === 0) parts.push("자녀 " + h.children.length + "명 → 남편");
+      else if (nH === 0) parts.push("자녀 " + h.children.length + "명 → 아내");
+      else parts.push("자녀 " + nH + "명 → 남편, " + nW + "명 → 아내");
+    }
+    if (h.parents && h.parents.count) parts.push("부모님 → " + (a.parentOwner === 0 ? "남편" : "아내"));
+    var medTotal = (h.medical.general || 0) + (h.medical.unlimited || 0) + (h.postpartum || 0);
+    if (medTotal > 0) {
+      if (a.medicalShareH >= 0.995) parts.push("의료비 → 남편");
+      else if (a.medicalShareH <= 0.005) parts.push("의료비 → 아내");
+      else parts.push("의료비 " + Math.round(a.medicalShareH * 100) + "% 남편 / " + (100 - Math.round(a.medicalShareH * 100)) + "% 아내");
+    }
+    if (h.donation > 0) parts.push("기부금 → " + (a.donationOwner === 0 ? "남편" : "아내"));
+    return parts.join(", ");
+  }
+
+  function scenarioBars(out) {
+    var set = [out.husbandAll, out.wifeAll, out.optimal];
+    var names = ["남편에게", "아내에게", "최적 분할"];
+    var refundMode = out.optimal.total.prepaid > 0;
+    var values = set.map(function (s) { return refundMode ? s.total.refund : -s.total.determinedTax; });
+    var max = Math.max.apply(null, values.map(function (v) { return Math.abs(v); }).concat([1]));
+    return set.map(function (s, i) {
+      var v = values[i];
+      var w = Math.round((Math.abs(v) / max) * 100);
+      if (v !== 0 && w < 5) w = 5;
+      return '<div class="vbar-row' + (i === 2 ? " is-best" : "") + '">' +
+        '<span class="vbar-name">' + names[i] + "</span>" +
+        '<span class="vbar-track"><i class="vbar-fill' + (v < 0 ? " neg" : "") + '" style="width:' + (v === 0 ? 2 : w) + '%"></i></span>' +
+        '<span class="vbar-val">' + (refundMode ? signedWon(s.total.refund) : won(s.total.determinedTax)) + "</span></div>";
+    }).join("");
+  }
+
+  function verdictBlock(out) {
     var opt = out.optimal;
     var line = refundLine(opt.total);
+    var diff = opt.total.refund - out.bestSingle.total.refund;
+    var alloc = allocSummary(out);
+    var sentence;
+
+    if (opt.total.prepaid <= 0) {
+      var gap = out.bestSingle.total.determinedTax - opt.total.determinedTax;
+      sentence = gap > 0
+        ? "배분만 바꿔도 결정세액이 <b>" + won(gap) + "</b> 줄어듭니다. " + (alloc ? alloc + "가 답입니다." : "")
+        : "두 사람의 세율 구간이 비슷해 배분에 따른 세금 차이가 거의 없습니다.";
+    } else if (diff > 0) {
+      sentence = (alloc ? "<b>" + alloc + "</b> — 이렇게 나누면 " : "") +
+        "한쪽에 몰아줄 때보다 <b class=\"is-good\">" + won(diff) + "</b> 더 돌려받습니다.";
+    } else {
+      sentence = "한쪽에 몰아주는 것과 최적 분할의 결과가 같습니다. 두 사람의 세율 구간과 문턱이 비슷하기 때문입니다.";
+    }
+
+    var local = (opt.total.refund >= 0 ? "+" : "−") + won(Math.abs(Math.floor(opt.total.refund * 1.1)));
+    return '<div class="verdict">' +
+      '<div class="verdict-head"><span class="verdict-pill">최적 분할 판정</span><span class="verdict-stamp">2026년 귀속</span></div>' +
+      '<p class="verdict-label">' + line.sub + "</p>" +
+      '<p class="verdict-amount ' + line.cls + '">' + line.big + "</p>" +
+      '<p class="verdict-line">' + sentence + "</p>" +
+      '<p class="verdict-meta"><span>지방소득세 포함 <b>' + local + "</b></span><span>결정세액 합계 <b>" + won(opt.total.determinedTax) + "</b></span></p>" +
+      '<div class="verdict-bars">' + scenarioBars(out) + "</div>" +
+      '<div class="verdict-actions">' + copyButton() + "</div></div>";
+  }
+
+  function coupleSummary(out) {
+    var opt = out.optimal, h = out.household, rows = [];
+    var line = refundLine(opt.total);
+    rows.push("[명세] 2026년 귀속 연말정산 — 맞벌이 최적 분할");
+    rows.push("· " + line.sub + ": " + line.big);
+    rows.push("· 지방소득세 포함: " + (opt.total.refund >= 0 ? "+" : "−") + won(Math.abs(Math.floor(opt.total.refund * 1.1))));
+    rows.push("· 남편 총급여 " + manwon(h.husband.gross) + " / 아내 총급여 " + manwon(h.wife.gross));
+    rows.push("· 최적 배분: " + (allocSummary(out) || "한 사람에게 몰아주기"));
+    var diff = opt.total.refund - out.bestSingle.total.refund;
+    if (opt.total.prepaid > 0 && diff > 0) rows.push("· 한쪽에 몰아줄 때보다 " + won(diff) + " 더 환급");
+    rows.push("· 결정세액 합계 " + won(opt.total.determinedTax));
+    rows.push("직접 계산: https://myeongse.kr/");
+    return rows.join("\n");
+  }
+
+  function renderCouple(out) {
+    var opt = out.optimal;
     var diff = opt.total.refund - out.bestSingle.total.refund;
     var banner;
 
     if (opt.total.prepaid <= 0) {
       var gap = out.bestSingle.total.determinedTax - opt.total.determinedTax;
       banner = gap > 0
-        ? '<div class="diff-banner">배분만 바꿔도 결정세액이 <strong>' + won(gap) + "</strong> 줄어듭니다. 아래 ‘최적 분할’이 그 배분입니다.</div>"
+        ? '<div class="diff-banner">배분만 바꿔도 결정세액이 <strong>' + won(gap) + "</strong> 줄어듭니다. ‘최적 분할’이 그 배분입니다.</div>"
         : '<div class="diff-banner zero">두 사람의 세율 구간이 비슷해 배분에 따른 세금 차이가 거의 없습니다.</div>';
     } else if (diff > 0) {
-      banner = '<div class="diff-banner">같은 소득·지출이라도 배분에 따라 <strong>' + won(diff) +
-        "</strong> 더 돌려받습니다. ‘최적 분할’이 가장 유리한 조합입니다.</div>";
+      banner = "";
     } else {
       banner = '<div class="diff-banner zero">한쪽에 몰아주는 것과 최적 분할의 결과가 같습니다. 두 사람의 세율 구간과 문턱이 비슷하기 때문입니다.</div>';
     }
 
+    lastSummary = coupleSummary(out);
     return '<div class="result-card">' +
       '<div class="result-head"><h2>계산 결과</h2><span class="stamp">2026년 귀속 · 최적 분할</span></div>' +
       toolsBlock() +
-      '<p class="result-big ' + line.cls + '">' + line.big + "</p>" +
-      '<p class="result-sub">' + line.sub + "</p>" +
-      '<p class="result-note">' + line.note + "</p>" +
+      verdictBlock(out) +
+      banner +
       '<div class="scenario-list">' +
       scenarioCard("남편에게 몰아주기", out.husbandAll, false) +
       scenarioCard("아내에게 몰아주기", out.wifeAll, false) +
       scenarioCard("최적 분할", opt, true) +
       "</div>" +
-      banner +
       '<div class="plan"><h3>최적 분할은 이렇게 나뉩니다</h3><ul><li>' +
       buildPlan(out).join("</li><li>") + "</li></ul></div>" +
       breakdownTable(opt.husband, "남편") +
@@ -537,14 +667,29 @@
   function renderSingle(out) {
     var p = out.scenario.husband;
     var line = refundLine(out.scenario.total);
+    var t = out.scenario.total;
+    var local = (t.refund >= 0 ? "+" : "−") + won(Math.abs(Math.floor(t.refund * 1.1)));
+
+    lastSummary = [
+      "[명세] 2026년 귀속 연말정산 — 1인·외벌이",
+      "· " + line.sub + ": " + line.big,
+      "· 지방소득세 포함: " + local,
+      "· 총급여 " + manwon(p.gross) + " · 결정세액 " + won(p.determinedTax),
+      "· 적용 공제: " + singlePlan(out).slice(0, 4).map(plain).join(" / "),
+      "직접 계산: https://myeongse.kr/"
+    ].join("\n");
+
     return '<div class="result-card">' +
       '<div class="result-head"><h2>계산 결과</h2><span class="stamp">2026년 귀속</span></div>' +
       toolsBlock() +
-      '<p class="result-big ' + line.cls + '">' + line.big + "</p>" +
-      '<p class="result-sub">' + line.sub + "</p>" +
-      '<p class="result-note">' + line.note + "</p>" +
+      '<div class="verdict">' +
+      '<div class="verdict-head"><span class="verdict-pill">환급 진단</span><span class="verdict-stamp">1인·외벌이</span></div>' +
+      '<p class="verdict-label">' + line.sub + "</p>" +
+      '<p class="verdict-amount ' + line.cls + '">' + line.big + "</p>" +
+      '<p class="verdict-meta"><span>지방소득세 포함 <b>' + local + "</b></span><span>결정세액 <b>" + won(p.determinedTax) + "</b></span></p>" +
+      '<div class="verdict-actions">' + copyButton() + "</div></div>" +
       '<div class="plan" style="margin-top:14px"><h3>적용된 공제</h3><ul>' +
-      singlePlan(out).map(function (t) { return "<li>" + t + "</li>"; }).join("") +
+      singlePlan(out).map(function (item) { return "<li>" + item + "</li>"; }).join("") +
       "</ul></div>" +
       breakdownTable(p, "본인") +
       '<p class="small-note">결과는 소득세 기준이며, 결정세액의 10%인 지방소득세가 함께 정산됩니다. ' +
@@ -834,6 +979,7 @@
       var act = btn.getAttribute("data-act");
       if (act === "clear") clearAll(true);
       else if (act === "demo") applyDemo();
+      else if (act === "copy") copyText(lastSummary);
     });
 
     /* 단위 가드의 원→만원 자동 환산

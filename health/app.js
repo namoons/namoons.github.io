@@ -159,6 +159,64 @@
       "</div>";
   }
 
+
+  /* ---------------- 복사·토스트 (결과 공유) ---------------- */
+  var lastSummary = "";
+  function toast(msg) {
+    var t = document.getElementById("mToast");
+    if (!t) {
+      t = document.createElement("div");
+      t.id = "mToast";
+      t.className = "m-toast";
+      t.setAttribute("role", "status");
+      t.setAttribute("aria-live", "polite");
+      document.body.appendChild(t);
+    }
+    t.textContent = msg;
+    t.classList.add("is-on");
+    clearTimeout(t._hide);
+    t._hide = setTimeout(function () { t.classList.remove("is-on"); }, 2400);
+  }
+  function copyText(text) {
+    function done(ok) {
+      toast(ok ? "결과 요약을 복사했습니다. 톡방에 붙여 넣어 보세요."
+        : "복사가 막혔습니다. 화면의 요약을 길게 눌러 복사해 주세요.");
+    }
+    function fallback() {
+      try {
+        var ta = document.createElement("textarea");
+        ta.value = text;
+        ta.setAttribute("readonly", "");
+        ta.style.position = "fixed";
+        ta.style.top = "-1000px";
+        ta.style.opacity = "0";
+        document.body.appendChild(ta);
+        ta.select();
+        var ok = document.execCommand("copy");
+        document.body.removeChild(ta);
+        done(ok);
+      } catch (e) { done(false); }
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function () { done(true); }, fallback);
+    } else fallback();
+  }
+  function copyButton() {
+    return '<button type="button" class="btn-copy" data-act="copy">' +
+      '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="12" rx="2.4" fill="none" stroke="currentColor" stroke-width="2"/><path d="M15 6.2V5a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h1.2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>' +
+      '내 결과 요약 복사</button>' +
+      '<span class="copy-note">톡방·메모에 붙여 넣어 공유하세요</span>';
+  }
+  function gauge(label, value, limit, foot) {
+    var ratio = limit > 0 ? (value / limit) * 100 : 0;
+    var w = Math.max(0, Math.min(100, ratio));
+    var cls = ratio > 100 ? "bad" : (ratio > 90 ? "warn" : "");
+    return '<div class="gauge">' +
+      '<div class="gauge-top"><span>' + label + "</span><b>" + won(value) + " / " + manwon(limit) + "</b></div>" +
+      '<div class="gauge-track"><span class="gauge-fill ' + cls + '" style="width:' + w.toFixed(1) + '%"></span><span class="gauge-mark" style="left:100%"></span></div>' +
+      (foot ? '<div class="gauge-foot">' + foot + "</div>" : "") + "</div>";
+  }
+
   function judgeLabel(j) {
     if (j.status === "lose") return { cls: "neg", big: "탈락", sub: "지역가입자로 전환됩니다" };
     if (j.tone === "border") return { cls: "", big: "유지 · 경계", sub: "기준에 가까워 공단 확인이 필요합니다" };
@@ -170,6 +228,7 @@
       '<span>' + label + (sub ? '<span class="sub">' + sub + "</span>" : "") + "</span>" +
       "<b>" + value + "</b></div>";
   }
+  var line2 = line;
 
   function premiumBlock(p, title) {
     return '<div class="hc-block">' +
@@ -185,12 +244,43 @@
   function renderDependent(out) {
     var j = out.judge;
     var lab = judgeLabel(j);
+    var lose = j.status === "lose";
+    var border = j.tone === "border" && !lose;
+    var amountCls = lose ? "neg" : (border ? "neutral warn-ink" : "pos");
+    var amountText = lose ? won(out.premium.total) : (border ? "경계" : "유지");
+    var label = lose ? "탈락 시 월 보험료" : "2027년 요건 판정";
+    var line;
+    if (lose) {
+      line = "지금은 0원이지만, 탈락하면 <b class=\"is-warn\">매달 " + won(out.premium.total) + "</b>을 새로 냅니다 (연 " + won(out.premium.total * 12) + ").";
+    } else if (border) {
+      line = "기준에 가까워 공단 확인이 필요합니다. 지금 탈락하면 월 <b>" + won(out.potential.total) + "</b>이 나갑니다.";
+    } else {
+      line = "지금은 부양요건·소득요건·재산요건을 모두 충족합니다. 탈락하면 월 <b>" + won(out.potential.total) + "</b>이 나갑니다.";
+    }
+    var propLimit = j.relation === "sibling" ? 180000000 : (j.propertyTotal > 540000000 ? 900000000 : 540000000);
+    var gauges = gauge("소득 (연)", j.incomeTotal, 20000000, "기준 2,000만원 · 초과하면 탈락") +
+      gauge("재산세 과표", j.propertyTotal, propLimit,
+        j.relation === "sibling" ? "형제자매 기준 1.8억원" : "기본 5.4억원 · 소득 1,000만원 초과 시 9억원");
+    lastSummary = [
+      "[명세] 건강보험 피부양자 판정",
+      "· 판정: " + (lose ? "탈락 (지역가입자 전환)" : (border ? "경계 — 공단 확인 필요" : "유지 (요건 충족)")),
+      "· 소득 합계 " + won(j.incomeTotal) + " / 기준 2,000만원",
+      "· 재산세 과표 " + won(j.propertyTotal) + " / 기준 " + manwon(propLimit),
+      lose ? "· 탈락 시 월 " + won(out.premium.total) + " (연 " + won(out.premium.total * 12) + ")"
+           : "· 탈락 시 예상 월 " + won(out.potential.total),
+      "직접 계산: https://myeongse.kr/health/"
+    ].join("\n");
+
     var html = '<div class="result-card">' +
       '<div class="result-head"><h2>판정 결과</h2><span class="stamp">2027년 요율 기준</span></div>' +
       toolsBlock() +
-      '<p class="hc-judge ' + (j.status === "lose" ? "lose" : (j.tone === "border" ? "border" : "keep")) + '">' +
-      esc(lab.big) + "</p>" +
-      '<p class="result-sub">' + esc(lab.sub) + "</p>";
+      '<div class="verdict">' +
+      '<div class="verdict-head"><span class="verdict-pill">피부양자 판정</span><span class="verdict-stamp">2027년 기준</span></div>' +
+      '<p class="verdict-label">' + label + "</p>" +
+      '<p class="verdict-amount ' + amountCls + '">' + amountText + (lose ? "" : "") + "</p>" +
+      '<p class="verdict-line">' + line + "</p>" +
+      gauges +
+      '<div class="verdict-actions">' + copyButton() + "</div></div>";
 
     if (j.reasons.length) {
       html += '<div class="hc-reasons"><strong>탈락 사유</strong><ul>' +
@@ -204,10 +294,9 @@
       html += '<div class="hc-reasons ok"><strong>요건 충족</strong><p>부양요건·소득요건·재산요건을 모두 넘지 않았습니다.</p></div>';
     }
 
-    if (j.status === "lose") {
-      html += '<p class="result-big neg">' + won(out.premium.total) + "</p>" +
-        '<p class="result-sub">탈락하면 한 달에 내는 돈 (건강보험 + 장기요양)</p>' +
-        '<p class="result-note">지금은 0원 → 탈락 시 연 ' + won(out.premium.total * 12) + "</p>" +
+    if (lose) {
+      html += '<p class="result-note">탈락하면 한 달에 내는 돈은 건강보험 ' + won(out.premium.health) +
+        " + 장기요양 " + won(out.premium.ltc) + "입니다.</p>" +
         premiumBlock(out.premium, "월 보험료 계산");
     } else {
       html += '<div class="hc-now">' +
@@ -233,9 +322,9 @@
 
     html += '<div class="hc-block"><h3>기준까지 남은 금액</h3>' +
       reverse.map(function (t) { return '<p class="hc-reverse">' + esc(t) + "</p>"; }).join("") +
-      line("소득 합계", won(j.incomeTotal), "기준 2,000만원") +
-      line("재산세 과표", won(j.propertyTotal), j.relation === "sibling" ? "형제자매 기준 1.8억원" : "기본 5.4억원 / 9억원") +
-      (j.business > 0 ? line("사업소득", won(j.business), "예외 기준 500만원") : "") +
+      line2("소득 합계", won(j.incomeTotal), "기준 2,000만원") +
+      line2("재산세 과표", won(j.propertyTotal), j.relation === "sibling" ? "형제자매 기준 1.8억원" : "기본 5.4억원 / 9억원") +
+      (j.business > 0 ? line2("사업소득", won(j.business), "예외 기준 500만원") : "") +
       "</div>";
 
     html += '<div class="hc-data">' + esc(out.dataNote) + "</div>" +
@@ -248,6 +337,13 @@
   function renderSide(out) {
     var annual = manOf("sideAnnual");
     var r = HealthCalc.sideIncome({ annual: annual, year: 2027 });
+    lastSummary = annual <= 0 ? "" : [
+      "[명세] 보수 외 소득 추가 보험료",
+      "· 연 보수 외 소득 " + won(annual),
+      r.excess > 0 ? "· 2,000만원 초과분 " + won(r.excess) + " → 월 추가 " + won(r.total) + " (연 " + won(r.total * 12) + ")"
+                   : "· 2,000만원 이하로 추가 보험료 없음",
+      "직접 계산: https://myeongse.kr/health/"
+    ].join("\n");
     var html = '<div class="result-card">' +
       '<div class="result-head"><h2>추가 보험료</h2><span class="stamp">2027년 요율 기준</span></div>' +
       '<p class="result-sub" style="margin-top:0">직장가입자 본인의 연 보수 외 소득</p>';
@@ -256,14 +352,23 @@
         "<p>강의료·원고료·자문료·배당·이자처럼 근로소득 외에 번 돈의 연간 합계입니다.</p></div></div>";
     }
     if (r.excess <= 0) {
-      return html +
-        '<p class="hc-judge keep">추가 보험료 없음</p>' +
-        '<p class="result-sub">보수 외 소득 ' + manwon(annual) + "은 기준 2,000만원 이하입니다.</p>" +
-        '<div class="hc-block">' + line("기준까지 남은 금액", manwon(r.threshold - annual), "2,000만원") + "</div>" +
+      return html + '<div class="verdict">' +
+        '<div class="verdict-head"><span class="verdict-pill">추가 보험료</span><span class="verdict-stamp">2027년 기준</span></div>' +
+        '<p class="verdict-label">보수 외 소득 기준</p>' +
+        '<p class="verdict-amount pos">추가 없음</p>' +
+        '<p class="verdict-line">연 보수 외 소득 <b>' + manwon(annual) + "</b>은 기준 2,000만원 이하입니다.</p>" +
+        gauge("보수 외 소득 (연)", annual, r.threshold, "기준 " + manwon(r.threshold) + " · 초과분에만 보험료") +
+        '<div class="verdict-actions">' + copyButton() + "</div></div>" +
         '<p class="small-note">기준을 넘으면 초과분에 대해서만 소득월액보험료가 붙습니다.</p></div>';
     }
-    html += '<p class="result-big neg">' + won(r.total) + "</p>" +
-      '<p class="result-sub">매달 보수월액보험료에 더해지는 금액</p>' +
+    html += '<div class="verdict">' +
+      '<div class="verdict-head"><span class="verdict-pill">추가 보험료</span><span class="verdict-stamp">2027년 기준</span></div>' +
+      '<p class="verdict-label">매달 더해지는 금액</p>' +
+      '<p class="verdict-amount neg">' + won(r.total) + "</p>" +
+      '<p class="verdict-line">연 보수 외 소득 <b>' + manwon(annual) + "</b> 중 기준 2,000만원 초과분 <b>" + won(r.excess) +
+      "</b>에 소득월액보험료가 붙습니다 (연 " + won(r.total * 12) + ").</p>" +
+      gauge("보수 외 소득 (연)", annual, r.threshold, "기준 " + manwon(r.threshold) + " · 초과분에만 보험료") +
+      '<div class="verdict-actions">' + copyButton() + "</div></div>" +
       '<div class="hc-block"><h3>계산</h3>' +
       line("연 보수 외 소득", won(annual), "") +
       line("기준 초과분", won(r.excess), "2,000만원 초과") +
@@ -474,6 +579,7 @@
       var btn = e.target.closest("[data-act]");
       if (!btn) return;
       var act = btn.getAttribute("data-act");
+      if (act === "copy") { copyText(lastSummary); return; }
       if (act === "clear") clearAll(true);
       else if (act === "demo") applyExample("keep");
     });

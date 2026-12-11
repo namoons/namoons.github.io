@@ -71,6 +71,74 @@
       "</div>";
   }
 
+
+  /* ---------------- 복사·토스트 (결과 공유) ---------------- */
+  var lastSummary = "";
+  function toast(msg) {
+    var t = document.getElementById("mToast");
+    if (!t) {
+      t = document.createElement("div");
+      t.id = "mToast";
+      t.className = "m-toast";
+      t.setAttribute("role", "status");
+      t.setAttribute("aria-live", "polite");
+      document.body.appendChild(t);
+    }
+    t.textContent = msg;
+    t.classList.add("is-on");
+    clearTimeout(t._hide);
+    t._hide = setTimeout(function () { t.classList.remove("is-on"); }, 2400);
+  }
+  function copyText(text) {
+    function done(ok) {
+      toast(ok ? "결과 요약을 복사했습니다. 톡방에 붙여 넣어 보세요."
+        : "복사가 막혔습니다. 화면의 요약을 길게 눌러 복사해 주세요.");
+    }
+    function fallback() {
+      try {
+        var ta = document.createElement("textarea");
+        ta.value = text;
+        ta.setAttribute("readonly", "");
+        ta.style.position = "fixed";
+        ta.style.top = "-1000px";
+        ta.style.opacity = "0";
+        document.body.appendChild(ta);
+        ta.select();
+        var ok = document.execCommand("copy");
+        document.body.removeChild(ta);
+        done(ok);
+      } catch (e) { done(false); }
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function () { done(true); }, fallback);
+    } else fallback();
+  }
+  function copyButton() {
+    return '<button type="button" class="btn-copy" data-act="copy">' +
+      '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="12" rx="2.4" fill="none" stroke="currentColor" stroke-width="2"/><path d="M15 6.2V5a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h1.2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>' +
+      '내 결과 요약 복사</button>' +
+      '<span class="copy-note">톡방·메모에 붙여 넣어 공유하세요</span>';
+  }
+  function verdictBars(rows) {
+    var max = Math.max.apply(null, rows.map(function (r) { return Math.abs(r.value); }).concat([1]));
+    return '<div class="verdict-bars">' + rows.map(function (r) {
+      var w = Math.round((Math.abs(r.value) / max) * 100);
+      if (r.value !== 0 && w < 5) w = 5;
+      return '<div class="vbar-row' + (r.best ? " is-best" : "") + '">' +
+        '<span class="vbar-name">' + esc(r.name) + "</span>" +
+        '<span class="vbar-track"><i class="vbar-fill' + (r.value < 0 ? " neg" : "") + '" style="width:' + (r.value === 0 ? 2 : w) + '%"></i></span>' +
+        '<span class="vbar-val">' + r.text + "</span></div>";
+    }).join("") + "</div>";
+  }
+  function stackBar(net, tax) {
+    var total = net + tax;
+    if (total <= 0) return "";
+    var netPct = Math.max(0, Math.min(100, (net / total) * 100));
+    return '<div class="stack"><i class="s-net" style="width:' + netPct.toFixed(1) + '%"></i><i class="s-tax" style="width:' + (100 - netPct).toFixed(1) + '%"></i></div>' +
+      '<div class="stack-legend"><span><i class="s-net"></i>실수령 <b>' + won(net) + "</b></span>" +
+      '<span><i class="s-tax"></i>세금 <b>' + won(tax) + "</b></span></div>";
+  }
+
   function bkRows(rows) {
     return '<div class="breakdown">' + rows.map(function (r) {
       var isSum = r[3] === "sum";
@@ -188,12 +256,27 @@
       ]);
     }
 
+    lastSummary = [
+      "[명세] 퇴직금·퇴직소득세",
+      "· 퇴직금(세전): " + won(s.pay),
+      s.eligible ? "· 세금 " + won(s.tax.total) + " → 실수령 " + won(s.net) + " (실효세율 " + pct(s.tax.effectiveRate, 2) + ")" : "· " + sub,
+      "· 근속 " + s.tax.years + "년 기준 · 지급일 " + dateText(s.lastWorkDate),
+      "직접 계산: https://myeongse.kr/retire/"
+    ].join("\n");
+
     return '<div class="result-card">' +
       '<div class="result-head"><h2>' + title + '</h2><span class="stamp">2026~2027년 세법</span></div>' +
       toolsBlock() +
-      '<p class="result-big' + (s.eligible ? "" : " neg") + '">' + headline + "</p>" +
+      '<div class="verdict">' +
+      '<div class="verdict-head"><span class="verdict-pill">퇴직금 판정</span><span class="verdict-stamp">세금까지 반영</span></div>' +
+      '<p class="verdict-label">' + (s.eligible ? "세후 실수령액" : "지급 여부") + "</p>" +
+      '<p class="verdict-amount ' + (s.eligible ? "pos" : "neg") + '">' + (s.eligible ? won(s.net) : "지급 대상 아님") + "</p>" +
+      '<p class="verdict-line">' + (s.eligible
+        ? "퇴직금 <b>" + won(s.pay) + "</b>에서 퇴직소득세·지방소득세 <b>" + won(s.tax.total) + "</b>을 빼면 실수령 <b class=\"is-good\">" + won(s.net) + "</b>입니다."
+        : sub) + "</p>" +
+      (s.eligible ? stackBar(s.net, s.tax.total) : "") +
+      '<div class="verdict-actions">' + copyButton() + "</div></div>" +
       '<p class="result-sub">' + sub + "</p>" +
-      (s.eligible ? '<p class="result-note">세금 ' + won(s.tax.total) + "을 빼면 실수령 <b>" + won(s.net) + "</b> · 실효세율 " + pct(s.tax.effectiveRate, 2) + "</p>" : "") +
       banner +
       '<div class="section-label">계산 내역 <span>퇴직금</span></div>' +
       bkRows(rows) +
@@ -264,12 +347,29 @@
       ["총 예상 수령액", won(u.total), "1일 × " + u.benefitDays + "일", "sum"]
     ];
 
+    lastSummary = [
+      "[명세] 실업급여(구직급여)",
+      "· 이직일 " + dateText(u.retirementDate) + " · " + u.year + "년 기준",
+      u.eligible ? "· 1일 " + won(u.daily) + " × " + u.benefitDays + "일 = 총 " + won(u.total)
+                 : "· " + headline,
+      u.eligible ? "· 월 환산 약 " + won(u.monthlyEquivalent) + " · 7일 대기 후 지급" : "· 고용센터 최종 판정 필요",
+      "직접 계산: https://myeongse.kr/retire/"
+    ].join("\n");
+
     return '<div class="result-card">' +
       '<div class="result-head"><h2>' + title + '</h2><span class="stamp">' + u.year + "년 이직 기준</span></div>" +
       toolsBlock() +
-      '<p class="result-big' + (u.eligible ? "" : " neg") + '">' + headline + "</p>" +
+      '<div class="verdict">' +
+      '<div class="verdict-head"><span class="verdict-pill">실업급여 판정</span><span class="verdict-stamp">' + u.year + "년 기준</span></div>" +
+      '<p class="verdict-label">' + (u.eligible ? "총 예상 수령액" : "수급 자격") + "</p>" +
+      '<p class="verdict-amount ' + (u.eligible ? "" : "neg") + '">' + (u.eligible ? won(u.total) : headline) + "</p>" +
+      '<p class="verdict-line">' + (u.eligible
+        ? "1일 <b>" + won(u.daily) + "</b> × 소정급여일수 <b>" + u.benefitDays + "</b>일 · 월 환산 약 <b>" + won(u.monthlyEquivalent) + "</b>"
+        : sub) + "</p>" +
+      (u.eligible ? '<p class="verdict-meta"><span>평균임금의 60% <b>' + won(u.sixty) + "</b></span><span>하한 <b>" + won(u.lower) + "</b></span><span>상한 <b>" + won(u.capDaily) + "</b></span></p>" : "") +
+      '<div class="verdict-actions">' + copyButton() + "</div></div>" +
       '<p class="result-sub">' + sub + "</p>" +
-      (u.eligible ? '<p class="result-note">월 환산 약 ' + won(u.monthlyEquivalent) + " · 7일 대기기간 뒤부터 실업인정일마다 지급</p>" : "") +
+      (u.eligible ? '<p class="result-note">7일 대기기간 뒤부터 실업인정일마다 지급됩니다.</p>' : "") +
       banner +
       '<div class="section-label">계산 내역 <span>구직급여</span></div>' +
       bkRows(rows) +
@@ -314,12 +414,31 @@
       ["절감액", signedWon(i.saving), "일시금 대비", "sum"]
     ];
 
+    lastSummary = [
+      "[명세] IRP 연금 vs 일시금",
+      "· 퇴직금 " + won(i.severancePay) + " (근속 " + i.serviceYears + "년)",
+      "· 일시금 세금 " + won(i.lump.total) + " → IRP 연금 세금 " + won(i.pension.total),
+      "· 절감액 " + signedWon(i.saving) + " (" + i.payoutYears + "년 수령 기준)",
+      "· 연 수령액 " + won(i.pension.annualPay) + " · 연 세금 약 " + won(i.pension.annualTotal),
+      "직접 계산: https://myeongse.kr/retire/"
+    ].join("\n");
+
     return '<div class="result-card">' +
       '<div class="result-head"><h2>' + title + '</h2><span class="stamp">2026년 세법</span></div>' +
       toolsBlock() +
-      '<p class="result-big pos">' + headline + "</p>" +
+      '<div class="verdict">' +
+      '<div class="verdict-head"><span class="verdict-pill">IRP 절세 판정</span><span class="verdict-stamp">' + i.payoutYears + "년 수령</span></div>" +
+      '<p class="verdict-label">일시금 대비 절감액</p>' +
+      '<p class="verdict-amount pos">' + (i.saving > 0 ? signedWon(i.saving) : won(0)) + "</p>" +
+      '<p class="verdict-line">' + (i.saving > 0
+        ? "일시금으로 받으면 세금 <b>" + won(i.lump.total) + "</b>, IRP 연금으로 받으면 <b class=\"is-good\">" + won(i.pension.total) + "</b>입니다."
+        : "퇴직소득세가 0원이라 IRP 연금수령의 절세 효과도 없습니다.") + "</p>" +
+      verdictBars([
+        { name: "일시금", value: i.lump.total, text: won(i.lump.total) },
+        { name: "IRP 연금", value: i.pension.total, text: won(i.pension.total), best: i.saving > 0 }
+      ]) +
+      '<div class="verdict-actions">' + copyButton() + "</div></div>" +
       '<p class="result-sub">' + sub + "</p>" +
-      '<p class="result-note">연 수령액 ' + won(i.pension.annualPay) + " · 연 세금 약 " + won(i.pension.annualTotal) + "</p>" +
       banner +
       '<div class="section-label">수령 방식 비교 <span>총액</span></div>' +
       bkRows(rows) +
@@ -357,10 +476,23 @@
       ["미사용 연차", l.unusedDays + "일", ""],
       ["연차수당", won(l.pay), "1일 통상임금 × 미사용 일수", "sum"]
     ];
+    lastSummary = [
+      "[명세] 미사용 연차수당",
+      "· 연차수당: " + won(l.pay),
+      "· 1일 통상임금 " + won(l.dailyOrdinary) + " × " + l.unusedDays + "일",
+      "· 월 통상임금 " + won(l.monthlyOrdinary) + " · 주 " + l.weeklyHours + "시간",
+      "직접 계산: https://myeongse.kr/retire/"
+    ].join("\n");
+
     return '<div class="result-card">' +
       '<div class="result-head"><h2>' + title + '</h2><span class="stamp">2026년 기준</span></div>' +
       toolsBlock() +
-      '<p class="result-big">' + headline + "</p>" +
+      '<div class="verdict">' +
+      '<div class="verdict-head"><span class="verdict-pill">연차수당 판정</span><span class="verdict-stamp">2026년 기준</span></div>' +
+      '<p class="verdict-label">받을 연차수당</p>' +
+      '<p class="verdict-amount">' + headline + "</p>" +
+      '<p class="verdict-line">월 통상임금 <b>' + won(l.monthlyOrdinary) + "</b> 기준 · 퇴직금과 별도로 받는 돈</p>" +
+      '<div class="verdict-actions">' + copyButton() + "</div></div>" +
       '<p class="result-sub">' + sub + "</p>" +
       '<p class="result-note">퇴직금과 별도로 받는 돈입니다. 퇴직 후 14일 이내 지급이 원칙이고, 못 받으면 3년 안에 청구할 수 있습니다.</p>' +
       '<div class="section-label">계산 내역 <span>연차수당</span></div>' +
@@ -536,7 +668,9 @@
     $("results").addEventListener("click", function (e) {
       var btn = e.target.closest("[data-act]");
       if (!btn) return;
-      if (btn.getAttribute("data-act") === "clear") clearAll();
+      var act = btn.getAttribute("data-act");
+      if (act === "copy") { copyText(lastSummary); return; }
+      if (act === "clear") clearAll();
       else applyDemo();
     });
 

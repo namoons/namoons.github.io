@@ -173,6 +173,69 @@
     return parts.join(" · ") + " (연 " + won(nt.applied * 12) + " 비과세)";
   }
 
+
+  /* ---------------- 복사·토스트 (결과 공유) ---------------- */
+  var lastSummary = "";
+  function plain(html) {
+    return String(html).replace(/<[^>]+>/g, "").replace(/\s+/g, " ").trim();
+  }
+  function toast(msg) {
+    var t = document.getElementById("mToast");
+    if (!t) {
+      t = document.createElement("div");
+      t.id = "mToast";
+      t.className = "m-toast";
+      t.setAttribute("role", "status");
+      t.setAttribute("aria-live", "polite");
+      document.body.appendChild(t);
+    }
+    t.textContent = msg;
+    t.classList.add("is-on");
+    clearTimeout(t._hide);
+    t._hide = setTimeout(function () { t.classList.remove("is-on"); }, 2400);
+  }
+  function copyText(text) {
+    function done(ok) {
+      toast(ok ? "결과 요약을 복사했습니다. 톡방에 붙여 넣어 보세요."
+        : "복사가 막혔습니다. 화면의 요약을 길게 눌러 복사해 주세요.");
+    }
+    function fallback() {
+      try {
+        var ta = document.createElement("textarea");
+        ta.value = text;
+        ta.setAttribute("readonly", "");
+        ta.style.position = "fixed";
+        ta.style.top = "-1000px";
+        ta.style.opacity = "0";
+        document.body.appendChild(ta);
+        ta.select();
+        var ok = document.execCommand("copy");
+        document.body.removeChild(ta);
+        done(ok);
+      } catch (e) { done(false); }
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function () { done(true); }, fallback);
+    } else fallback();
+  }
+  function copyButton() {
+    return '<button type="button" class="btn-copy" data-act="copy">' +
+      '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="12" rx="2.4" fill="none" stroke="currentColor" stroke-width="2"/><path d="M15 6.2V5a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h1.2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>' +
+      '내 결과 요약 복사</button>' +
+      '<span class="copy-note">톡방·메모에 붙여 넣어 공유하세요</span>';
+  }
+  function verdictBars(rows) {
+    var max = Math.max.apply(null, rows.map(function (r) { return Math.abs(r.value); }).concat([1]));
+    return '<div class="verdict-bars">' + rows.map(function (r) {
+      var w = Math.round((Math.abs(r.value) / max) * 100);
+      if (r.value !== 0 && w < 5) w = 5;
+      return '<div class="vbar-row' + (r.best ? " is-best" : "") + '">' +
+        '<span class="vbar-name">' + esc(r.name) + "</span>" +
+        '<span class="vbar-track"><i class="vbar-fill' + (r.value < 0 ? " neg" : "") + '" style="width:' + (r.value === 0 ? 2 : w) + '%"></i></span>' +
+        '<span class="vbar-val">' + r.text + "</span></div>";
+    }).join("") + "</div>";
+  }
+
   /* ---------------- 결과 카드 도구 ---------------- */
   function toolsBlock() {
     if (isDemo) {
@@ -289,16 +352,36 @@
       : '<div class="mw-check"><span class="mw-badge warn">최저임금 미달</span> 세전 월급이 2027년 최저임금 월 환산액 ' +
         won(mw.monthly) + "보다 <b>" + won(-mw.gap) + "</b> 낮습니다. 최저임금은 비과세를 포함한 세전 임금으로 판단합니다.</div>";
 
+    var delta = d.monthlyNet;
+    var verdictLine = delta < 0
+      ? "2027년에는 같은 연봉이면 월 <b class=\"is-warn\">" + won(Math.abs(delta)) + "</b> 덜 받습니다 (연 " + won(Math.abs(d.annualNet)) + "). 국민연금 5.0%·장기요양 13.90% 인상 영향입니다."
+      : (delta > 0
+        ? "2027년 월 실수령액이 오히려 <b class=\"is-good\">" + won(delta) + "</b> 늘어납니다. 소득세가 줄어든 경우입니다."
+        : "2026년과 2027년의 월 실수령액이 같습니다.");
+
+    lastSummary = [
+      "[명세] 2027년 월급 실수령액",
+      "· 2027년 세후 월급: " + won(b.monthly.net) + " (세전 월 " + won(b.monthly.gross) + ")",
+      "· 2026년 대비: " + signedWon(d.monthlyNet) + " (연 " + signedWon(d.annualNet) + ")",
+      "· 공제율 " + pct(b.effectiveRate) + " · 2027년 국민연금 5.0% 반영",
+      "직접 계산: https://myeongse.kr/salary/"
+    ].join("\n");
+
     return '<div class="result-card">' +
       '<div class="result-head"><h2>2027년 월 실수령액</h2><span class="stamp">2027년 1월 시행 기준</span></div>' +
       toolsBlock() +
-      '<p class="result-big">' + won(b.monthly.net) + "</p>" +
-      '<p class="result-sub">세전 월 ' + won(b.monthly.gross) + " · 공제율 " + pct(b.effectiveRate) +
-        (b.input.severanceIncluded ? " · 퇴직금 포함 연봉÷13" : "") + "</p>" +
-      '<p class="result-note">2026년 ' + won(a.monthly.net) + "보다 <b class=\"" + clsOf(d.monthlyNet) + "\">" +
-        signedWon(d.monthlyNet) + "</b> (연 " + signedWon(d.annualNet) + ")</p>" +
-      '<p class="result-note">' + nonTaxSummary(c.p) + "</p>" +
-      banner +
+      '<div class="verdict">' +
+      '<div class="verdict-head"><span class="verdict-pill">실수령 판정</span><span class="verdict-stamp">2027년 1월부터</span></div>' +
+      '<p class="verdict-label">세후 월 실수령액</p>' +
+      '<p class="verdict-amount">' + won(b.monthly.net) + "</p>" +
+      '<p class="verdict-line">' + verdictLine + "</p>" +
+      '<p class="verdict-meta"><span>세전 월 <b>' + won(b.monthly.gross) + "</b></span><span>공제율 <b>" + pct(b.effectiveRate) + "</b></span></p>" +
+      verdictBars([
+        { name: "2026년", value: a.monthly.net, text: won(a.monthly.net) },
+        { name: "2027년", value: b.monthly.net, text: won(b.monthly.net), best: b.monthly.net >= a.monthly.net }
+      ]) +
+      '<div class="verdict-actions">' + copyButton() + "</div></div>" +
+      '<p class="small-note">' + nonTaxSummary(c.p) + "</p>" +
       '<div class="section-label">항목별 비교 <span>월 기준</span></div>' +
       compareTable(c) +
       mwBanner +
@@ -376,13 +459,31 @@
 
     var better = d.monthlyNet > 0;
 
+    lastSummary = [
+      "[명세] 이직 세후 월 차액",
+      "· 세후 월 차액: " + signedWon(d.monthlyNet) + " (연 " + signedWon(d.annualNet) + ")",
+      "· 현 직장 월 " + won(o.current.monthly.net) + " → 이직 제안 월 " + won(o.offer.monthly.net),
+      "· 세전 총보상 " + signedPct(d.nominalRaise) + " → 실질 인상률 " + signedPct(d.realRaise),
+      "· 세금·4대보험을 빼면 인상분의 " + pct(d.totalComp > 0 ? d.annualNet / d.totalComp : 0, 0) + "가 손에 들어옵니다",
+      "직접 계산: https://myeongse.kr/salary/"
+    ].join("\n");
+
     return '<div class="result-card">' +
       '<div class="result-head"><h2>이직 세후 월 차액</h2><span class="stamp">2027년 요율 기준</span></div>' +
       toolsBlock() +
-      '<p class="result-big ' + clsOf(d.monthlyNet) + '">' + headline + "</p>" +
-      '<p class="result-sub">실질 인상률 ' + signedPct(d.realRaise) + " (세전 총보상 " + signedPct(d.nominalRaise) + ")</p>" +
-      '<p class="result-note">현 직장 월 ' + won(o.current.monthly.net) + " → 이직 후 월 " +
-        won(o.offer.monthly.net) + " · 연 " + signedWon(d.annualNet) + "</p>" +
+      '<div class="verdict">' +
+      '<div class="verdict-head"><span class="verdict-pill">이직 판정</span><span class="verdict-stamp">세후 기준</span></div>' +
+      '<p class="verdict-label">세후 월 실수령 차액</p>' +
+      '<p class="verdict-amount ' + clsOf(d.monthlyNet) + '">' + headline + "</p>" +
+      '<p class="verdict-line">실질 인상률 <b>' + signedPct(d.realRaise) + "</b> — 세전 총보상은 " + signedPct(d.nominalRaise) +
+        " 늘지만, 세금·4대보험을 빼면 인상분의 <b>" + pct(d.totalComp > 0 ? d.annualNet / d.totalComp : 0, 0) +
+        "</b>가 손에 들어옵니다.</p>" +
+      '<p class="verdict-meta"><span>현 직장 <b>' + won(o.current.monthly.net) + "</b></span><span>이직 제안 <b>" + won(o.offer.monthly.net) + "</b></span><span>연 " + signedWon(d.annualNet) + "</span></p>" +
+      verdictBars([
+        { name: "현 직장", value: o.current.monthly.net, text: won(o.current.monthly.net) },
+        { name: "이직 제안", value: o.offer.monthly.net, text: won(o.offer.monthly.net), best: better }
+      ]) +
+      '<div class="verdict-actions">' + copyButton() + "</div></div>" +
       banner +
       '<div class="section-label">조건 비교 <span>월 기준</span></div>' +
       offerRows(o) +
@@ -570,8 +671,10 @@
     $("results").addEventListener("click", function (e) {
       var btn = e.target.closest("[data-act]");
       if (!btn) return;
-      if (btn.getAttribute("data-act") === "clear") clearAll();
-      else applyDemo();
+      var act = btn.getAttribute("data-act");
+      if (act === "clear") clearAll();
+      else if (act === "demo") applyDemo();
+      else if (act === "copy") copyText(lastSummary);
     });
 
     /* 단위 가드 환산: 포커스 아웃 재렌더로 click이 사라질 수 있어 mousedown도 받습니다. */

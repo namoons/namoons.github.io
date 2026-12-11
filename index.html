@@ -63,19 +63,94 @@
 </header>
 
 <main>
-  <section class="hero wrap">
-    <p class="eyebrow">2026년 귀속 · 2027년 1~2월 정산 기준</p>
-    <h1>연말정산 계산기<br><span class="h1-sub">맞벌이 부부 ‘몰아주기’ 최적 분할까지</span></h1>
-    <p class="lede">
-      남편과 아내의 총급여, 부양가족, 카드·의료비·교육비·월세를 입력하면
-      <strong>누구에게 공제를 몰아줄 때 세금이 가장 적은지</strong> 세 가지 시나리오로 비교해 드립니다.
-      모든 계산은 이 브라우저 안에서만 이루어지고, 입력값은 어디로도 전송되지 않습니다.
-    </p>
-    <ul class="hero-badges">
-      <li>2026년 개정 세법 반영</li>
-      <li>실시간 계산</li>
-      <li>입력값 저장·전송 없음</li>
-    </ul>
+  <section class="hero hero--home">
+    <div class="wrap hero-inner">
+      <div class="hero-copy">
+        <p class="hero-kicker"><span class="dot" aria-hidden="true"></span>2026년 귀속 연말정산 계산기 · 10초 손익 진단</p>
+        <h1>내 연말정산,<br><span class="h1-accent">돌려받을 돈</span>이 보입니다</h1>
+        <p class="lede">
+          남편·아내의 총급여와 카드·의료비·교육비만 넣으면
+          <strong>누구에게 몰아줄 때 환급이 가장 큰지</strong> 세 가지 배분을 한 번에 비교합니다.
+          입력값은 브라우저 밖으로 나가지 않습니다.
+        </p>
+        <div class="hero-cta">
+          <a class="btn-cta" href="#calc">10초 만에 진단하기</a>
+          <a class="btn-quiet" href="#tools">상황별 진단 4종</a>
+        </div>
+        <ul class="hero-trust">
+          <li>2026년 개정 세법 반영</li>
+          <li>입력값 저장·전송 없음</li>
+          <li>결과 요약 복사·공유</li>
+        </ul>
+      </div>
+      <div class="hero-report-wrap">
+        <div class="hero-report" aria-hidden="true">
+          <div class="hr-top">
+            <span class="hr-pill">최적 분할 리포트</span>
+            <span class="hr-live">실시간</span>
+          </div>
+          <p class="hr-label">2026년 귀속 · 예상 환급 (지방소득세 포함)</p>
+          <p class="hr-amount">+1,282,055<span>원</span></p>
+          <p class="hr-line">자녀·교육비는 <b>남편</b>, 의료비는 <b>아내</b> → 한쪽에 몰아줄 때보다 <b>9만원</b> 더 돌려받습니다.</p>
+          <div class="hr-bars">
+            <div class="hr-bar"><span>남편에게</span><span class="hr-track"><i style="width:92%"></i></span><b>107만</b></div>
+            <div class="hr-bar"><span>아내에게</span><span class="hr-track"><i style="width:9%"></i></span><b>10만</b></div>
+            <div class="hr-bar is-best"><span>최적 분할</span><span class="hr-track"><i style="width:100%"></i></span><b>117만</b></div>
+          </div>
+          <p class="hr-foot">남편 6,000만 · 아내 4,000만 · 자녀 2명 예시</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="quick-section" id="tools">
+    <div class="wrap">
+      <div class="quick-head">
+        <div>
+          <h2>지금 내 상황을 고르세요</h2>
+          <p>복잡한 입력 없이, 궁금한 순간부터 10초 진단으로 시작합니다.</p>
+        </div>
+        <span class="qh-note">4가지 상황별 진단</span>
+      </div>
+      <div class="quick-grid">
+        <a class="quick-card qc--tax" href="./">
+          <span class="qc-icon" aria-hidden="true">💳</span>
+          <span class="qc-body">
+            <span class="qc-badge">최대 절세 비교</span>
+            <span class="qc-title">카드·의료비, 누구 앞으로 몰아야 환급이 최대일까?</span>
+            <span class="qc-meta">맞벌이 연말정산 · 3가지 배분 비교</span>
+          </span>
+          <span class="qc-go">10초 진단</span>
+        </a>
+        <a class="quick-card qc--salary" href="salary/">
+          <span class="qc-icon" aria-hidden="true">💼</span>
+          <span class="qc-body">
+            <span class="qc-badge">2026 vs 2027</span>
+            <span class="qc-title">연봉 오르면 세후 월급은 진짜 얼마 늘까?</span>
+            <span class="qc-meta">이직·연봉 실수령 · 실질 인상률</span>
+          </span>
+          <span class="qc-go">10초 진단</span>
+        </a>
+        <a class="quick-card qc--health" href="health/">
+          <span class="qc-icon" aria-hidden="true">🏥</span>
+          <span class="qc-body">
+            <span class="qc-badge">탈락 판정</span>
+            <span class="qc-title">추가 소득·재산 때문에 피부양자 탈락할까?</span>
+            <span class="qc-meta">건보 피부양자 · 탈락 시 월 보험료</span>
+          </span>
+          <span class="qc-go">10초 진단</span>
+        </a>
+        <a class="quick-card qc--retire" href="retire/">
+          <span class="qc-icon" aria-hidden="true">🧾</span>
+          <span class="qc-body">
+            <span class="qc-badge">세금까지 계산</span>
+            <span class="qc-title">퇴사하면 손에 쥐는 돈 &amp; IRP 절세액은?</span>
+            <span class="qc-meta">퇴직금·실업급여 · IRP vs 일시금</span>
+          </span>
+          <span class="qc-go">10초 진단</span>
+        </a>
+      </div>
+    </div>
   </section>
 
   <nav class="mobile-toc" aria-label="모바일 목차">
@@ -85,6 +160,11 @@
     <a href="#principle">몰아주기 원리</a>
     <a href="#faq">자주 묻는 질문</a>
   </nav>
+
+  <section class="wrap calc-intro">
+    <h2>직접 넣으면 더 정확합니다</h2>
+    <p>예시 값으로 시작합니다. 내 총급여·카드·의료비로 바꾸면 결과가 바로 다시 계산됩니다.</p>
+  </section>
 
   <section id="calc" class="wrap calc-wrap" aria-label="연말정산 계산기">
     <div class="calc-main">
