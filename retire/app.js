@@ -298,7 +298,7 @@
     var sub = "일시금 " + won(i.lump.total) + " → 연금 " + won(i.pension.total) + " (" + i.payoutYears + "년 수령)";
     var banner = i.pension.total === 0
       ? '<div class="diff-banner zero">퇴직소득세가 0원이라 IRP 연금수령의 세금 절감 효과도 없습니다.</div>'
-      : '<div class="diff-banner">IRP로 이체하면 이체 시점에 <b>원천징수 0원</b>이고, 연금으로 받는 동안 퇴직소득세를 ' +
+      : '<div class="diff-banner">퇴직금을 받은 날부터 60일 이내에 IRP로 입금하면 이체 시점에 <b>원천징수 0원</b>이고, 연금으로 받는 동안 퇴직소득세를 ' +
         (i.payoutYears <= 10 ? "30%" : (i.payoutYears <= 20 ? "35%" : "40%")) + " 덜 냅니다. " +
         "세금 " + won(i.lump.total) + "이 <b>" + won(i.pension.total) + "</b>로 줄어 " + signedWon(-i.saving) + " 차이입니다.</div>";
 
@@ -327,7 +327,7 @@
       '<div class="offer-card"><span class="oc-name">일시금</span><span class="oc-net">' + won(i.lump.net) + '</span><span class="oc-meta">세후 ' + won(i.lump.net) + " · 즉시 수령</span></div>" +
       '<div class="offer-card is-best"><span class="oc-name">IRP 연금 <span class="oc-badge">절세</span></span><span class="oc-net">' + won(i.pension.net) + '</span><span class="oc-meta">' + i.payoutYears + "년간 연 " + won(i.pension.annualPay) + "</span></div>" +
       "</div>" +
-      '<p class="small-note">IRP 연금수령은 만 55세 이후 연금수령 개시 신청, 가입 5년 경과, 연금수령한도 이내 인출 요건을 갖춰야 합니다. ' +
+      '<p class="small-note">IRP 연금수령은 만 55세 이후 연금수령 개시 신청, 가입 5년 경과, 연금수령한도 이내 인출 요건을 갖춰야 합니다. 퇴직금은 받은 날부터 60일 이내에 IRP에 입금해야 과세이연됩니다. ' +
       "2026년 지급분부터 실제 수령연차 20년 초과 구간은 50%가 적용됩니다. IRP 운용수익은 퇴직소득이 아니라 연금소득으로 따로 과세되고, 연 1,500만원 합산 판정에도 들어갑니다.</p>" +
       "</div>";
   }
