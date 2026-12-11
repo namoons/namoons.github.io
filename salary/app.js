@@ -11,26 +11,26 @@
   var isDemo = true;
   var applying = false;
 
-  /* ---------------- 직장인 캐릭터 리액션 (mood.js) ---------------- */
+  /* ---------------- 조선 계급 캐릭터 리액션 (mood.js) ---------------- */
   function moodHtml(m) {
     return (window.MyeongseMood && m) ? window.MyeongseMood.markup(m.k, m.q) : "";
   }
   /* 2026→2027 월 실수령 변화폭 → 5단계 표정 */
   function compareMood(delta) {
-    if (delta >= 100000) return { k: "cheers", q: "2027년엔 월 " + won(delta) + "이 더 들어옵니다. 소득세가 줄었네요!" };
-    if (delta > 0) return { k: "happy", q: "2027년이 월 " + won(delta) + " 더 들어옵니다. 나쁘지 않아!" };
-    if (delta === 0) return { k: "meh", q: "2026년과 2027년이 똑같습니다. 바뀐 게 없네요." };
-    if (delta >= -20000) return { k: "meh", q: "에게~~ 월 " + won(-delta) + "이 스쳐 갑니다. 커피 한 잔 값!" };
-    if (delta >= -50000) return { k: "sweat", q: "월 " + won(-delta) + "이 사라집니다. 거지꼴 직전!" };
-    return { k: "broke", q: "월 " + won(-delta) + " 감소… 연봉이 그대로인데 월급이 줄었습니다ㅠ" };
+    if (delta >= 100000) return { k: "cheers", q: "2027년엔 월 " + won(delta) + "이 더 들어오니, 이게 영의정 등극이로다!" };
+    if (delta > 0) return { k: "happy", q: "2027년이 월 " + won(delta) + " 더 들어오오. 부채질이 절로 나는구려!" };
+    if (delta === 0) return { k: "meh", q: "2026년과 2027년이 똑같소. 거둬도 거둬도 그대로니 상민의 한숨이오." };
+    if (delta >= -20000) return { k: "meh", q: "에게~~ 월 " + won(-delta) + "이 스쳐 가니 엽전 한 닢 값이오!" };
+    if (delta >= -50000) return { k: "sweat", q: "월 " + won(-delta) + "이 사라지오. 거지꼴 직전이니 호패를 꼭 쥐시오!" };
+    return { k: "broke", q: "월 " + won(-delta) + " 감소… 연봉은 그대로인데 녹봉이 털렸소ㅠ" };
   }
   /* 이직 제안의 세후 월 차액·실질 인상률 → 5단계 표정 */
   function offerMood(gap, realRaise) {
-    if (gap < 0) return { k: "broke", q: "이직하는데 세후 월급이 " + won(-gap) + " 줄어듭니다. 이건 아니지…" };
-    if (gap === 0) return { k: "meh", q: "이직해도 세후로는 똑같습니다. 커리어로 따져야겠네요." };
-    if (realRaise >= 0.2 || gap >= 500000) return { k: "cheers", q: "세후로 월 " + won(gap) + " 더! 이 정도면 이직은 성공각!" };
-    if (realRaise >= 0.08 || gap >= 150000) return { k: "happy", q: "세후 월 " + won(gap) + " 증가. 나쁘지 않은 제안입니다!" };
-    return { k: "meh", q: "인상은 인상인데… 세금 떼니 월 " + won(gap) + ", 쥐꼬리네요!" };
+    if (gap < 0) return { k: "broke", q: "관청을 옮기는데 세후 녹봉이 " + won(-gap) + " 줄어드니, 이건 짚신 거지 확정이오…" };
+    if (gap === 0) return { k: "meh", q: "옮겨도 세후로는 똑같소. 벼슬만 바뀌었지 곳간은 그대로외다." };
+    if (realRaise >= 0.2 || gap >= 500000) return { k: "cheers", q: "세후로 월 " + won(gap) + " 더! 이 정도면 영의정 등극이오!" };
+    if (realRaise >= 0.08 || gap >= 150000) return { k: "happy", q: "세후 월 " + won(gap) + " 증가. 양반의 품격은 갖췄구려!" };
+    return { k: "meh", q: "인상은 인상인데… 세금 떼니 월 " + won(gap) + ", 엽전 한 닢이오!" };
   }
 
   /* ---------------- 숫자·문자 도우미 ---------------- */
@@ -218,8 +218,8 @@
   }
   function copyText(text) {
     function done(ok) {
-      toast(ok ? "결과 요약을 복사했습니다. 톡방에 붙여 넣어 보세요."
-        : "복사가 막혔습니다. 화면의 요약을 길게 눌러 복사해 주세요.");
+      toast(ok ? "방서를 복사했소. 톡방에 붙여 보시오."
+        : "붓이 막혔소. 화면의 요약을 길게 눌러 복사하시오.");
     }
     function fallback() {
       try {
@@ -243,14 +243,14 @@
   function copyButton() {
     return '<button type="button" class="btn-copy" data-act="share">' +
       '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="17.5" cy="5.5" r="2.6" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="6.5" cy="12" r="2.6" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.5" cy="18.5" r="2.6" fill="none" stroke="currentColor" stroke-width="2"/><path d="m8.9 10.7 6.2-3.6M8.9 13.3l6.2 3.6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>' +
-      '공유하기</button>' +
+      '저잣거리에 소문내기</button>' +
       '<button type="button" class="btn-copy is-soft" data-act="image">' +
       '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4.5" width="18" height="15" rx="3" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="8.6" cy="10" r="1.6" fill="currentColor"/><path d="m5.2 17 4.4-4.4 2.9 2.9 2.4-2.4 3.9 3.9" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>' +
-      '이미지 저장</button>' +
+      '화첩(이미지) 저장</button>' +
       '<button type="button" class="btn-copy is-ghost" data-act="copy">' +
       '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="12" rx="2.4" fill="none" stroke="currentColor" stroke-width="2"/><path d="M15 6.2V5a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h1.2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>' +
-      '결과 요약 복사</button>' +
-      '<span class="copy-note">톡방에 붙여 넣거나 이미지 한 장으로 저장하세요</span>';
+      '방서 복사</button>' +
+      '<span class="copy-note">저잣거리에 소문내거나 화첩 한 장으로 남기시오</span>';
   }
   function verdictBars(rows) {
     var max = Math.max.apply(null, rows.map(function (r) { return Math.abs(r.value); }).concat([1]));
@@ -274,8 +274,8 @@
         "</div>";
     }
     return '<div class="result-tools">' +
-      '<button type="button" class="btn-tool" data-act="clear">모두 지우기</button>' +
-      '<button type="button" class="btn-tool" data-act="demo">예시 불러오기</button>' +
+      '<button type="button" class="btn-tool" data-act="clear">장부 지우기</button>' +
+      '<button type="button" class="btn-tool" data-act="demo">본보기 불러오기</button>' +
       "</div>";
   }
 
@@ -393,7 +393,7 @@
       "· 2027년 세후 월급: " + won(b.monthly.net) + " (세전 월 " + won(b.monthly.gross) + ")",
       "· 2026년 대비: " + signedWon(d.monthlyNet) + " (연 " + signedWon(d.annualNet) + ")",
       "· 공제율 " + pct(b.effectiveRate) + " · 2027년 국민연금 5.0% 반영",
-      "· 김명세 대리: " + mood.q,
+      "· 김명세: " + mood.q,
       "직접 계산: https://myeongse.kr/salary/"
     ].join("\n");
 
@@ -401,7 +401,7 @@
       '<div class="result-head"><h2>2027년 월 실수령액</h2><span class="stamp">2027년 1월 시행 기준</span></div>' +
       toolsBlock() +
       '<div class="verdict">' +
-      '<div class="verdict-head"><span class="verdict-pill">실수령 판정</span><span class="verdict-stamp">2027년 1월부터</span></div>' +
+      '<div class="verdict-head"><span class="verdict-pill">녹봉 실수령 판정</span><span class="verdict-stamp">2027년 1월부터</span></div>' +
       '<p class="verdict-label">세후 월 실수령액</p>' +
       '<p class="verdict-amount">' + won(b.monthly.net) + "</p>" +
       moodHtml(mood) +
@@ -497,7 +497,7 @@
       "· 현 직장 월 " + won(o.current.monthly.net) + " → 이직 제안 월 " + won(o.offer.monthly.net),
       "· 세전 총보상 " + signedPct(d.nominalRaise) + " → 실질 인상률 " + signedPct(d.realRaise),
       "· 세금·4대보험을 빼면 인상분의 " + pct(d.totalComp > 0 ? d.annualNet / d.totalComp : 0, 0) + "가 손에 들어옵니다",
-      "· 김명세 대리: " + mood.q,
+      "· 김명세: " + mood.q,
       "직접 계산: https://myeongse.kr/salary/"
     ].join("\n");
 
@@ -505,7 +505,7 @@
       '<div class="result-head"><h2>이직 세후 월 차액</h2><span class="stamp">2027년 요율 기준</span></div>' +
       toolsBlock() +
       '<div class="verdict">' +
-      '<div class="verdict-head"><span class="verdict-pill">이직 판정</span><span class="verdict-stamp">세후 기준</span></div>' +
+      '<div class="verdict-head"><span class="verdict-pill">관청 옮김 판정</span><span class="verdict-stamp">세후 기준</span></div>' +
       '<p class="verdict-label">세후 월 실수령 차액</p>' +
       '<p class="verdict-amount ' + clsOf(d.monthlyNet) + '">' + headline + "</p>" +
       moodHtml(mood) +

@@ -67,15 +67,15 @@
     ok("첫 진입 예시 배지", !!d.querySelector(".demo-badge"), d.querySelector(".demo-badge") && d.querySelector(".demo-badge").textContent);
     ok("첫 진입 환급액 +1,165,505원", has(d, "+1,165,505원"));
     ok("결과 카드 주택자금 칩", has(d, "주택자금 공제"));
-    ok("결과 카드 도구(내 값 입력하기)", !!byText(d, ".result-tools .btn-tool", "내 값 입력하기").length);
+    ok("결과 카드 도구(내 값 입력하기)", !!byText(d, ".result-tools .btn-tool", "내 장부 펴기").length);
 
-    click(win, d, byText(d, ".result-tools .btn-tool", "내 값 입력하기")[0]);
+    click(win, d, byText(d, ".result-tools .btn-tool", "내 장부 펴기")[0]);
     await sleep(220);
     ok("빈 상태 안내", has(d, "총급여를 입력하면 예상 환급액이 나타납니다"));
     ok("빈 상태에서 근로소득공제 0만원 문장 없음", !has(d, "근로소득공제 0만원"));
     ok("빈 상태에서 예시 배지 사라짐", !d.querySelector(".demo-badge"));
-    ok("도구가 모두 지우기/예시 불러오기로 전환",
-      !!byText(d, ".result-tools .btn-tool", "모두 지우기").length && !!byText(d, ".result-tools .btn-tool", "예시 불러오기").length);
+    ok("도구가 장부 지우기/본보기 불러오기로 전환",
+      !!byText(d, ".result-tools .btn-tool", "장부 지우기").length && !!byText(d, ".result-tools .btn-tool", "본보기 불러오기").length);
 
     setVal(win, d, "hGross", "5000");
     await sleep(220);
@@ -124,9 +124,9 @@
     ok("연금저축 600 + IRP 300 = 합산 900만원이면 한도 초과 없음", !has(d, "넘어 공제되지 않았습니다"));
 
     /* 예시 → 모드 전환 */
-    click(win, d, byText(d, ".result-tools .btn-tool", "예시 불러오기")[0] || byText(d, "#formArea button", "예시 불러오기")[0]);
+    click(win, d, byText(d, ".result-tools .btn-tool", "본보기 불러오기")[0] || byText(d, "#formArea button", "본보기 불러오기")[0]);
     await sleep(260);
-    ok("예시 불러오기 후 배지", !!d.querySelector(".demo-badge"));
+    ok("본보기 불러오기 후 배지", !!d.querySelector(".demo-badge"));
     click(win, d, d.getElementById("tabSingle"));
     await sleep(260);
     ok("1인 모드 예시: 자녀 0명", d.querySelectorAll("#children .child-row").length === 0,
@@ -195,7 +195,7 @@
     ok("비과세 한도 초과분 과세 전환 표시", has(d, "과세로 전환 300,000원"), d.getElementById("ntSummaryA").textContent);
 
     /* 이직 비교: 예시를 다시 불러온 뒤 이직 탭으로 */
-    click(win, d, byText(d, ".result-tools .btn-tool", "예시 불러오기")[0] || byText(d, ".form-buttons button", "예시 불러오기")[0]);
+    click(win, d, byText(d, ".result-tools .btn-tool", "본보기 불러오기")[0] || byText(d, ".form-buttons button", "본보기 불러오기")[0]);
     await sleep(260);
     click(win, d, d.getElementById("tabOffer"));
     await sleep(280);

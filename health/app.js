@@ -12,28 +12,28 @@
   var isDemo = true;
   var applying = false;
 
-  /* ---------------- 직장인 캐릭터 리액션 (mood.js) ---------------- */
+  /* ---------------- 조선 계급 캐릭터 리액션 (mood.js) ---------------- */
   function moodHtml(m) {
     return (window.MyeongseMood && m) ? window.MyeongseMood.markup(m.k, m.q) : "";
   }
   /* 피부양자 판정 → 5단계 표정 (탈락=거지꼴, 경계=위기, 유지=무난/환호) */
   function dependentMood(j, premiumTotal, potentialTotal, propLimit) {
     if (j.status === "lose")
-      return { k: "broke", q: "피부양자 탈락… 이제 매달 " + won(premiumTotal) + "이 그냥 나갑니다ㅠ" };
+      return { k: "broke", q: "피부양자 호패 박탈… 이제 매달 " + won(premiumTotal) + "이 그냥 나가오ㅠ" };
     if (j.tone === "border")
-      return { k: "sweat", q: "경계선! 한 끗만 넘으면 매달 " + won(potentialTotal) + "이 시작됩니다" };
+      return { k: "sweat", q: "경계선이오! 한 끗만 넘으면 매달 " + won(potentialTotal) + "이 시작되오" };
     var ri = j.incomeTotal / 20000000;
     var rp = propLimit > 0 ? j.propertyTotal / propLimit : 0;
     if (Math.max(ri, rp) <= 0.5)
-      return { k: "cheers", q: "여유 만만! 올해도 건보료 0원으로 버팁니다" };
-    return { k: "happy", q: "지금은 안전합니다. 요건 유지 중!" };
+      return { k: "cheers", q: "여유 만만! 올해도 건보료 0원으로 버티니 영의정 등극이오" };
+    return { k: "happy", q: "지금은 안전하오. 호패는 그대로 유지되는 중이오!" };
   }
   /* 보수 외 소득 추가 보험료 → 5단계 표정 */
   function sideMood(r) {
-    if (r.excess <= 0) return { k: "happy", q: "추가 보험료 0원! 이 정도면 무난합니다" };
-    if (r.total >= 100000) return { k: "broke", q: "매달 " + won(r.total) + " 추가… 부수입이 독이 됐습니다ㅠ" };
-    if (r.total >= 30000) return { k: "sweat", q: "매달 " + won(r.total) + " 더 나갑니다. 거지꼴 직전!" };
-    return { k: "meh", q: "매달 " + won(r.total) + "… 커피 한 잔 값이네요" };
+    if (r.excess <= 0) return { k: "happy", q: "추가 보험료 0원! 이 정도면 양반의 품격이오" };
+    if (r.total >= 100000) return { k: "broke", q: "매달 " + won(r.total) + " 추가… 부수입이 독이 됐으니 짚신 거지 확정이오ㅠ" };
+    if (r.total >= 30000) return { k: "sweat", q: "매달 " + won(r.total) + " 더 나가오. 거지꼴 직전!" };
+    return { k: "meh", q: "매달 " + won(r.total) + "… 엽전 한 닢 값이네요" };
   }
 
   /* ---------------- 입력 도우미 ---------------- */
@@ -172,14 +172,14 @@
   function toolsBlock() {
     if (isDemo) {
       return '<div class="result-tools">' +
-        '<span class="demo-badge">예시 데이터로 계산 중</span>' +
+        '<span class="demo-badge">본보기 장부로 셈 중</span>' +
         '<span class="demo-text">아래 숫자는 예시입니다. 한 칸이라도 고치면 이 배지가 사라집니다.</span>' +
-        '<button type="button" class="btn-tool is-primary" data-act="clear">내 값 입력하기</button>' +
+        '<button type="button" class="btn-tool is-primary" data-act="clear">내 장부 펴기</button>' +
         "</div>";
     }
     return '<div class="result-tools">' +
-      '<button type="button" class="btn-tool" data-act="clear">모두 지우기</button>' +
-      '<button type="button" class="btn-tool" data-act="demo">예시 불러오기</button>' +
+      '<button type="button" class="btn-tool" data-act="clear">장부 지우기</button>' +
+      '<button type="button" class="btn-tool" data-act="demo">본보기 불러오기</button>' +
       "</div>";
   }
 
@@ -203,8 +203,8 @@
   }
   function copyText(text) {
     function done(ok) {
-      toast(ok ? "결과 요약을 복사했습니다. 톡방에 붙여 넣어 보세요."
-        : "복사가 막혔습니다. 화면의 요약을 길게 눌러 복사해 주세요.");
+      toast(ok ? "방서를 복사했소. 톡방에 붙여 보시오."
+        : "붓이 막혔소. 화면의 요약을 길게 눌러 복사하시오.");
     }
     function fallback() {
       try {
@@ -228,14 +228,14 @@
   function copyButton() {
     return '<button type="button" class="btn-copy" data-act="share">' +
       '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="17.5" cy="5.5" r="2.6" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="6.5" cy="12" r="2.6" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.5" cy="18.5" r="2.6" fill="none" stroke="currentColor" stroke-width="2"/><path d="m8.9 10.7 6.2-3.6M8.9 13.3l6.2 3.6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>' +
-      '공유하기</button>' +
+      '저잣거리에 소문내기</button>' +
       '<button type="button" class="btn-copy is-soft" data-act="image">' +
       '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4.5" width="18" height="15" rx="3" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="8.6" cy="10" r="1.6" fill="currentColor"/><path d="m5.2 17 4.4-4.4 2.9 2.9 2.4-2.4 3.9 3.9" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>' +
-      '이미지 저장</button>' +
+      '화첩(이미지) 저장</button>' +
       '<button type="button" class="btn-copy is-ghost" data-act="copy">' +
       '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="12" rx="2.4" fill="none" stroke="currentColor" stroke-width="2"/><path d="M15 6.2V5a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h1.2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>' +
-      '결과 요약 복사</button>' +
-      '<span class="copy-note">톡방에 붙여 넣거나 이미지 한 장으로 저장하세요</span>';
+      '방서 복사</button>' +
+      '<span class="copy-note">저잣거리에 소문내거나 화첩 한 장으로 남기시오</span>';
   }
   function gauge(label, value, limit, foot) {
     var ratio = limit > 0 ? (value / limit) * 100 : 0;
@@ -299,15 +299,15 @@
       "· 재산세 과표 " + won(j.propertyTotal) + " / 기준 " + manwon(propLimit),
       lose ? "· 탈락 시 월 " + won(out.premium.total) + " (연 " + won(out.premium.total * 12) + ")"
            : "· 탈락 시 예상 월 " + won(out.potential.total),
-      "· 김명세 대리: " + mood.q,
+      "· 김명세: " + mood.q,
       "직접 계산: https://myeongse.kr/health/"
     ].join("\n");
 
     var html = '<div class="result-card">' +
-      '<div class="result-head"><h2>판정 결과</h2><span class="stamp">2027년 요율 기준</span></div>' +
+      '<div class="result-head"><h2>호패 판정 결과</h2><span class="stamp">2027년 요율 기준</span></div>' +
       toolsBlock() +
       '<div class="verdict">' +
-      '<div class="verdict-head"><span class="verdict-pill">피부양자 판정</span><span class="verdict-stamp">2027년 기준</span></div>' +
+      '<div class="verdict-head"><span class="verdict-pill">피부양자 호패 판정</span><span class="verdict-stamp">2027년 기준</span></div>' +
       '<p class="verdict-label">' + label + "</p>" +
       '<p class="verdict-amount ' + amountCls + '">' + amountText + (lose ? "" : "") + "</p>" +
       moodHtml(mood) +
@@ -376,7 +376,7 @@
       "· 연 보수 외 소득 " + won(annual),
       r.excess > 0 ? "· 2,000만원 초과분 " + won(r.excess) + " → 월 추가 " + won(r.total) + " (연 " + won(r.total * 12) + ")"
                    : "· 2,000만원 이하로 추가 보험료 없음",
-      "· 김명세 대리: " + mood.q,
+      "· 김명세: " + mood.q,
       "직접 계산: https://myeongse.kr/health/"
     ].join("\n");
     var html = '<div class="result-card">' +
@@ -388,7 +388,7 @@
     }
     if (r.excess <= 0) {
       return html + '<div class="verdict">' +
-        '<div class="verdict-head"><span class="verdict-pill">추가 보험료</span><span class="verdict-stamp">2027년 기준</span></div>' +
+        '<div class="verdict-head"><span class="verdict-pill">부업 추가 보험료</span><span class="verdict-stamp">2027년 기준</span></div>' +
         '<p class="verdict-label">보수 외 소득 기준</p>' +
         '<p class="verdict-amount pos">추가 없음</p>' +
         moodHtml(mood) +
@@ -398,7 +398,7 @@
         '<p class="small-note">기준을 넘으면 초과분에 대해서만 소득월액보험료가 붙습니다.</p></div>';
     }
     html += '<div class="verdict">' +
-      '<div class="verdict-head"><span class="verdict-pill">추가 보험료</span><span class="verdict-stamp">2027년 기준</span></div>' +
+      '<div class="verdict-head"><span class="verdict-pill">부업 추가 보험료</span><span class="verdict-stamp">2027년 기준</span></div>' +
       '<p class="verdict-label">매달 더해지는 금액</p>' +
       '<p class="verdict-amount neg">' + won(r.total) + "</p>" +
       moodHtml(mood) +

@@ -81,8 +81,8 @@
 
   function copyFallback(summary, note) {
     copyToClipboard(summary, function (ok) {
-      toast(ok ? (note || "이 브라우저는 공유 시트가 없어 결과 요약을 복사했습니다. 톡방에 붙여 넣어 보세요.")
-        : "복사가 막혔습니다. 화면의 요약을 길게 눌러 복사해 주세요.");
+      toast(ok ? (note || "이 브라우저에는 소문낼 창이 없어 결과 요약을 복사했소. 톡방에 붙여 보시오.")
+        : "붓이 막혔소. 화면의 요약을 길게 눌러 복사해 주세요.");
     });
   }
 
@@ -192,16 +192,16 @@
       }
     }
 
-    /* 직장인 캐릭터 리액션 (mood.js) */
+    /* 조선 계급 캐릭터 리액션 (mood.js) */
     var moodEl = pick(".mood", root);
     if (moodEl) {
       var tagEl = pick(".mood-tag", moodEl);
       var nameEl = tagEl ? tagEl.querySelector("b") : null;
-      var nameTxt = nameEl ? txt(nameEl) : "";
-      var whoTxt = tagEl ? txt(tagEl).replace(nameTxt, "").trim() : "";
+      var nameTxt = nameEl ? txt(nameEl).replace(/^[·ㆍ]\s*/, "") : "";
+      var whoTxt = tagEl ? txt(tagEl).replace(nameTxt, "").replace(/[·ㆍ]\s*$/, "").trim() : "";
       data.mood = {
         key: moodEl.getAttribute("data-mood") || "meh",
-        label: (whoTxt || "김명세 대리") + (nameTxt ? " · " + nameTxt : ""),
+        label: (whoTxt || "김명세") + (nameTxt ? " · " + nameTxt : ""),
         quote: txt(pick(".mood-quote", moodEl))
       };
     }
@@ -342,11 +342,11 @@
   }
 
 
-  /* 오른쪽 열: 캐릭터 + 등급 칩 + 대사 (흰 카드 안) */
+  /* 오른쪽 열: 조선 캐릭터 + 계급 배지 + 대사 (흰 카드 안) */
   function drawMoodColumn(ctx, mood, x, y, w, h) {
     var Mood = window.MyeongseMood;
     var meta = Mood.tier(mood.key);
-    var fig = Math.min(w - 30, 176);
+    var fig = Math.min(w - 18, 190);
     var mid = x + w / 2;
 
     /* 구분선 */
@@ -359,18 +359,41 @@
     ctx.stroke();
     ctx.restore();
 
-    Mood.draw(ctx, mood.key, mid - fig / 2, y, fig);
+    /* 한지 빛 무리 */
+    var cg = ctx.createRadialGradient(mid, y + fig * 0.46, fig * 0.08, mid, y + fig * 0.46, fig * 0.62);
+    cg.addColorStop(0, "rgba(255,247,229,.95)");
+    cg.addColorStop(1, "rgba(255,247,229,0)");
+    ctx.fillStyle = cg;
+    ctx.fillRect(mid - fig * 0.6, y - 8, fig * 1.2, fig + 16);
 
-    /* 등급 칩 */
+    if (!Mood.draw(ctx, mood.key, mid - fig / 2, y, fig)) {
+      /* 그림이 아직 안 왔을 때의 대비 */
+      text(ctx, meta.name, mid, y + fig * 0.55, 22, 800, meta.color, "center");
+    }
+
+    /* 계급 배지 — 관인(官) 낙관 + 계급 이름 */
     font(ctx, 16, 800);
-    var label = mood.label || ("김명세 대리 · " + meta.name);
-    var pw = Math.min(w - 8, ctx.measureText(label).width + 34);
+    var label = mood.label || (Mood.character + " · " + meta.name);
+    var pw = Math.min(w - 6, ctx.measureText(label).width + 78);
     var chipY = y + fig + 16;
-    roundRect(ctx, mid - pw / 2, chipY, pw, 32, 16);
+    var pillX = mid - pw / 2 + 12;
+    roundRect(ctx, pillX, chipY, pw, 32, 16);
     ctx.fillStyle = meta.color;
     ctx.fill();
     tracking(ctx, 0);
-    text(ctx, label, mid, chipY + 21.5, 16, 800, "#ffffff", "center");
+    text(ctx, label, pillX + pw / 2 + 10, chipY + 21.5, 16, 800, "#ffffff", "center");
+
+    ctx.save();
+    ctx.translate(pillX + 2, chipY + 16);
+    ctx.rotate(-0.09);
+    roundRect(ctx, -15, -15, 30, 30, 5);
+    ctx.fillStyle = "#B3261E";
+    ctx.fill();
+    ctx.strokeStyle = "rgba(255,255,255,.72)";
+    ctx.lineWidth = 1.6;
+    ctx.stroke();
+    text(ctx, "官", 0, 6.4, 16, 800, "#fff", "center");
+    ctx.restore();
 
     /* 대사 */
     if (mood.quote) {
@@ -587,10 +610,10 @@
       y += b.h;
     });
 
-    /* 오른쪽 열 — 김명세 대리 표정 + 한 줄 대사 */
+    /* 오른쪽 열 — 조선 캐릭터 표정 + 한 줄 대사 */
     if (mood) {
       var colW = innerW - contentW - 22;
-      var colH = Math.min(176 + 16 + 32 + 58 + 75, contentBottom - contentTop - 20);
+      var colH = Math.min(190 + 16 + 32 + 58 + 75, contentBottom - contentTop - 20);
       var colTop = contentTop + Math.max(6, ((contentBottom - contentTop) - colH) / 2);
       drawMoodColumn(ctx, mood, x0 + contentW + 22, colTop, colW, contentBottom - contentTop - 20);
     }
@@ -682,13 +705,15 @@
     var canvas = document.createElement("canvas");
     canvas.width = CARD_W * SCALE;
     canvas.height = CARD_H * SCALE;
-    fontsReady().then(function () {
+    /* 캐릭터 그림이 오기 전에 구우면 빈자리가 남으니, 글꼴과 그림을 함께 기다립니다. */
+    var figs = (data.mood && window.MyeongseMood) ? window.MyeongseMood.preload([data.mood.key]) : null;
+    Promise.all([fontsReady(), figs]).then(function () {
       try {
         render(canvas, data);
         download(canvas, fileName(summary));
-        toast("판정 카드 이미지를 저장했습니다. 사진첩·톡방에 붙여 넣어 보세요.");
+        toast("화첩에 저장했소. 사진첩·톡방에 붙여 보시오.");
       } catch (e) {
-        toast("이미지를 만들지 못했습니다. 잠시 후 다시 시도해 주세요.");
+        toast("화첩을 그리지 못했소. 잠시 후 다시 시도해 주세요.");
       }
     });
   }
@@ -696,6 +721,6 @@
   window.MYShare = {
     share: share,
     saveImage: saveImage,
-    copyText: function (summary) { copyFallback(summary, "결과 요약을 복사했습니다. 톡방에 붙여 넣어 보세요."); }
+    copyText: function (summary) { copyFallback(summary, "방서(결과 요약)를 복사했소. 톡방에 붙여 보시오."); }
   };
 })();

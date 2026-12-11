@@ -293,21 +293,22 @@ body {
 .hr-mood {
   display: flex; align-items: center; gap: 4px;
   margin-top: 12px; padding: 5px 10px 5px 4px;
-  border-radius: 14px; background: linear-gradient(120deg, #eef5ff, #f7fbff);
-  border: 1px solid #e4ecfb;
+  border-radius: 14px; background: linear-gradient(120deg, #f6f1e4, #fbf8ef);
+  border: 1px solid #e6dcc4;
 }
-.hr-mood-fig { flex: 0 0 auto; width: 50px; height: 50px; margin: -9px 0 -8px 0; }
-.hr-mood-fig svg { display: block; width: 100%; height: 100%; }
+.hr-mood-fig { flex: 0 0 auto; width: 56px; height: 56px; margin: -14px 0 -12px 0; }
+.hr-mood-fig svg, .hr-mood-fig img { display: block; width: 100%; height: 100%; object-fit: contain; }
 .hr-mood-say { margin: 0; font-size: 11.4px; font-weight: 800; line-height: 1.45; color: #1b2b45; letter-spacing: -.01em; }
 .hr-mood-say b { color: var(--brand); font-weight: 800; }
 .hr-mood-say { flex: 1 1 auto; min-width: 0; }
 .hr-mood-tag {
   flex: 0 0 auto; font-size: 10px; font-weight: 800; color: #fff;
-  background: #00a87c; padding: 3px 8px; border-radius: 999px; letter-spacing: .01em;
+  background: #9E2A2B; padding: 3px 8px; border-radius: 4px; letter-spacing: .02em;
 }
 @media (max-width: 420px) {
   .hr-mood-tag { display: none; }
   .hr-mood-say { font-size: 11px; }
+  .hr-mood-fig { width: 46px; height: 46px; }
 }
 
 .hero-float {
@@ -685,13 +686,31 @@ body.single-mode .pair-grid { grid-template-columns: 1fr; }
 .vbar-row.is-best .vbar-name { color: var(--green); }
 .verdict-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 15px; }
 
-/* 직장인 캐릭터 “김명세 대리” 리액션 */
+/* 조선 캐릭터 “김명세” 리액션 */
 .mood {
   display: flex; align-items: flex-end; gap: 6px;
-  margin: 12px 0 2px;
+  margin: 12px 0 10px;
 }
-.mood-fig { flex: 0 0 auto; width: 88px; height: 88px; margin: 0 0 -10px -6px; }
-.mood-fig svg { display: block; width: 100%; height: 100%; }
+.mood-fig {
+  position: relative; flex: 0 0 auto; width: 104px; height: 104px;
+  margin: 0 0 -4px -8px;
+}
+.mood-fig::before {
+  content: ""; position: absolute; inset: 2% -4% -2%;
+  background: radial-gradient(58% 58% at 50% 46%, rgba(255, 249, 235, .95), rgba(255, 249, 235, 0) 72%);
+}
+.mood-fig img {
+  position: relative; display: block; width: 100%; height: 100%; object-fit: contain;
+  filter: drop-shadow(0 5px 8px rgba(28, 36, 58, .14));
+}
+.mood-seal {
+  position: absolute; left: -2px; bottom: 10px; z-index: 1;
+  width: 21px; height: 21px; display: grid; place-items: center;
+  border-radius: 4px; background: #B3261E; color: #fff;
+  font-size: 12px; font-weight: 800; line-height: 1;
+  box-shadow: inset 0 0 0 1.5px rgba(255, 255, 255, .4), 0 2px 4px rgba(90, 20, 15, .28);
+  transform: rotate(-5deg);
+}
 .mood-say {
   position: relative; flex: 1 1 auto; min-width: 0;
   margin: 0 0 8px 4px; padding: 7px 11px 8px;
@@ -716,7 +735,8 @@ body.single-mode .pair-grid { grid-template-columns: 1fr; }
   color: #1b2b45; letter-spacing: -.012em;
 }
 @media (max-width: 560px) {
-  .mood-fig { width: 76px; height: 76px; margin-left: -8px; }
+  .mood-fig { width: 90px; height: 90px; margin-left: -10px; margin-bottom: -2px; }
+  .mood-seal { width: 18px; height: 18px; font-size: 10.5px; bottom: 9px; }
   .mood-quote { font-size: 12.4px; line-height: 1.42; }
   .mood-say { padding: 6px 10px 7px; margin-bottom: 7px; }
 }
@@ -1140,3 +1160,134 @@ ol.steps li::before {
   .mobile-toc { top: 60px; }
   section[id], #results { scroll-margin-top: 118px; }
 }
+
+/* =====================================================================
+   조선 컨셉 레이어 — 관아 띠 · 관아 방서(광고) 프레임
+   ===================================================================== */
+:root {
+  --ink-joseon: #1e1a15;
+  --paper: #fbf6ea;
+  --paper-2: #f2e7cd;
+  --paper-line: #d8c6a0;
+  --paper-ink: #4a3b23;
+  --seal: #b3261e;
+  --seal-soft: rgba(179, 38, 30, .1);
+}
+
+/* 상단 관아 띠 */
+.joseon-bar {
+  background: linear-gradient(90deg, #17140f, #241f17 55%, #17140f);
+  color: #efe3c6;
+  border-bottom: 1px solid rgba(216, 198, 160, .22);
+  font-size: 11.5px;
+  letter-spacing: .02em;
+}
+.joseon-bar .wrap { display: flex; align-items: center; justify-content: center; gap: 8px; min-height: 30px; }
+.joseon-bar .jb-seal {
+  display: inline-grid; place-items: center; width: 17px; height: 17px; border-radius: 3px;
+  background: var(--seal); color: #fff; font-size: 10px; font-weight: 800; line-height: 1;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .4);
+}
+.joseon-bar b { color: #f7ecd2; font-weight: 800; }
+.joseon-bar span.jb-sep { opacity: .38; }
+@media (max-width: 560px) {
+  .joseon-bar { font-size: 10.6px; }
+  .joseon-bar .jb-long { display: none; }
+}
+
+/* 관아 방서(벽보) — 애드센스 슬롯 프레임 */
+.ad-poster { max-width: 1120px; margin: 34px auto 6px; padding: 0 20px; }
+.ad-poster__frame {
+  position: relative;
+  border-radius: 5px;
+  padding: 30px 26px 22px;
+  color: var(--paper-ink);
+  background:
+    radial-gradient(140% 100% at 50% -10%, #fffdf5 0%, #fbf2dd 46%, #f4e8cd 100%);
+  border: 1px solid var(--paper-line);
+  box-shadow:
+    0 26px 44px -34px rgba(58, 41, 14, .55),
+    inset 0 0 0 5px #fffdf6,
+    inset 0 0 0 6px #e7d8b6,
+    inset 0 1px 0 rgba(255, 255, 255, .9);
+}
+/* 한지 결 */
+.ad-poster__frame::before {
+  content: ""; position: absolute; inset: 0; border-radius: 5px; pointer-events: none;
+  background:
+    repeating-linear-gradient(92deg, rgba(160, 132, 82, .035) 0 1px, transparent 1px 5px),
+    repeating-linear-gradient(2deg, rgba(160, 132, 82, .028) 0 1px, transparent 1px 7px);
+  opacity: .8;
+}
+/* 노끈과 대못 */
+.ad-poster__rope {
+  position: absolute; left: 34px; right: 34px; top: -11px; height: 12px; border-radius: 7px;
+  background: repeating-linear-gradient(115deg, #8a6b45 0 5px, #a9885d 5px 10px);
+  box-shadow: 0 3px 6px -2px rgba(50, 35, 12, .5), inset 0 1px 0 rgba(255, 233, 190, .45);
+}
+.ad-poster__nail {
+  position: absolute; top: -8px; width: 15px; height: 15px; border-radius: 50%;
+  background: radial-gradient(circle at 34% 30%, #f4ede0, #9c9081 55%, #574f42 100%);
+  box-shadow: 0 2px 4px rgba(40, 28, 10, .45), inset 0 -1px 1px rgba(255, 255, 255, .35);
+}
+.ad-poster__nail.l { left: 26px; }
+.ad-poster__nail.r { right: 26px; }
+
+.ad-poster__head { position: relative; display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 9px; text-align: center; }
+.ad-poster__seal {
+  display: inline-grid; place-items: center; width: 30px; height: 30px; border-radius: 5px;
+  background: var(--seal); color: #fff; font-size: 17px; font-weight: 800; line-height: 1;
+  transform: rotate(-4deg);
+  box-shadow: inset 0 0 0 2px rgba(255, 255, 255, .38), 0 3px 6px -2px rgba(90, 20, 15, .5);
+}
+.ad-poster__title { font-size: 18px; font-weight: 850; letter-spacing: .01em; color: #33281a; }
+.ad-poster__title em { font-style: normal; font-weight: 700; font-size: 13px; color: #8a7550; margin-left: 6px; }
+.ad-poster__tag {
+  font-size: 10.5px; font-weight: 800; letter-spacing: .06em; color: #8a7550;
+  border: 1px solid var(--paper-line); border-radius: 3px; padding: 2px 6px; background: rgba(255, 255, 255, .6);
+}
+
+.ad-poster__slot {
+  position: relative; margin: 16px auto 0; max-width: 970px; min-height: 132px;
+  display: grid; place-items: center;
+  border: 1px dashed #d5c29c; border-radius: 3px;
+  background: rgba(255, 255, 255, .55);
+  overflow: hidden;
+}
+.ad-poster__slot .adsbygoogle { display: block; width: 100%; }
+.ad-poster__slot:has(> ins.adsbygoogle) .ad-poster__ph,
+.ad-poster__slot.is-filled .ad-poster__ph { display: none; }
+.ad-poster__ph { padding: 22px 18px; text-align: center; }
+.ad-poster__ph-k {
+  display: inline-block; margin-bottom: 8px; padding: 2px 8px; border-radius: 3px;
+  background: var(--seal-soft); color: #9a2b23; font-size: 10.5px; font-weight: 800; letter-spacing: .06em;
+}
+.ad-poster__ph strong { display: block; font-size: 15px; font-weight: 800; letter-spacing: -.01em; color: #4a3b23; }
+.ad-poster__ph-d { display: block; margin-top: 5px; font-size: 12.5px; line-height: 1.6; color: #8a7550; }
+.ad-poster__foot {
+  margin-top: 12px; text-align: center; font-size: 11.5px; letter-spacing: .02em; color: #95805a;
+}
+.ad-poster__foot b { color: #6d5834; font-weight: 800; }
+@media (max-width: 560px) {
+  .ad-poster { margin-top: 26px; padding: 0 14px; }
+  .ad-poster__frame { padding: 26px 14px 16px; }
+  .ad-poster__rope { left: 18px; right: 18px; }
+  .ad-poster__nail.l { left: 12px; }
+  .ad-poster__nail.r { right: 12px; }
+  .ad-poster__title { font-size: 15.5px; }
+  .ad-poster__title em { display: block; margin: 2px 0 0; font-size: 11.5px; }
+  .ad-poster__slot { min-height: 112px; }
+  .ad-poster__ph { padding: 16px 12px; }
+  .ad-poster__ph strong { font-size: 13.6px; }
+  .ad-poster__ph-d { font-size: 11.6px; }
+}
+
+/* 절 제목 아래 사극 한 줄 — 본문의 정확한 수치 설명은 그대로 두고 목소리만 얹습니다 */
+.sec-note {
+  margin: -6px 0 20px;
+  padding: 2px 0 2px 11px;
+  border-left: 3px solid rgba(179, 38, 30, .55);
+  font-size: 13.6px; font-weight: 700; letter-spacing: -.01em; line-height: 1.6;
+  color: #7a6647;
+}
+@media (max-width: 560px) { .sec-note { font-size: 12.8px; margin-bottom: 16px; } }

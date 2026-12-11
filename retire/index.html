@@ -35,6 +35,14 @@
 <body>
 <a class="skip" href="#calc">계산기로 바로 가기</a>
 
+<div class="joseon-bar">
+  <div class="wrap">
+    <span class="jb-seal" aria-hidden="true">官</span>
+    <span><b>호조(戶曹) 명세청</b> <span class="jb-sep">·</span> 백성의 곳간을 지키는 셈</span>
+    <span class="jb-long"><span class="jb-sep">·</span> 2026년 개정 세법 반영 · 입력값은 브라우저 밖으로 나가지 않소</span>
+  </div>
+</div>
+
 <header class="site-head">
   <div class="wrap head-inner">
     <div class="head-left">
@@ -52,8 +60,8 @@
       </nav>
     </div>
     <div class="head-right">
-      <nav class="head-nav" aria-label="페이지 내 메뉴">
-        <a href="#calc">계산하기</a>
+      <nav class="head-nav" aria-label="페이지 안 길잡이">
+        <a href="#calc">셈해 보기</a>
         <a href="#basis">계산 기준</a>
         <a href="#cases">사례</a>
         <a href="#faq">자주 묻는 질문</a>
@@ -67,9 +75,9 @@
   <section class="hero hero--page">
     <div class="wrap hero-page-inner">
       <p class="eyebrow">퇴직금·실업급여·IRP 계산기 · 2026년 확정 기준 · 2026. 12. 11. 확인</p>
-      <h1>퇴사하면 손에 쥐는 돈,<br><span class="h1-sub">세금까지 빼면 얼마일까?</span></h1>
+      <h1>관청을 떠나면 쥐는 엽전,<br><span class="h1-sub">세금까지 빼면 얼마인가?</span></h1>
       <p class="lede">
-        퇴직금은 <strong>평균임금</strong>으로 계산하고, 평균임금이 통상임금보다 적으면 <strong>통상임금</strong>을 씁니다. 여기서 <strong>퇴직소득세</strong>를 빼고, IRP와 일시금 중 어느 쪽이 유리한지 비교합니다. 실업급여는 나이·피보험기간으로 받는 날수와 총액을 계산합니다.
+        퇴직금은 <strong>평균임금</strong>으로 셈하고, 평균임금이 통상임금보다 적으면 <strong>통상임금</strong>을 쓰오. 여기서 <strong>퇴직소득세</strong>를 빼고, IRP와 일시금 중 어느 쪽이 유리한지 견주어 보오. 실업급여는 나이·피보험기간으로 받는 날수와 총액을 셈하오.
       </p>
       <ul class="hero-badges">
         <li>퇴직금 1년 미만 미발생</li>
@@ -77,7 +85,7 @@
         <li>IRP vs 일시금 절세</li>
         <li>2027 실업급여 하한 68,480원</li>
       </ul>
-      <div class="cross-links"><span class="cl-label">다른 진단</span><a href="../">💳 연말정산 환급</a><a href="../salary/">💼 이직·연봉 실수령</a><a href="../health/">🏥 피부양자 판정</a></div>
+      <div class="cross-links"><span class="cl-label">다른 셈</span><a href="../">💳 연말정산 환급</a><a href="../salary/">💼 이직·연봉 실수령</a><a href="../health/">🏥 피부양자 판정</a></div>
     </div>
   </section>
 
@@ -134,8 +142,8 @@
         <div class="form-foot">
           <span class="hint" style="margin:0">입력을 바꾸면 바로 다시 계산됩니다.</span>
           <div class="form-buttons">
-            <button type="button" class="btn-ghost" id="resetBtn">모두 지우기</button>
-            <button type="button" class="btn-ghost" id="demoBtn">예시 불러오기</button>
+            <button type="button" class="btn-ghost" id="resetBtn">장부 지우기</button>
+            <button type="button" class="btn-ghost" id="demoBtn">본보기 불러오기</button>
           </div>
         </div>
       </form>
@@ -184,8 +192,8 @@
         <div class="form-foot">
           <span class="hint" style="margin:0">이직일·나이·가입기간을 바꾸면 바로 다시 계산됩니다.</span>
           <div class="form-buttons">
-            <button type="button" class="btn-ghost" id="resetBtn2">모두 지우기</button>
-            <button type="button" class="btn-ghost" id="demoBtn2">예시 불러오기</button>
+            <button type="button" class="btn-ghost" id="resetBtn2">장부 지우기</button>
+            <button type="button" class="btn-ghost" id="demoBtn2">본보기 불러오기</button>
           </div>
         </div>
       </form>
@@ -212,8 +220,8 @@
         <div class="form-foot">
           <span class="hint" style="margin:0">퇴직금·근속연수를 바꾸면 바로 다시 계산됩니다.</span>
           <div class="form-buttons">
-            <button type="button" class="btn-ghost" id="resetBtn3">모두 지우기</button>
-            <button type="button" class="btn-ghost" id="demoBtn3">예시 불러오기</button>
+            <button type="button" class="btn-ghost" id="resetBtn3">장부 지우기</button>
+            <button type="button" class="btn-ghost" id="demoBtn3">본보기 불러오기</button>
           </div>
         </div>
       </form>
@@ -236,8 +244,8 @@
         <div class="form-foot">
           <span class="hint" style="margin:0">월 통상임금·미사용 일수를 바꾸면 바로 다시 계산됩니다.</span>
           <div class="form-buttons">
-            <button type="button" class="btn-ghost" id="resetBtn4">모두 지우기</button>
-            <button type="button" class="btn-ghost" id="demoBtn4">예시 불러오기</button>
+            <button type="button" class="btn-ghost" id="resetBtn4">장부 지우기</button>
+            <button type="button" class="btn-ghost" id="demoBtn4">본보기 불러오기</button>
           </div>
         </div>
       </form>
@@ -248,8 +256,31 @@
   </section>
 
   <!-- 2026~2027 변화 -->
+  <!-- 광고 슬롯: 관아 방서(벽보) 프레임. 애드센스 승인 뒤 .ad-poster__slot 안에 <ins class="adsbygoogle"> 를 넣으면 자리표시가 사라집니다. -->
+  <aside class="ad-poster" aria-label="광고">
+    <div class="ad-poster__frame">
+      <span class="ad-poster__rope" aria-hidden="true"></span>
+      <span class="ad-poster__nail l" aria-hidden="true"></span>
+      <span class="ad-poster__nail r" aria-hidden="true"></span>
+      <div class="ad-poster__head">
+        <span class="ad-poster__seal" aria-hidden="true">官</span>
+        <strong class="ad-poster__title">관아 방서<em>(조정 공고)</em></strong>
+        <span class="ad-poster__tag">광고</span>
+      </div>
+      <div class="ad-poster__slot" data-ad-slot="retire-mid">
+        <div class="ad-poster__ph">
+          <span class="ad-poster__ph-k">광고 자리 · 아직 비어 있소</span>
+          <strong>이 자리에 조정의 방서가 붙을 것이오</strong>
+          <span class="ad-poster__ph-d">애드센스가 승인되면 저잣거리 협찬이 이 벽보에 실립니다. 셈과 판정은 그대로 무료요.</span>
+        </div>
+      </div>
+      <p class="ad-poster__foot"><b>백성들은 필히 숙지하라</b> · 저잣거리 상단 협찬</p>
+    </div>
+  </aside>
+
   <section id="changes" class="wrap prose">
     <h2>2026~2027년, 퇴직 정산에서 달라지는 것</h2>
+    <p class="sec-note">정산의 틀은 그대로요, 달라지는 것은 몇 가지요.</p>
     <p>
       퇴직금과 퇴직소득세의 계산 구조는 2026년과 2027년이 같습니다. 달라지는 것은 <strong>실업급여의 하한액</strong>과
       <strong>IRP 연금수령 50% 구간</strong>입니다. 아래 값은 2026년 12월 11일 현재 법령·고시로 확인한 것입니다.
@@ -284,6 +315,7 @@
   <!-- 계산 기준 -->
   <section id="basis" class="wrap prose">
     <h2>계산 기준 — 퇴직금이 세후 실수령액이 되기까지</h2>
+    <p class="sec-note">퇴직엽전이 세후로 어떻게 줄어드는지 한 줄씩 보이오.</p>
     <p>
       이 계산기는 <strong>재직일수 → 평균임금 → 통상임금 비교 → 퇴직금 → 퇴직소득세 → 실수령</strong> 순서로 계산합니다.
       아래는 2017년 1월 2일 입사, 2026년 12월 31일 마지막 근무(재직 3,651일), 3개월 임금 1,200만원, 연간 상여 400만원,
@@ -403,7 +435,8 @@
 
   <!-- 사례 -->
   <section id="cases" class="wrap prose">
-    <h2>구체적 사례 — 같은 퇴직금도 세후로 이만큼 달라집니다</h2>
+    <h2>구체적 사례 — 같은 퇴직엽전도 세후로 이만큼 갈리오</h2>
+    <p class="sec-note">같은 엽전도 근속과 세금에 따라 이만큼 갈리오.</p>
     <p>
       아래 값은 모두 이 계산기로 산출한 것입니다. 마지막 근무일은 2026년 12월 31일(퇴직일 2027년 1월 1일)이고,
       퇴직소득세는 2026·2027년 공통 기준입니다. 계산기 입력 칸에 같은 조건을 넣으면 동일한 숫자가 나옵니다.
@@ -543,7 +576,8 @@
 
   <!-- 확인 목록 -->
   <section class="wrap prose">
-    <h2>퇴직 전에 확인할 것</h2>
+    <h2>관청을 떠나기 전에 확인할 것</h2>
+    <p class="sec-note">관청을 떠나기 전 챙길 것들을 적어 두었소.</p>
     <ul class="checklist">
       <li><strong>퇴직금 정산서</strong> — 평균임금에 상여금 3/12과 이미 지급된 연차수당 3/12이 들어갔는지 확인하세요. 빠지면 퇴직금이 수백만원 줄 수 있습니다.</li>
       <li><strong>통상임금</strong> — 기본급·고정수당이 통상임금에 들어갑니다. 평균임금이 이보다 낮으면 통상임금으로 다시 계산해야 합니다.</li>

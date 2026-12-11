@@ -35,6 +35,14 @@
 <body>
 <a class="skip" href="#calc">계산기로 바로 가기</a>
 
+<div class="joseon-bar">
+  <div class="wrap">
+    <span class="jb-seal" aria-hidden="true">官</span>
+    <span><b>호조(戶曹) 명세청</b> <span class="jb-sep">·</span> 백성의 곳간을 지키는 셈</span>
+    <span class="jb-long"><span class="jb-sep">·</span> 2026년 개정 세법 반영 · 입력값은 브라우저 밖으로 나가지 않소</span>
+  </div>
+</div>
+
 <header class="site-head">
   <div class="wrap head-inner">
     <div class="head-left">
@@ -52,8 +60,8 @@
       </nav>
     </div>
     <div class="head-right">
-      <nav class="head-nav" aria-label="페이지 내 메뉴">
-        <a href="#calc">계산하기</a>
+      <nav class="head-nav" aria-label="페이지 안 길잡이">
+        <a href="#calc">셈해 보기</a>
         <a href="#changes">2027년 달라진 점</a>
         <a href="#tips">이직 협상 팁</a>
         <a href="#faq">자주 묻는 질문</a>
@@ -66,10 +74,10 @@
 <main>
   <section class="hero hero--page">
     <div class="wrap hero-page-inner">
-      <p class="eyebrow">2027 월급 실수령액 계산기 · 2026 vs 2027 · 2026년 11월 확인</p>
-      <h1>연봉 올랐는데,<br><span class="h1-sub">세후 월급은 진짜 얼마 늘까?</span></h1>
+      <p class="eyebrow">2027년 녹봉 실수령액 계산기 · 2026 vs 2027 · 2026년 11월 확인</p>
+      <h1>연봉은 올랐는데,<br><span class="h1-sub">세후 녹봉은 얼마나 불었나?</span></h1>
       <p class="lede">
-        2027년 국민연금 요율이 4.75%에서 5.0%로, 장기요양보험료가 13.14%에서 13.90%로 오릅니다. 같은 연봉이어도 <strong>2027년 실수령액은 달라집니다.</strong> 이직 제안은 세전이 아니라 <strong>세후로 얼마가 오르는지</strong> 비교하세요. 모든 계산은 브라우저 안에서만 이루어집니다.
+        조정이 국민연금 요율을 4.75%에서 5.0%로, 장기요양보험료를 13.14%에서 13.90%로 올렸소. 같은 봉급이라도 <strong>2027년 실수령액은 달라지오.</strong> 이직 제안은 세전이 아니라 <strong>세후로 얼마가 오르는지</strong> 따져 보시오. 모든 셈은 브라우저 안에서만 이루어지오.
       </p>
       <ul class="hero-badges">
         <li>국민연금 4.75% → 5.0%</li>
@@ -77,7 +85,7 @@
         <li>이직 실질 인상률</li>
         <li>입력값 저장·전송 없음</li>
       </ul>
-      <div class="cross-links"><span class="cl-label">다른 진단</span><a href="../">💳 연말정산 환급</a><a href="../health/">🏥 피부양자 판정</a><a href="../retire/">🧾 퇴직금·실업급여</a></div>
+      <div class="cross-links"><span class="cl-label">다른 셈</span><a href="../">💳 연말정산 환급</a><a href="../health/">🏥 피부양자 판정</a><a href="../retire/">🧾 퇴직금·실업급여</a></div>
     </div>
   </section>
 
@@ -154,8 +162,8 @@
         <div class="form-foot">
           <span class="hint" style="margin:0">입력을 바꾸면 바로 다시 계산됩니다.</span>
           <div class="form-buttons">
-            <button type="button" class="btn-ghost" id="resetBtn">모두 지우기</button>
-            <button type="button" class="btn-ghost" id="demoBtn">예시 불러오기</button>
+            <button type="button" class="btn-ghost" id="resetBtn">장부 지우기</button>
+            <button type="button" class="btn-ghost" id="demoBtn">본보기 불러오기</button>
           </div>
         </div>
       </div>
@@ -236,8 +244,8 @@
         <div class="form-foot">
           <span class="hint" style="margin:0">현 직장과 제안 조건을 바꾸면 바로 다시 계산됩니다.</span>
           <div class="form-buttons">
-            <button type="button" class="btn-ghost" id="resetBtn2">모두 지우기</button>
-            <button type="button" class="btn-ghost" id="demoBtn2">예시 불러오기</button>
+            <button type="button" class="btn-ghost" id="resetBtn2">장부 지우기</button>
+            <button type="button" class="btn-ghost" id="demoBtn2">본보기 불러오기</button>
           </div>
         </div>
       </div>
@@ -248,8 +256,31 @@
   </section>
 
   <!-- 2027년 달라지는 점 -->
+  <!-- 광고 슬롯: 관아 방서(벽보) 프레임. 애드센스 승인 뒤 .ad-poster__slot 안에 <ins class="adsbygoogle"> 를 넣으면 자리표시가 사라집니다. -->
+  <aside class="ad-poster" aria-label="광고">
+    <div class="ad-poster__frame">
+      <span class="ad-poster__rope" aria-hidden="true"></span>
+      <span class="ad-poster__nail l" aria-hidden="true"></span>
+      <span class="ad-poster__nail r" aria-hidden="true"></span>
+      <div class="ad-poster__head">
+        <span class="ad-poster__seal" aria-hidden="true">官</span>
+        <strong class="ad-poster__title">관아 방서<em>(조정 공고)</em></strong>
+        <span class="ad-poster__tag">광고</span>
+      </div>
+      <div class="ad-poster__slot" data-ad-slot="salary-mid">
+        <div class="ad-poster__ph">
+          <span class="ad-poster__ph-k">광고 자리 · 아직 비어 있소</span>
+          <strong>이 자리에 조정의 방서가 붙을 것이오</strong>
+          <span class="ad-poster__ph-d">애드센스가 승인되면 저잣거리 협찬이 이 벽보에 실립니다. 셈과 판정은 그대로 무료요.</span>
+        </div>
+      </div>
+      <p class="ad-poster__foot"><b>백성들은 필히 숙지하라</b> · 저잣거리 상단 협찬</p>
+    </div>
+  </aside>
+
   <section id="changes" class="wrap prose">
-    <h2>2027년 1월, 월급에서 달라지는 것</h2>
+    <h2>2027년 1월, 녹봉에서 달라지는 것</h2>
+    <p class="sec-note">2027년 1월부터 녹봉에서 달라지는 것은 이 몇 가지요.</p>
     <p>
       2027년에는 국민연금 요율이 법정 일정대로 오르고, 건강보험료율은 동결되지만 장기요양보험료율이 함께 오릅니다.
       소득세 과세표준과 공제 제도는 2026년 세제개편안에 변경이 없어 <strong>현행 기준이 그대로 이어집니다.</strong>
@@ -362,6 +393,7 @@
   <!-- 계산 방법 -->
   <section id="basis" class="wrap prose">
     <h2>계산 기준 — 연봉 5,000만원이 3,608,707원이 되기까지</h2>
+    <p class="sec-note">연봉 5,000만원이 3,608,707원이 되기까지의 장부를 그대로 펴 보이오.</p>
     <p>
       이 계산기는 <strong>세전 연봉 → 월 급여 → 비과세 분리 → 4대보험 → 연간 소득세 → 월 실수령</strong> 순서로 계산합니다.
       아래는 연봉 5,000만원(퇴직금 별도), 부양가족 2명·자녀 1명, 월 식대 20만원이라는 조건에서 계산기가 실제로 거치는 과정입니다.
@@ -490,7 +522,8 @@
 
   <!-- 이직 사례 -->
   <section id="cases" class="wrap prose">
-    <h2>이직·연봉 협상 실제 계산 사례 4건</h2>
+    <h2>어떤 관청으로 옮기면 녹봉이 얼마나 불까 — 이직·연봉 협상 사례 4건</h2>
+    <p class="sec-note">같은 봉급이라도 관청을 옮기면 손에 쥐는 엽전이 달라지오.</p>
     <p>
       아래 사례는 모두 <strong>부양가족 2명, 자녀 1명, 월 식대 20만원, 퇴직금 별도, 2027년 요율, 고용보험 0.9%</strong>를
       가정하고 이 계산기로 산출한 값입니다. 계산기 입력 칸에 같은 조건을 넣으면 동일한 숫자가 나옵니다.
@@ -611,7 +644,8 @@
 
   <!-- 이직 팁 -->
   <section id="tips" class="wrap prose">
-    <h2>이직 연봉 협상에서 실수하기 쉬운 5가지</h2>
+    <h2>이직 협상에서 실수하기 쉬운 5가지</h2>
+    <p class="sec-note">협상 자리에서 놓치기 쉬운 다섯 가지를 적어 두었소.</p>
     <p>
       이직 제안을 비교할 때 세전 연봉만 보면 실제로 손에 들어오는 돈을 놓치기 쉽습니다.
       아래 다섯 가지를 확인하면 같은 연봉이라도 조건을 정확히 비교할 수 있습니다.

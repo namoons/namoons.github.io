@@ -66,8 +66,8 @@
         "</div>";
     }
     return '<div class="result-tools">' +
-      '<button type="button" class="btn-tool" data-act="clear">모두 지우기</button>' +
-      '<button type="button" class="btn-tool" data-act="demo">예시 불러오기</button>' +
+      '<button type="button" class="btn-tool" data-act="clear">장부 지우기</button>' +
+      '<button type="button" class="btn-tool" data-act="demo">본보기 불러오기</button>' +
       "</div>";
   }
 
@@ -91,8 +91,8 @@
   }
   function copyText(text) {
     function done(ok) {
-      toast(ok ? "결과 요약을 복사했습니다. 톡방에 붙여 넣어 보세요."
-        : "복사가 막혔습니다. 화면의 요약을 길게 눌러 복사해 주세요.");
+      toast(ok ? "방서를 복사했소. 톡방에 붙여 보시오."
+        : "붓이 막혔소. 화면의 요약을 길게 눌러 복사하시오.");
     }
     function fallback() {
       try {
@@ -116,14 +116,14 @@
   function copyButton() {
     return '<button type="button" class="btn-copy" data-act="share">' +
       '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="17.5" cy="5.5" r="2.6" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="6.5" cy="12" r="2.6" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.5" cy="18.5" r="2.6" fill="none" stroke="currentColor" stroke-width="2"/><path d="m8.9 10.7 6.2-3.6M8.9 13.3l6.2 3.6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>' +
-      '공유하기</button>' +
+      '저잣거리에 소문내기</button>' +
       '<button type="button" class="btn-copy is-soft" data-act="image">' +
       '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4.5" width="18" height="15" rx="3" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="8.6" cy="10" r="1.6" fill="currentColor"/><path d="m5.2 17 4.4-4.4 2.9 2.9 2.4-2.4 3.9 3.9" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>' +
-      '이미지 저장</button>' +
+      '화첩(이미지) 저장</button>' +
       '<button type="button" class="btn-copy is-ghost" data-act="copy">' +
       '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="12" rx="2.4" fill="none" stroke="currentColor" stroke-width="2"/><path d="M15 6.2V5a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h1.2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>' +
-      '결과 요약 복사</button>' +
-      '<span class="copy-note">톡방에 붙여 넣거나 이미지 한 장으로 저장하세요</span>';
+      '방서 복사</button>' +
+      '<span class="copy-note">저잣거리에 소문내거나 화첩 한 장으로 남기시오</span>';
   }
   function verdictBars(rows) {
     var max = Math.max.apply(null, rows.map(function (r) { return Math.abs(r.value); }).concat([1]));
@@ -197,45 +197,45 @@
     };
   }
 
-  /* ---------------- 직장인 캐릭터 리액션 (mood.js) ---------------- */
+  /* ---------------- 조선 계급 캐릭터 리액션 (mood.js) ---------------- */
   function moodHtml(m) {
     return (window.MyeongseMood && m) ? window.MyeongseMood.markup(m.k, m.q) : "";
   }
   /* 퇴직금 실수령액 → 5단계 표정 */
   function severanceMood(s) {
     if (!s.eligible) {
-      if (!s.wageOk) return { k: "meh", q: "임금을 넣어야 퇴직금이 나옵니다. 지금은 0원!" };
-      return { k: "broke", q: "퇴직금 지급 대상이 아닙니다… 내 돈은 어디로?" };
+      if (!s.wageOk) return { k: "meh", q: "임금을 넣어야 퇴직 엽전이 나오오. 지금은 0원!" };
+      return { k: "broke", q: "퇴직금 지급 대상이 아니오… 내 엽전은 어디로 갔단 말이오?" };
     }
     var n = s.net;
-    if (n >= 20000000) return { k: "cheers", q: "실수령 " + won(n) + "! 이 정도면 한턱 크게 내야겠는데요!" };
-    if (n >= 5000000) return { k: "happy", q: "실수령 " + won(n) + ". 나쁘지 않아, 소소하게 챙겼다!" };
-    if (n >= 1000000) return { k: "meh", q: "에게~~ 겨우 " + won(n) + "… 근속에 비해 쥐꾸리네요!" };
-    return { k: "sweat", q: "실수령 " + won(n) + "… 이게 퇴직금인가 싶습니다ㅠ" };
+    if (n >= 20000000) return { k: "cheers", q: "실수령 " + won(n) + "! 이 정도면 영의정 등극, 한턱 크게 내야겠구려!" };
+    if (n >= 5000000) return { k: "happy", q: "실수령 " + won(n) + ". 곳간이 넉넉하니 부채질이 절로 나오!" };
+    if (n >= 1000000) return { k: "meh", q: "에게~~ 겨우 " + won(n) + "… 근속에 비해 엽전 한 닢이오!" };
+    return { k: "sweat", q: "실수령 " + won(n) + "… 이게 퇴직 엽전인가 싶소ㅠ" };
   }
   /* 실업급여 총액 → 5단계 표정 */
   function unemploymentMood(u) {
-    if (!u.wageOk) return { k: "meh", q: "임금을 넣어야 급여액이 나옵니다. 일단 보류!" };
-    if (!u.reasonOk) return { k: "broke", q: "자발적 퇴사는 원칙적으로 수급 제한… 사정이 있으면 인정될 수 있어요" };
-    if (!u.daysOk) return { k: "broke", q: "피보험 180일 미달… 다음엔 채워서 나가야 합니다ㅠ" };
+    if (!u.wageOk) return { k: "meh", q: "임금을 넣어야 급여액이 나오오. 일단 보류!" };
+    if (!u.reasonOk) return { k: "broke", q: "자발적 퇴사는 원칙적으로 수급 제한… 사정이 있으면 인정될 수 있소" };
+    if (!u.daysOk) return { k: "broke", q: "피보험 180일 미달… 다음엔 채워서 나가야 하오ㅠ" };
     var t = u.total;
-    if (t >= 10000000) return { k: "cheers", q: "총 " + won(t) + "! 당분간은 든든합니다. 새 출발 응원해요!" };
-    if (t >= 4000000) return { k: "happy", q: "총 " + won(t) + ". 나쁘지 않아, 숨 돌릴 만합니다!" };
-    if (t >= 1500000) return { k: "meh", q: "총 " + won(t) + "… 월세 내면 끝이네요!" };
-    return { k: "sweat", q: "총 " + won(t) + "… 거지꼴 직전, 새 일자리부터 찾아요!" };
+    if (t >= 10000000) return { k: "cheers", q: "총 " + won(t) + "! 당분간 국고가 나를 먹여 살리니 영의정 등극이오!" };
+    if (t >= 4000000) return { k: "happy", q: "총 " + won(t) + ". 곳간이 넉넉하니 숨 돌릴 만하구려!" };
+    if (t >= 1500000) return { k: "meh", q: "총 " + won(t) + "… 월세 내면 엽전 한 닢도 안 남소!" };
+    return { k: "sweat", q: "총 " + won(t) + "… 거지꼴 직전, 새 일자리부터 찾아야 하오!" };
   }
   /* IRP 절세액 → 5단계 표정 */
   function irpMood(i) {
-    if (i.saving <= 0) return { k: "meh", q: "퇴직소득세가 0원… IRP로 옮겨도 절세는 없습니다." };
-    if (i.saving >= 1000000) return { k: "cheers", q: "세금 " + won(i.saving) + "이 사라졌습니다! IRP 대박!" };
-    if (i.saving >= 300000) return { k: "happy", q: won(i.saving) + " 절세. 나쁘지 않은 선택입니다!" };
-    return { k: "meh", q: "절세 " + won(i.saving) + "… 커피 몇 잔 값이네요!" };
+    if (i.saving <= 0) return { k: "meh", q: "퇴직소득세가 0원… IRP로 옮겨도 절세는 없소." };
+    if (i.saving >= 1000000) return { k: "cheers", q: "세금 " + won(i.saving) + "이 사라졌으니 영의정 등극이오! IRP 대박!" };
+    if (i.saving >= 300000) return { k: "happy", q: won(i.saving) + " 절세. 양반의 품격은 갖춘 선택이오!" };
+    return { k: "meh", q: "절세 " + won(i.saving) + "… 엽전 한 닢 값이오!" };
   }
   /* 연차수당 → 5단계 표정 */
   function leaveMood(l) {
-    if (!l.unusedDays || l.pay <= 0) return { k: "broke", q: "미사용 연차 0일… 돈은 0원, 대신 푹 쉬셨죠?" };
-    if (l.pay >= 3000000) return { k: "cheers", q: won(l.pay) + "! 연차 안 쓴 게 이렇게 돈이 됩니다!" };
-    if (l.pay >= 1000000) return { k: "happy", q: won(l.pay) + ". 나쁘지 않아, 소소하게 챙겼다!" };
+    if (!l.unusedDays || l.pay <= 0) return { k: "broke", q: "미사용 연차 0일… 엽전은 0원, 대신 푹 쉬었겠구려?" };
+    if (l.pay >= 3000000) return { k: "cheers", q: won(l.pay) + "! 연차 안 쓴 게 이렇게 엽전이 되니 영의정 등극이오!" };
+    if (l.pay >= 1000000) return { k: "happy", q: won(l.pay) + ". 곳간이 넉넉해졌으니 부채질이 절로 나오!" };
     return { k: "meh", q: "에게~~ 겨우 " + won(l.pay) + ". 그냥 쉴 걸 그랬나?" };
   }
 
@@ -310,7 +310,7 @@
       "· 퇴직금(세전): " + won(s.pay),
       s.eligible ? "· 세금 " + won(s.tax.total) + " → 실수령 " + won(s.net) + " (실효세율 " + pct(s.tax.effectiveRate, 2) + ")" : "· " + sub,
       "· 근속 " + s.tax.years + "년 기준 · 지급일 " + dateText(s.lastWorkDate),
-      "· 김명세 대리: " + mood.q,
+      "· 김명세: " + mood.q,
       "직접 계산: https://myeongse.kr/retire/"
     ].join("\n");
 
@@ -318,7 +318,7 @@
       '<div class="result-head"><h2>' + title + '</h2><span class="stamp">2026~2027년 세법</span></div>' +
       toolsBlock() +
       '<div class="verdict">' +
-      '<div class="verdict-head"><span class="verdict-pill">퇴직금 판정</span><span class="verdict-stamp">세금까지 반영</span></div>' +
+      '<div class="verdict-head"><span class="verdict-pill">퇴직 엽전 판정</span><span class="verdict-stamp">세금까지 반영</span></div>' +
       '<p class="verdict-label">' + (s.eligible ? "세후 실수령액" : "지급 여부") + "</p>" +
       '<p class="verdict-amount ' + (s.eligible ? "pos" : "neg") + '">' + (s.eligible ? won(s.net) : "지급 대상 아님") + "</p>" +
       moodHtml(mood) +
@@ -405,7 +405,7 @@
       u.eligible ? "· 1일 " + won(u.daily) + " × " + u.benefitDays + "일 = 총 " + won(u.total)
                  : "· " + headline,
       u.eligible ? "· 월 환산 약 " + won(u.monthlyEquivalent) + " · 7일 대기 후 지급" : "· 고용센터 최종 판정 필요",
-      "· 김명세 대리: " + mood.q,
+      "· 김명세: " + mood.q,
       "직접 계산: https://myeongse.kr/retire/"
     ].join("\n");
 
@@ -475,7 +475,7 @@
       "· 일시금 세금 " + won(i.lump.total) + " → IRP 연금 세금 " + won(i.pension.total),
       "· 절감액 " + signedWon(i.saving) + " (" + i.payoutYears + "년 수령 기준)",
       "· 연 수령액 " + won(i.pension.annualPay) + " · 연 세금 약 " + won(i.pension.annualTotal),
-      "· 김명세 대리: " + mood.q,
+      "· 김명세: " + mood.q,
       "직접 계산: https://myeongse.kr/retire/"
     ].join("\n");
 
@@ -539,7 +539,7 @@
       "· 연차수당: " + won(l.pay),
       "· 1일 통상임금 " + won(l.dailyOrdinary) + " × " + l.unusedDays + "일",
       "· 월 통상임금 " + won(l.monthlyOrdinary) + " · 주 " + l.weeklyHours + "시간",
-      "· 김명세 대리: " + mood.q,
+      "· 김명세: " + mood.q,
       "직접 계산: https://myeongse.kr/retire/"
     ].join("\n");
 
@@ -547,7 +547,7 @@
       '<div class="result-head"><h2>' + title + '</h2><span class="stamp">2026년 기준</span></div>' +
       toolsBlock() +
       '<div class="verdict">' +
-      '<div class="verdict-head"><span class="verdict-pill">연차수당 판정</span><span class="verdict-stamp">2026년 기준</span></div>' +
+      '<div class="verdict-head"><span class="verdict-pill">연차 엽전 판정</span><span class="verdict-stamp">2026년 기준</span></div>' +
       '<p class="verdict-label">받을 연차수당</p>' +
       '<p class="verdict-amount">' + headline + "</p>" +
       moodHtml(mood) +
