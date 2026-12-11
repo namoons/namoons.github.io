@@ -8,6 +8,15 @@
   var nf = new Intl.NumberFormat("ko-KR");
   var $ = function (id) { return document.getElementById(id); };
 
+  /* calc.js가 돌려주는 판정 사유는 표준어이므로, 화면에 그릴 때 사극 어투로 옮깁니다.
+     (계산 엔진은 건드리지 않고 표시 단계에서만 바꿉니다.) */
+  function tone(s) {
+    return String(s == null ? "" : s)
+      .replace(/습니다/g, "소")
+      .replace(/ㅂ니다/g, "오")
+      .replace(/세요/g, "시오");
+  }
+
   var tab = "dependent";
   var isDemo = true;
   var applying = false;
@@ -33,7 +42,7 @@
     if (r.excess <= 0) return { k: "happy", q: "추가 보험료 0원! 이 정도면 양반의 품격이오" };
     if (r.total >= 100000) return { k: "broke", q: "매달 " + won(r.total) + " 추가… 부수입이 독이 됐으니 짚신 거지 확정이오ㅠ" };
     if (r.total >= 30000) return { k: "sweat", q: "매달 " + won(r.total) + " 더 나가오. 거지꼴 직전!" };
-    return { k: "meh", q: "매달 " + won(r.total) + "… 엽전 한 닢 값이네요" };
+    return { k: "meh", q: "매달 " + won(r.total) + "… 엽전 한 닢 값이오" };
   }
 
   /* ---------------- 입력 도우미 ---------------- */
@@ -248,9 +257,9 @@
   }
 
   function judgeLabel(j) {
-    if (j.status === "lose") return { cls: "neg", big: "탈락", sub: "지역가입자로 전환됩니다" };
-    if (j.tone === "border") return { cls: "", big: "유지 · 경계", sub: "기준에 가까워 공단 확인이 필요합니다" };
-    return { cls: "pos", big: "유지", sub: "지금은 피부양자 요건을 충족합니다" };
+    if (j.status === "lose") return { cls: "neg", big: "탈락", sub: "지역가입자로 전환되오" };
+    if (j.tone === "border") return { cls: "", big: "유지 · 경계", sub: "기준에 가까워 공단 확인이 필요하오" };
+    return { cls: "pos", big: "유지", sub: "지금은 피부양자 요건을 충족하오" };
   }
 
   function line(label, value, sub, cls) {
@@ -281,11 +290,11 @@
     var label = lose ? "탈락 시 월 보험료" : "2027년 요건 판정";
     var line;
     if (lose) {
-      line = "지금은 0원이지만, 탈락하면 <b class=\"is-warn\">매달 " + won(out.premium.total) + "</b>을 새로 냅니다 (연 " + won(out.premium.total * 12) + ").";
+      line = "지금은 0원이지만, 탈락하면 <b class=\"is-warn\">매달 " + won(out.premium.total) + "</b>을 새로 내오 (연 " + won(out.premium.total * 12) + ").";
     } else if (border) {
-      line = "기준에 가까워 공단 확인이 필요합니다. 지금 탈락하면 월 <b>" + won(out.potential.total) + "</b>이 나갑니다.";
+      line = "기준에 가까워 공단 확인이 필요하오. 지금 탈락하면 월 <b>" + won(out.potential.total) + "</b>이 나가오.";
     } else {
-      line = "지금은 부양요건·소득요건·재산요건을 모두 충족합니다. 탈락하면 월 <b>" + won(out.potential.total) + "</b>이 나갑니다.";
+      line = "지금은 부양요건·소득요건·재산요건을 모두 충족하오. 탈락하면 월 <b>" + won(out.potential.total) + "</b>이 나가오.";
     }
     var propLimit = j.relation === "sibling" ? 180000000 : (j.propertyTotal > 540000000 ? 900000000 : 540000000);
     var mood = dependentMood(j, out.premium.total, out.potential.total, propLimit);
@@ -317,19 +326,19 @@
 
     if (j.reasons.length) {
       html += '<div class="hc-reasons"><strong>탈락 사유</strong><ul>' +
-        j.reasons.map(function (r) { return "<li>" + esc(r.text) + "</li>"; }).join("") +
+        j.reasons.map(function (r) { return "<li>" + esc(tone(r.text)) + "</li>"; }).join("") +
         "</ul></div>";
     } else if (j.border) {
       html += '<div class="hc-reasons border"><strong>경계 — 공단 확인 권장</strong><ul>' +
-        j.borderNotes.map(function (t) { return "<li>" + esc(t) + "</li>"; }).join("") +
+        j.borderNotes.map(function (t) { return "<li>" + esc(tone(t)) + "</li>"; }).join("") +
         "</ul></div>";
     } else {
-      html += '<div class="hc-reasons ok"><strong>요건 충족</strong><p>부양요건·소득요건·재산요건을 모두 넘지 않았습니다.</p></div>';
+      html += '<div class="hc-reasons ok"><strong>요건 충족</strong><p>부양요건·소득요건·재산요건을 모두 넘지 않았소.</p></div>';
     }
 
     if (lose) {
       html += '<p class="result-note">탈락하면 한 달에 내는 돈은 건강보험 ' + won(out.premium.health) +
-        " + 장기요양 " + won(out.premium.ltc) + "입니다.</p>" +
+        " + 장기요양 " + won(out.premium.ltc) + "이오.</p>" +
         premiumBlock(out.premium, "월 보험료 계산");
     } else {
       html += '<div class="hc-now">' +
@@ -343,14 +352,14 @@
     var reverse = [];
     if (j.incomeTotal <= 20000000) {
       reverse.push(h.income >= 0
-        ? "소득을 " + manwon(h.income) + " 더 올리면 2,000만원을 넘습니다."
-        : "소득이 기준을 " + manwon(-h.income) + " 넘었습니다.");
+        ? "소득을 " + manwon(h.income) + " 더 올리면 2,000만원을 넘소."
+        : "소득이 기준을 " + manwon(-h.income) + " 넘었소.");
     }
     if (j.propertyTotal <= 540000000) {
-      reverse.push("재산 과표를 " + manwon(h.property) + " 더 올리면 5.4억원을 넘습니다.");
+      reverse.push("재산 과표를 " + manwon(h.property) + " 더 올리면 5.4억원을 넘소.");
     }
     if (j.propertyTotal > 540000000 && j.propertyTotal <= 900000000) {
-      reverse.push("5.4억~9억 구간이라 소득 1,000만원 이하를 지켜야 합니다. 지금 여유 " + manwon(Math.max(0, h.highIncome)) + ".");
+      reverse.push("5.4억~9억 구간이라 소득 1,000만원 이하를 지켜야 하오. 지금 여유 " + manwon(Math.max(0, h.highIncome)) + ".");
     }
 
     html += '<div class="hc-block"><h3>기준까지 남은 금액</h3>' +
@@ -361,8 +370,8 @@
       "</div>";
 
     html += '<div class="hc-data">' + esc(out.dataNote) + "</div>" +
-      '<p class="small-note">국민건강보험공단의 최종 판정이 아닙니다. 공단(1577-1000) 또는 관할 지사에서 확인하세요. ' +
-      "재산 점수당 금액 211.5원과 월 보험료 상·하한은 2027년 고시 전이라 2026년 값을 가정했습니다.</p>" +
+      '<p class="small-note">국민건강보험공단의 최종 판정이 아니오. 공단(1577-1000) 또는 관할 지사에서 확인하시오. ' +
+      "재산 점수당 금액 211.5원과 월 보험료 상·하한은 2027년 고시 전이라 2026년 값을 가정했소.</p>" +
       "</div>";
     return html;
   }
@@ -383,8 +392,8 @@
       '<div class="result-head"><h2>추가 보험료</h2><span class="stamp">2027년 요율 기준</span></div>' +
       '<p class="result-sub" style="margin-top:0">직장가입자 본인의 연 보수 외 소득</p>';
     if (annual <= 0) {
-      return html + '<div class="empty-state"><strong>연 보수 외 소득을 입력하면 추가 보험료가 나타납니다</strong>' +
-        "<p>강의료·원고료·자문료·배당·이자처럼 근로소득 외에 번 돈의 연간 합계입니다.</p></div></div>";
+      return html + '<div class="empty-state"><strong>연 보수 외 소득을 입력하면 추가 보험료가 나타나오</strong>' +
+        "<p>강의료·원고료·자문료·배당·이자처럼 근로소득 외에 번 돈의 연간 합계이오.</p></div></div>";
     }
     if (r.excess <= 0) {
       return html + '<div class="verdict">' +
@@ -392,10 +401,10 @@
         '<p class="verdict-label">보수 외 소득 기준</p>' +
         '<p class="verdict-amount pos">추가 없음</p>' +
         moodHtml(mood) +
-        '<p class="verdict-line">연 보수 외 소득 <b>' + manwon(annual) + "</b>은 기준 2,000만원 이하입니다.</p>" +
+        '<p class="verdict-line">연 보수 외 소득 <b>' + manwon(annual) + "</b>은 기준 2,000만원 이하이오.</p>" +
         gauge("보수 외 소득 (연)", annual, r.threshold, "기준 " + manwon(r.threshold) + " · 초과분에만 보험료") +
         '<div class="verdict-actions">' + copyButton() + "</div></div>" +
-        '<p class="small-note">기준을 넘으면 초과분에 대해서만 소득월액보험료가 붙습니다.</p></div>';
+        '<p class="small-note">기준을 넘으면 초과분에 대해서만 소득월액보험료가 붙소.</p></div>';
     }
     html += '<div class="verdict">' +
       '<div class="verdict-head"><span class="verdict-pill">부업 추가 보험료</span><span class="verdict-stamp">2027년 기준</span></div>' +
@@ -403,7 +412,7 @@
       '<p class="verdict-amount neg">' + won(r.total) + "</p>" +
       moodHtml(mood) +
       '<p class="verdict-line">연 보수 외 소득 <b>' + manwon(annual) + "</b> 중 기준 2,000만원 초과분 <b>" + won(r.excess) +
-      "</b>에 소득월액보험료가 붙습니다 (연 " + won(r.total * 12) + ").</p>" +
+      "</b>에 소득월액보험료가 붙소 (연 " + won(r.total * 12) + ").</p>" +
       gauge("보수 외 소득 (연)", annual, r.threshold, "기준 " + manwon(r.threshold) + " · 초과분에만 보험료") +
       '<div class="verdict-actions">' + copyButton() + "</div></div>" +
       '<div class="hc-block"><h3>계산</h3>' +
@@ -414,8 +423,8 @@
       line("장기요양보험료", won(r.ltc), "× " + (r.ltcRate * 100).toFixed(2) + "%") +
       line("월 추가 합계", won(r.total), "연 " + won(r.total * 12), "total") +
       "</div>" +
-      '<p class="small-note">보수 외 소득이 2,000만원을 넘으면 다음 해 11월부터 소득월액보험료가 추가로 부과됩니다. ' +
-      "정산 방식과 상한은 공단(1577-1000)에서 확인하세요.</p></div>";
+      '<p class="small-note">보수 외 소득이 2,000만원을 넘으면 다음 해 11월부터 소득월액보험료가 추가로 부과되오. ' +
+      "정산 방식과 상한은 공단(1577-1000)에서 확인하시오.</p></div>";
     return html;
   }
 

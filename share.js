@@ -136,7 +136,7 @@
   function copyFallback(summary, note) {
     copyToClipboard(versionedText(summary), function (ok) {
       toast(ok ? (note || "이 브라우저에는 소문낼 창이 없어 결과 요약을 복사했소. 톡방에 붙여 보시오.")
-        : "붓이 막혔소. 화면의 요약을 길게 눌러 복사해 주세요.");
+        : "붓이 막혔소. 화면의 요약을 길게 눌러 복사하시오.");
     });
   }
 
@@ -788,7 +788,7 @@
   function saveImage(summary, btn) {
     var data = readCard(btn);
     if (!data) {
-      toast("판정 카드를 찾지 못했습니다. 화면을 새로고침한 뒤 다시 시도해 주세요.");
+      toast("판정 카드를 찾지 못했소. 화면을 새로고침한 뒤 다시 시도하시오.");
       return;
     }
     var canvas = document.createElement("canvas");
@@ -802,7 +802,7 @@
         download(canvas, fileName(summary));
         toast("화첩에 저장했소. 사진첩·톡방에 붙여 보시오.");
       } catch (e) {
-        toast("화첩을 그리지 못했소. 잠시 후 다시 시도해 주세요.");
+        toast("화첩을 그리지 못했소. 잠시 후 다시 시도하시오.");
       }
     });
   }

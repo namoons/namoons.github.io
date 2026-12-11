@@ -244,30 +244,30 @@
     if (!s.hireDate || !s.lastWorkDate || s.errors.length) {
       var orderErr = s.errors.indexOf("order") >= 0;
       return emptyCard(title, "2026~2027년 세법",
-        orderErr ? "마지막 근무일이 입사일보다 빠릅니다" : "입사일과 마지막 근무일을 넣어 주세요",
-        orderErr ? "입사일과 마지막 근무일을 다시 확인해 주세요." : "재직일수와 3개월 임금으로 퇴직금과 퇴직소득세를 계산합니다.");
+        orderErr ? "마지막 근무일이 입사일보다 빠르오" : "입사일과 마지막 근무일을 넣으시오",
+        orderErr ? "입사일과 마지막 근무일을 다시 확인하시오." : "재직일수와 3개월 임금으로 퇴직금과 퇴직소득세를 계산하오.");
     }
 
     var headline, sub, banner = "";
     if (!s.yearOk) {
       headline = "지급 대상 아님";
       sub = "계속근로기간 " + nf.format(s.serviceDays) + "일 (1년 미만)";
-      banner = '<div class="diff-banner warn">계속근로기간이 1년 미만이면 법정 퇴직금이 발생하지 않습니다. ' +
-        "1년 미만 근로자에게 퇴직금을 주기로 근로계약·취업규칙에 정했다면 그 기준을 따릅니다.</div>";
+      banner = '<div class="diff-banner warn">계속근로기간이 1년 미만이면 법정 퇴직금이 발생하지 않소. ' +
+        "1년 미만 근로자에게 퇴직금을 주기로 근로계약·취업규칙에 정했다면 그 기준을 따르오.</div>";
     } else if (!s.hourOk) {
       headline = "지급 대상 아님";
       sub = "4주 평균 1주 소정근로 " + (Math.round(s.weeklyHours * 10) / 10) + "시간 (15시간 미만)";
-      banner = '<div class="diff-banner warn">4주를 평균해 1주 소정근로시간이 15시간 미만이면 퇴직금 지급 대상이 아닙니다. ' +
-        "주 15시간 이상인 주가 섞여 있으면 마지막 근무일부터 4주 단위로 역산해 판정합니다.</div>";
+      banner = '<div class="diff-banner warn">4주를 평균해 1주 소정근로시간이 15시간 미만이면 퇴직금 지급 대상이 아니오. ' +
+        "주 15시간 이상인 주가 섞여 있으면 마지막 근무일부터 4주 단위로 역산해 판정하오.</div>";
     } else if (!s.wageOk) {
-      headline = "임금을 입력해 주세요";
-      sub = "3개월 임금총액과 월 통상임금이 모두 0원입니다.";
+      headline = "임금을 넣으시오";
+      sub = "3개월 임금총액과 월 통상임금이 모두 0원이오.";
     } else {
       headline = won(s.pay);
       sub = "근속 " + s.serviceYears + "년 (재직 " + nf.format(s.serviceDays) + "일) · 3개월 " + s.periodDays + "일 기준";
       if (s.ordinaryApplied) {
         banner = '<div class="diff-banner zero">평균임금 ' + won(s.averageDaily) + "보다 <b>통상임금 " + won(s.ordinaryDaily) +
-          "</b>이 높아, 법에 따라 통상임금으로 계산했습니다. 상여·수당이 적은 달이 끼었을 때 생깁니다.</div>";
+          "</b>이 높아, 법에 따라 통상임금으로 계산했소. 상여·수당이 적은 달이 끼었을 때 생기오.</div>";
       }
     }
 
@@ -323,7 +323,7 @@
       '<p class="verdict-amount ' + (s.eligible ? "pos" : "neg") + '">' + (s.eligible ? won(s.net) : "지급 대상 아님") + "</p>" +
       moodHtml(mood) +
       '<p class="verdict-line">' + (s.eligible
-        ? "퇴직금 <b>" + won(s.pay) + "</b>에서 퇴직소득세·지방소득세 <b>" + won(s.tax.total) + "</b>을 빼면 실수령 <b class=\"is-good\">" + won(s.net) + "</b>입니다."
+        ? "퇴직금 <b>" + won(s.pay) + "</b>에서 퇴직소득세·지방소득세 <b>" + won(s.tax.total) + "</b>을 빼면 실수령 <b class=\"is-good\">" + won(s.net) + "</b>이오."
         : sub) + "</p>" +
       (s.eligible ? stackBar(s.net, s.tax.total) : "") +
       '<div class="verdict-actions">' + copyButton() + "</div></div>" +
@@ -332,8 +332,8 @@
       '<div class="section-label">계산 내역 <span>퇴직금</span></div>' +
       bkRows(rows) +
       taxDetail +
-      '<p class="small-note">퇴직금은 지급사유가 생긴 날부터 14일 이내에 지급해야 합니다. 퇴직소득세는 2026·2027년 모두 같은 소득세법 기준이며, IRP로 받으면 당장 원천징수하지 않고 연금으로 받을 때까지 과세가 미뤄집니다. ' +
-      "퇴직 전 3개월에 지급된 연차수당은 임금총액에 넣고, 퇴직하면서 정산받는 잔여 연차수당은 평균임금에 넣지 않습니다.</p>" +
+      '<p class="small-note">퇴직금은 지급사유가 생긴 날부터 14일 이내에 지급해야 하오. 퇴직소득세는 2026·2027년 모두 같은 소득세법 기준이며, IRP로 받으면 당장 원천징수하지 않고 연금으로 받을 때까지 과세가 미뤄지오. ' +
+      "퇴직 전 3개월에 지급된 연차수당은 임금총액에 넣고, 퇴직하면서 정산받는 잔여 연차수당은 평균임금에 넣지 않소.</p>" +
       "</div>";
   }
 
@@ -354,35 +354,35 @@
   function renderUnemployment(u) {
     var title = "실업급여(구직급여)";
     if (!u.lastWorkDate) {
-      return emptyCard(title, "2026~2027년", "마지막 근무일을 넣어 주세요",
-        "이직일 기준 연도와 나이·피보험기간으로 1일 금액과 받는 일수를 계산합니다.");
+      return emptyCard(title, "2026~2027년", "마지막 근무일을 넣으시오",
+        "이직일 기준 연도와 나이·피보험기간으로 1일 금액과 받는 일수를 계산하오.");
     }
 
     var headline, sub, banner = "";
     if (!u.wageOk) {
-      headline = "임금을 입력해 주세요";
-      sub = "퇴직 전 3개월 임금총액이 0원입니다.";
+      headline = "임금을 넣으시오";
+      sub = "퇴직 전 3개월 임금총액이 0원이오.";
     } else if (!u.reasonOk) {
       headline = "수급 자격 없음";
       sub = "자발적 퇴사 · 1일 " + won(u.daily) + " (참고)";
-      banner = '<div class="diff-banner warn"><b>자발적 퇴사</b>는 원칙적으로 구직급여 수급자격이 제한됩니다. ' +
-        "임금체불, 최저임금 미달, 통근 곤란(왕복 3시간 이상), 질병·육아 등 고용보험법 시행규칙 별표 2의 정당한 사유가 있으면 인정될 수 있으며, 최종 판정은 고용센터가 합니다.</div>";
+      banner = '<div class="diff-banner warn"><b>자발적 퇴사</b>는 원칙적으로 구직급여 수급자격이 제한되오. ' +
+        "임금체불, 최저임금 미달, 통근 곤란(왕복 3시간 이상), 질병·육아 등 고용보험법 시행규칙 별표 2의 정당한 사유가 있으면 인정될 수 있소. 최종 판정은 고용센터가 하오.</div>";
     } else if (!u.daysOk) {
       headline = "180일 요건 미충족";
       sub = "피보험 단위기간 " + nf.format(u.insuredDays) + "일 (180일 미만)";
-      banner = '<div class="diff-banner warn">최종 이직일 이전 18개월 중 <b>피보험 단위기간(보수를 받은 날) 180일 이상</b>이어야 합니다. ' +
-        "개월로 입력한 값은 1개월=30일로 환산했습니다. 정확한 일수는 이직확인서로 확인하세요.</div>";
+      banner = '<div class="diff-banner warn">최종 이직일 이전 18개월 중 <b>피보험 단위기간(보수를 받은 날) 180일 이상</b>이어야 하오. ' +
+        "개월로 입력한 값은 1개월=30일로 환산했소. 정확한 일수는 이직확인서로 확인하시오.</div>";
     } else {
       headline = "1일 " + won(u.daily);
       sub = "소정급여일수 " + u.benefitDays + "일 · 총 <b>" + won(u.total) + "</b>";
       if (u.capReversed) {
         banner = '<div class="diff-banner">2027년에는 최저임금 인상으로 하한액 <b>' + won(u.lower) +
-          "</b>이 현행 시행령 상한액 " + won(u.capDaily) + "보다 높아집니다. 현행법대로면 상한을 넘는 하한액이 적용되고, " +
-          "상한을 하한의 103%로 연동하는 개정안이 공포되면 1일 약 <b>70,568원</b>까지 받을 수 있습니다.</div>";
+          "</b>이 현행 시행령 상한액 " + won(u.capDaily) + "보다 높아지오. 현행법대로면 상한을 넘는 하한액이 적용되고, " +
+          "상한을 하한의 103%로 연동하는 개정안이 공포되면 1일 약 <b>70,568원</b>까지 받을 수 있소.</div>";
       } else if (u.capped) {
-        banner = '<div class="diff-banner zero">퇴직 전 평균임금이 높아 <b>상한액 ' + won(u.capDaily) + "</b>이 적용됐습니다. 평균임금의 60%는 " + won(u.sixty) + "입니다.</div>";
+        banner = '<div class="diff-banner zero">퇴직 전 평균임금이 높아 <b>상한액 ' + won(u.capDaily) + "</b>이 적용됐소. 평균임금의 60%는 " + won(u.sixty) + "이오.</div>";
       } else if (u.lowerApplied) {
-        banner = '<div class="diff-banner zero">평균임금의 60%(' + won(u.sixty) + ")가 하한액보다 낮아 <b>하한액 " + won(u.lower) + "</b>이 적용됐습니다.</div>";
+        banner = '<div class="diff-banner zero">평균임금의 60%(' + won(u.sixty) + ")가 하한액보다 낮아 <b>하한액 " + won(u.lower) + "</b>이 적용됐소.</div>";
       }
     }
 
@@ -423,12 +423,12 @@
       (u.eligible ? '<p class="verdict-meta"><span>평균임금의 60% <b>' + won(u.sixty) + "</b></span><span>하한 <b>" + won(u.lower) + "</b></span><span>상한 <b>" + won(u.capDaily) + "</b></span></p>" : "") +
       '<div class="verdict-actions">' + copyButton() + "</div></div>" +
       '<p class="result-sub">' + sub + "</p>" +
-      (u.eligible ? '<p class="result-note">7일 대기기간 뒤부터 실업인정일마다 지급됩니다.</p>' : "") +
+      (u.eligible ? '<p class="result-note">7일 대기기간 뒤부터 실업인정일마다 지급되오.</p>' : "") +
       banner +
       '<div class="section-label">계산 내역 <span>구직급여</span></div>' +
       bkRows(rows) +
-      '<p class="small-note">나이는 이직일 현재 만 나이, 가입기간은 피보험기간(고용보험 가입기간)입니다. 소정급여일수는 120~270일이고, ' +
-      "중간에 취업하면 남은 일수는 지급되지 않습니다. 2027년 상한액은 상한 연동 시행령 개정안이 공포되기 전이라 현행 113,500원 기준으로 계산하며, 개정되면 달라집니다.</p>" +
+      '<p class="small-note">나이는 이직일 현재 만 나이, 가입기간은 피보험기간(고용보험 가입기간)이오. 소정급여일수는 120~270일이고, ' +
+      "중간에 취업하면 남은 일수는 지급되지 않소. 2027년 상한액은 상한 연동 시행령 개정안이 공포되기 전이라 현행 113,500원 기준으로 계산하며, 개정되면 달라지오.</p>" +
       "</div>";
   }
 
@@ -444,17 +444,17 @@
   function renderIrp(i) {
     var title = "IRP 연금 vs 일시금";
     if (!i.severancePay || !i.serviceYears) {
-      return emptyCard(title, "2026년 세법", "퇴직금과 근속연수를 넣어 주세요",
-        "일시금으로 받을 때와 IRP에 넣고 연금으로 나눠 받을 때의 퇴직소득세를 비교합니다.");
+      return emptyCard(title, "2026년 세법", "퇴직금과 근속연수를 넣으시오",
+        "일시금으로 받을 때와 IRP에 넣고 연금으로 나눠 받을 때의 퇴직소득세를 비교하오.");
     }
 
     var headline = signedWon(i.saving);
     var sub = "일시금 " + won(i.lump.total) + " → 연금 " + won(i.pension.total) + " (" + i.payoutYears + "년 수령)";
     var banner = i.pension.total === 0
-      ? '<div class="diff-banner zero">퇴직소득세가 0원이라 IRP 연금수령의 세금 절감 효과도 없습니다.</div>'
+      ? '<div class="diff-banner zero">퇴직소득세가 0원이라 IRP 연금수령의 세금 절감 효과도 없소.</div>'
       : '<div class="diff-banner">퇴직금을 받은 날부터 60일 이내에 IRP로 입금하면 이체 시점에 <b>원천징수 0원</b>이고, 연금으로 받는 동안 퇴직소득세를 ' +
-        (i.payoutYears <= 10 ? "30%" : (i.payoutYears <= 20 ? "35%" : "40%")) + " 덜 냅니다. " +
-        "세금 " + won(i.lump.total) + "이 <b>" + won(i.pension.total) + "</b>로 줄어 " + signedWon(-i.saving) + " 차이입니다.</div>";
+        (i.payoutYears <= 10 ? "30%" : (i.payoutYears <= 20 ? "35%" : "40%")) + " 덜 내오. " +
+        "세금 " + won(i.lump.total) + "이 <b>" + won(i.pension.total) + "</b>로 줄어 " + signedWon(-i.saving) + " 차이이오.</div>";
 
     var rows = [
       ["퇴직금", won(i.severancePay), "근속 " + i.serviceYears + "년"],
@@ -488,8 +488,8 @@
       '<p class="verdict-amount pos">' + (i.saving > 0 ? signedWon(i.saving) : won(0)) + "</p>" +
       moodHtml(mood) +
       '<p class="verdict-line">' + (i.saving > 0
-        ? "일시금으로 받으면 세금 <b>" + won(i.lump.total) + "</b>, IRP 연금으로 받으면 <b class=\"is-good\">" + won(i.pension.total) + "</b>입니다."
-        : "퇴직소득세가 0원이라 IRP 연금수령의 절세 효과도 없습니다.") + "</p>" +
+        ? "일시금으로 받으면 세금 <b>" + won(i.lump.total) + "</b>, IRP 연금으로 받으면 <b class=\"is-good\">" + won(i.pension.total) + "</b>이오."
+        : "퇴직소득세가 0원이라 IRP 연금수령의 절세 효과도 없소.") + "</p>" +
       verdictBars([
         { name: "일시금", value: i.lump.total, text: won(i.lump.total) },
         { name: "IRP 연금", value: i.pension.total, text: won(i.pension.total), best: i.saving > 0 }
@@ -503,8 +503,8 @@
       '<div class="offer-card"><span class="oc-name">일시금</span><span class="oc-net">' + won(i.lump.net) + '</span><span class="oc-meta">세후 ' + won(i.lump.net) + " · 즉시 수령</span></div>" +
       '<div class="offer-card is-best"><span class="oc-name">IRP 연금 <span class="oc-badge">절세</span></span><span class="oc-net">' + won(i.pension.net) + '</span><span class="oc-meta">' + i.payoutYears + "년간 연 " + won(i.pension.annualPay) + "</span></div>" +
       "</div>" +
-      '<p class="small-note">IRP 연금수령은 만 55세 이후 연금수령 개시 신청, 가입 5년 경과, 연금수령한도 이내 인출 요건을 갖춰야 합니다. 퇴직금은 받은 날부터 60일 이내에 IRP에 입금해야 과세이연됩니다. ' +
-      "2026년 지급분부터 실제 수령연차 20년 초과 구간은 50%가 적용됩니다. IRP 운용수익은 퇴직소득이 아니라 연금소득으로 따로 과세되고, 연 1,500만원 합산 판정에도 들어갑니다.</p>" +
+      '<p class="small-note">IRP 연금수령은 만 55세 이후 연금수령 개시 신청, 가입 5년 경과, 연금수령한도 이내 인출 요건을 갖춰야 하오. 퇴직금은 받은 날부터 60일 이내에 IRP에 입금해야 과세이연되오. ' +
+      "2026년 지급분부터 실제 수령연차 20년 초과 구간은 50%가 적용되오. IRP 운용수익은 퇴직소득이 아니라 연금소득으로 따로 과세되고, 연 1,500만원 합산 판정에도 들어가오.</p>" +
       "</div>";
   }
 
@@ -520,8 +520,8 @@
   function renderLeave(l) {
     var title = "연차수당(미사용)";
     if (!l.monthlyOrdinary) {
-      return emptyCard(title, "2026년 기준", "월 통상임금을 넣어 주세요",
-        "미사용 연차 일수에 1일 통상임금을 곱해 퇴직 정산 연차수당을 계산합니다.");
+      return emptyCard(title, "2026년 기준", "월 통상임금을 넣으시오",
+        "미사용 연차 일수에 1일 통상임금을 곱해 퇴직 정산 연차수당을 계산하오.");
     }
     var headline = won(l.pay);
     var sub = "1일 통상임금 " + won(l.dailyOrdinary) + " × " + l.unusedDays + "일";
@@ -554,11 +554,11 @@
       '<p class="verdict-line">월 통상임금 <b>' + won(l.monthlyOrdinary) + "</b> 기준 · 퇴직금과 별도로 받는 돈</p>" +
       '<div class="verdict-actions">' + copyButton() + "</div></div>" +
       '<p class="result-sub">' + sub + "</p>" +
-      '<p class="result-note">퇴직금과 별도로 받는 돈입니다. 퇴직 후 14일 이내 지급이 원칙이고, 못 받으면 3년 안에 청구할 수 있습니다.</p>' +
+      '<p class="result-note">퇴직금과 별도로 받는 돈이오. 퇴직 후 14일 이내 지급이 원칙이고, 못 받으면 3년 안에 청구할 수 있소.</p>' +
       '<div class="section-label">계산 내역 <span>연차수당</span></div>' +
       bkRows(rows) +
-      '<p class="small-note">연차수당은 통상임금으로 계산합니다. 퇴직 전 해에 이미 지급된 연차수당은 그 금액의 3/12이 퇴직금 평균임금에 들어가지만, ' +
-      "퇴직하면서 정산받는 이 연차수당은 평균임금에 들어가지 않습니다. 회사 취업규칙이 평균임금으로 정하면 그 기준을 따릅니다.</p>" +
+      '<p class="small-note">연차수당은 통상임금으로 계산하오. 퇴직 전 해에 이미 지급된 연차수당은 그 금액의 3/12이 퇴직금 평균임금에 들어가지만, ' +
+      "퇴직하면서 정산받는 이 연차수당은 평균임금에 들어가지 않소. 회사 취업규칙이 평균임금으로 정하면 그 기준을 따르오.</p>" +
       "</div>";
   }
 

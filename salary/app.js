@@ -363,30 +363,30 @@
     var banner;
     if (d.monthlyNet < 0) {
       banner = '<div class="diff-banner">2027년 1월부터 <strong>같은 연봉이면 월 ' +
-        nf.format(Math.abs(d.monthlyNet)) + "원</strong> 덜 받습니다. 연간으로는 <strong>" +
-        won(Math.abs(d.annualNet)) + "</strong> 줄어듭니다. 국민연금 요율이 4.75%→5.0%로 오르고, " +
-        "장기요양보험료가 건강보험료의 13.14%→13.90%로 오른 영향입니다.</div>";
+        nf.format(Math.abs(d.monthlyNet)) + "원</strong> 덜 받소. 연간으로는 <strong>" +
+        won(Math.abs(d.annualNet)) + "</strong> 줄어드오. 국민연금 요율이 4.75%→5.0%로 오르고, " +
+        "장기요양보험료가 건강보험료의 13.14%→13.90%로 오른 영향이오.</div>";
     } else if (d.monthlyNet > 0) {
       banner = '<div class="diff-banner zero">2027년 월 실수령액이 오히려 ' + won(d.monthlyNet) +
-        " 늘어납니다. 소득세가 줄어든 경우입니다.</div>";
+        " 늘어나오. 소득세가 줄어든 경우요.</div>";
     } else {
-      banner = '<div class="diff-banner zero">2026년과 2027년 월 실수령액이 같습니다.</div>';
+      banner = '<div class="diff-banner zero">2026년과 2027년 월 실수령액이 같소.</div>';
     }
 
     var mw = b.minimumWage;
     var mwBanner = mw.ok
       ? '<div class="mw-check"><span class="mw-badge ok">최저임금 이상</span> 2027년 최저임금 월 환산액 ' +
-        won(mw.monthly) + "(시급 " + won(mw.hourly) + " · 209시간)보다 <b>" + won(mw.gap) + "</b> 높습니다.</div>"
+        won(mw.monthly) + "(시급 " + won(mw.hourly) + " · 209시간)보다 <b>" + won(mw.gap) + "</b> 높소.</div>"
       : '<div class="mw-check"><span class="mw-badge warn">최저임금 미달</span> 세전 월급이 2027년 최저임금 월 환산액 ' +
-        won(mw.monthly) + "보다 <b>" + won(-mw.gap) + "</b> 낮습니다. 최저임금은 비과세를 포함한 세전 임금으로 판단합니다.</div>";
+        won(mw.monthly) + "보다 <b>" + won(-mw.gap) + "</b> 낮소. 최저임금은 비과세를 포함한 세전 임금으로 판단하오.</div>";
 
     var delta = d.monthlyNet;
     var mood = compareMood(delta);
     var verdictLine = delta < 0
-      ? "2027년에는 같은 연봉이면 월 <b class=\"is-warn\">" + won(Math.abs(delta)) + "</b> 덜 받습니다 (연 " + won(Math.abs(d.annualNet)) + "). 국민연금 5.0%·장기요양 13.90% 인상 영향입니다."
+      ? "2027년에는 같은 연봉이면 월 <b class=\"is-warn\">" + won(Math.abs(delta)) + "</b> 덜 받소 (연 " + won(Math.abs(d.annualNet)) + "). 국민연금 5.0%·장기요양 13.90% 인상 영향이오."
       : (delta > 0
-        ? "2027년 월 실수령액이 오히려 <b class=\"is-good\">" + won(delta) + "</b> 늘어납니다. 소득세가 줄어든 경우입니다."
-        : "2026년과 2027년의 월 실수령액이 같습니다.");
+        ? "2027년 월 실수령액이 오히려 <b class=\"is-good\">" + won(delta) + "</b> 늘어나오. 소득세가 줄어든 경우요."
+        : "2026년과 2027년의 월 실수령액이 같소.");
 
     lastSummary = [
       "[명세] 2027년 월급 실수령액",
@@ -418,9 +418,9 @@
       mwBanner +
       taxDetail(b, "2027년") +
       taxDetail(a, "2026년") +
-      '<p class="small-note">월 소득세는 연말정산 기준 세액을 12로 나눈 예상치입니다. 2027년 국민연금 기준소득월액 상한은 6,590,000원(2027년 6월분까지 확정)으로 계산했고, ' +
-      "7월분부터의 상한은 아직 고시 전이라 같은 금액을 가정했습니다. 고용보험은 현행 0.9% 기준이며, " +
-      "개정안(근로자 1.0%)을 켜면 반영됩니다.</p>" +
+      '<p class="small-note">월 소득세는 연말정산 기준 세액을 12로 나눈 예상치이오. 2027년 국민연금 기준소득월액 상한은 6,590,000원(2027년 6월분까지 확정)으로 계산했고, ' +
+      "7월분부터의 상한은 아직 고시 전이라 같은 금액을 가정했소. 고용보험은 현행 0.9% 기준이며, " +
+      "개정안(근로자 1.0%)을 켜면 반영되오.</p>" +
       "</div>";
   }
 
@@ -467,25 +467,25 @@
     if (d.monthlyNet !== 0 || d.totalComp !== 0) {
       banner = '<div class="diff-banner' + (d.monthlyNet < 0 ? " zero" : "") + '">' +
         "세전 총보상은 <strong>" + signedPct(d.nominalRaise) + "</strong>(" + signedWon(d.totalComp) + ") 늘지만, " +
-        "세후로는 <strong>" + signedPct(d.realRaise) + "</strong>(" + signedWon(d.annualNet) + ") 늘어납니다. " +
+        "세후로는 <strong>" + signedPct(d.realRaise) + "</strong>(" + signedWon(d.annualNet) + ") 늘어나오. " +
         "세금·4대보험을 빼면 인상분의 " + pct(d.totalComp > 0 ? d.annualNet / d.totalComp : 0, 0) +
-        "가 손에 들어옵니다.</div>";
+        "가 손에 들어오오.</div>";
     } else {
-      banner = '<div class="diff-banner zero">두 제안의 세후 월 실수령액이 같습니다.</div>';
+      banner = '<div class="diff-banner zero">두 제안의 세후 월 실수령액이 같소.</div>';
     }
 
     var incentiveNote = "";
     if (o.offerIncentive > 0) {
       incentiveNote = '<p class="small-note">이직 제안의 인센티브 ' + manwon(o.offerIncentive) +
-        "은 매월 균등하게 받는다고 가정해 12로 나눠 반영했습니다. 실제 지급 시점·성과 조건에 따라 월 실수령액은 달라지고, " +
-        "퇴직금 산정의 평균임금에도 포함될 수 있습니다.</p>";
+        "은 매월 균등하게 받는다고 가정해 12로 나눠 반영했소. 실제 지급 시점·성과 조건에 따라 월 실수령액은 달라지고, " +
+        "퇴직금 산정의 평균임금에도 포함될 수 있소.</p>";
     }
 
     var ntNote = "";
     var cv = (o.current.input.nonTaxable.converted || 0) + (o.offer.input.nonTaxable.converted || 0);
     if (cv > 0) {
-      ntNote = '<p class="small-note">비과세로 입력한 금액 중 항목별 한도를 넘는 금액은 과세로 전환해 계산했습니다. 두 조건 합계 ' +
-        won(cv) + "입니다.</p>";
+      ntNote = '<p class="small-note">비과세로 입력한 금액 중 항목별 한도를 넘는 금액은 과세로 전환해 계산했소. 두 조건 합계 ' +
+        won(cv) + "이오.</p>";
     }
 
     var better = d.monthlyNet > 0;
@@ -496,7 +496,7 @@
       "· 세후 월 차액: " + signedWon(d.monthlyNet) + " (연 " + signedWon(d.annualNet) + ")",
       "· 현 직장 월 " + won(o.current.monthly.net) + " → 이직 제안 월 " + won(o.offer.monthly.net),
       "· 세전 총보상 " + signedPct(d.nominalRaise) + " → 실질 인상률 " + signedPct(d.realRaise),
-      "· 세금·4대보험을 빼면 인상분의 " + pct(d.totalComp > 0 ? d.annualNet / d.totalComp : 0, 0) + "가 손에 들어옵니다",
+      "· 세금·4대보험을 빼면 인상분의 " + pct(d.totalComp > 0 ? d.annualNet / d.totalComp : 0, 0) + "가 손에 들어오오",
       "· 김명세: " + mood.q,
       "직접 계산: https://myeongse.kr/salary/"
     ].join("\n");
@@ -511,7 +511,7 @@
       moodHtml(mood) +
       '<p class="verdict-line">실질 인상률 <b>' + signedPct(d.realRaise) + "</b> — 세전 총보상은 " + signedPct(d.nominalRaise) +
         " 늘지만, 세금·4대보험을 빼면 인상분의 <b>" + pct(d.totalComp > 0 ? d.annualNet / d.totalComp : 0, 0) +
-        "</b>가 손에 들어옵니다.</p>" +
+        "</b>가 손에 들어오오.</p>" +
       '<p class="verdict-meta"><span>현 직장 <b>' + won(o.current.monthly.net) + "</b></span><span>이직 제안 <b>" + won(o.offer.monthly.net) + "</b></span><span>연 " + signedWon(d.annualNet) + "</span></p>" +
       verdictBars([
         { name: "현 직장", value: o.current.monthly.net, text: won(o.current.monthly.net) },
@@ -526,18 +526,18 @@
       offerCard("이직 제안", o.offer, o.offerTotal, o.offerIncentive, o.included.offer, better) +
       "</div>" +
       '<div class="plan"><h3>이직 판단에서 놓치기 쉬운 것</h3><ul>' +
-      "<li>퇴직금은 총보상의 약 1/12입니다. 제안이 <b>퇴직금 포함 연봉</b>이면 위 입력에서 ‘퇴직금 포함’을 체크해야 월 실수령이 정확해집니다. " +
-        "포함/별도는 총보상 기준으로 비교하세요.</li>" +
-      "<li>연봉이 국민연금 기준소득월액 상한(월 659만원)을 넘으면 국민연금은 더 오르지 않습니다. 고연봉일수록 세후 인상률이 세전보다 높게 나옵니다.</li>" +
-      "<li>인센티브·성과급은 확정 급여가 아닙니다. 지급 조건과 최근 3년 지급률을 확인하고, 기본급 기준으로도 비교해 보세요.</li>" +
-      "<li>비과세(식대 월 20만원 등)가 줄면 세전 연봉이 같아도 실수령액이 줄어듭니다.</li>" +
+      "<li>퇴직금은 총보상의 약 1/12이오. 제안이 <b>퇴직금 포함 연봉</b>이면 위 입력에서 ‘퇴직금 포함’을 체크해야 월 실수령이 정확해지오. " +
+        "포함/별도는 총보상 기준으로 비교하시오.</li>" +
+      "<li>연봉이 국민연금 기준소득월액 상한(월 659만원)을 넘으면 국민연금은 더 오르지 않소. 고연봉일수록 세후 인상률이 세전보다 높게 나오오.</li>" +
+      "<li>인센티브·성과급은 확정 급여가 아니오. 지급 조건과 최근 3년 지급률을 확인하고, 기본급 기준으로도 비교해 보시오.</li>" +
+      "<li>비과세(식대 월 20만원 등)가 줄면 세전 연봉이 같아도 실수령액이 줄어드오.</li>" +
       "</ul></div>" +
       taxDetail(o.offer, "이직 제안") +
       taxDetail(o.current, "현 직장") +
       incentiveNote +
       ntNote +
-      '<p class="small-note">퇴직금 1년분은 근속 1년 기준의 세전 적립액입니다. 퇴직소득세와 근속기간은 반영하지 않았습니다. ' +
-      "월 소득세는 연말정산 기준을 12로 나눈 예상치입니다.</p>" +
+      '<p class="small-note">퇴직금 1년분은 근속 1년 기준의 세전 적립액이오. 퇴직소득세와 근속기간은 반영하지 않았소. ' +
+      "월 소득세는 연말정산 기준을 12로 나눈 예상치이오.</p>" +
       "</div>";
   }
 
@@ -547,10 +547,10 @@
       '</h2><span class="stamp">2027년 1월 시행 기준</span></div>' +
       toolsBlock() +
       '<div class="empty-state">' +
-      "<strong>연봉을 입력하면 결과가 나타납니다</strong>" +
+      "<strong>연봉을 입력하면 결과가 나타나오</strong>" +
       "<p>" + (which === "compare"
-        ? "1단계 ‘연봉’에 세전 연봉(만원)을 넣어 주세요."
-        : "현 직장과 이직 제안의 연봉을 넣어 주세요.") + "</p>" +
+        ? "1단계 ‘연봉’에 세전 연봉(만원)을 넣으시오."
+        : "현 직장과 이직 제안의 연봉을 넣으시오.") + "</p>" +
       "</div></div>";
   }
 
@@ -577,14 +577,14 @@
         var empty = input.annualSalary <= 0;
         paint(empty ? renderEmpty("compare") : renderCompare(c));
         $("ntSummaryA").innerHTML = empty ? "식대·자가운전보조금·보육수당은 항목별 한도가 있고, 기타 비과세는 한도를 급여 담당자에게 확인하세요." : nonTaxSummary(c.p);
-        updateMini(empty ? "연봉을 입력하면 결과가 나옵니다" : "2027 월 실수령", empty ? "—" : won(c.y2027.monthly.net));
+        updateMini(empty ? "연봉을 입력하면 결과가 나오오" : "2027 월 실수령", empty ? "—" : won(c.y2027.monthly.net));
       } else {
         var ins = readOffer();
         var o = SalCalc.compareOffer(ins);
         var emptyO = ins.current.annualSalary <= 0 && ins.offer.annualSalary <= 0;
         paint(emptyO ? renderEmpty("offer") : renderOffer(o));
         $("ntSummary").innerHTML = emptyO ? "비과세가 달라지면 세전 연봉이 같아도 실수령이 달라집니다." : nonTaxSummary(o.offer);
-        updateMini(emptyO ? "연봉을 입력하면 결과가 나옵니다" : "세후 월 차액", emptyO ? "—" : signedWon(o.diff.monthlyNet));
+        updateMini(emptyO ? "연봉을 입력하면 결과가 나오오" : "세후 월 차액", emptyO ? "—" : signedWon(o.diff.monthlyNet));
       }
     } catch (e) {
       console.error(e);

@@ -336,7 +336,7 @@
         cls: "",
         big: won(total.determinedTax),
         sub: "예상 결정세액 합계",
-        note: "기납부세액을 입력하면 환급액 또는 추가 납부액을 계산해 드립니다."
+        note: "기납부세액을 입력하면 환급액 또는 추가 납부액을 계산해 드리오."
       };
     }
     var r = total.refund;
@@ -423,20 +423,20 @@
     }
 
     if (h.rentH > 0 && !h.rentEligible) {
-      items.push("월세 " + manwon(h.rentH) + "을 입력했지만 <b>무주택 세대주 요건</b>을 체크하지 않아 세액공제에서 제외했습니다.");
+      items.push("월세 " + manwon(h.rentH) + "을 입력했지만 <b>무주택 세대주 요건</b>을 체크하지 않아 세액공제에서 제외했소.");
     } else if (h.rentH > 0) {
       items.push("남편 월세 " + manwon(h.rentH) + " → <b>" + H + "</b> · 총급여 " +
         (h.husband.gross <= 55000000 ? "5,500만원 이하 17%" : "15%") + " 구간");
     }
     if (h.rentW > 0 && !h.rentEligible) {
-      items.push("아내 월세 " + manwon(h.rentW) + "도 무주택 세대주·세대원 요건을 체크해야 공제됩니다.");
+      items.push("아내 월세 " + manwon(h.rentW) + "도 무주택 세대주·세대원 요건을 체크해야 공제되오.");
     } else if (h.rentW > 0) {
       items.push("아내 월세 " + manwon(h.rentW) + " → <b>" + W + "</b> · 총급여 " +
         (h.wife.gross <= 55000000 ? "5,500만원 이하 17%" : "15%") + " 구간 (각자 1,000만원 한도)");
     }
 
     if (h.postpartum > 0) {
-      items.push("산후조리원비 " + manwon(h.postpartum) + "을 의료비에 포함했습니다 (출산 " + h.births +
+      items.push("산후조리원비 " + manwon(h.postpartum) + "을 의료비에 포함했소 (출산 " + h.births +
         "회 · 1회당 200만원 한도, 일반 의료비 700만원과 별도)");
     }
 
@@ -453,7 +453,7 @@
           (h.housing.owner === 0 ? H : W) + "</b> · " + parts.join(" + "));
       }
     } else if (h.housing.savings + h.housing.rentLoan + h.housing.mortgageInterest > 0) {
-      items.push("주택자금 금액을 입력했지만 <b>세대주 요건</b>을 체크하지 않아 소득공제에서 제외했습니다.");
+      items.push("주택자금 금액을 입력했지만 <b>세대주 요건</b>을 체크하지 않아 소득공제에서 제외했소.");
     }
 
     [0, 1].forEach(function (who) {
@@ -470,7 +470,7 @@
       var conv = per.card.cultureConverted || 0;
       if (conv > 0) {
         items.push((who === 0 ? H : W) + " 문화체육 사용액 " + manwon(conv) +
-          "은 총급여 7,000만원 초과로 <b>신용카드 15%</b>로 계산했습니다.");
+          "은 총급여 7,000만원 초과로 <b>신용카드 15%</b>로 계산했소.");
       }
     });
 
@@ -484,21 +484,21 @@
     }
 
     if (h.education.school + h.education.college > 0) {
-      items.push("교육비는 자녀를 기본공제로 올린 쪽 몫으로 계산됩니다 (1명당 초·중·고 300만원, 대학 900만원 한도)");
+      items.push("교육비는 자녀를 기본공제로 올린 쪽 몫으로 계산되오 (1명당 초·중·고 300만원, 대학 900만원 한도)");
     }
 
-    items.push("카드·연금저축은 각자 명의 그대로 계산합니다 (맞벌이는 서로 합산 불가)");
+    items.push("카드·연금저축은 각자 명의 그대로 계산하오 (맞벌이는 서로 합산 불가)");
 
     [out.optimal.husband, out.optimal.wife].forEach(function (p, i) {
       if (!p) return;
       var overPension = (p.input.pensionPaid + p.input.irpPaid) - p.bases.pension.total;
       if (overPension > 0) {
         items.push((i === 0 ? H : W) + "의 연금저축·IRP 납입액 중 <b>" + manwon(overPension) +
-          "</b>은 한도(연금저축 600만·합산 900만원)를 넘어 공제되지 않았습니다.");
+          "</b>은 한도(연금저축 600만·합산 900만원)를 넘어 공제되지 않았소.");
       }
       if (!p.standardCreditApplied) return;
-      items.push((i === 0 ? H : W) + "는 특별세액공제 합계가 13만원보다 적어 <b>표준세액공제 13만원</b>을 적용했습니다. " +
-        "대신 건강·고용보험료 소득공제(" + manwon(p.healthDeductionIfSpecial) + ")를 포기한 결과입니다.");
+      items.push((i === 0 ? H : W) + "는 특별세액공제 합계가 13만원보다 적어 <b>표준세액공제 13만원</b>을 적용했소. " +
+        "대신 건강·고용보험료 소득공제(" + manwon(p.healthDeductionIfSpecial) + ")를 포기한 결과요.");
     });
 
     // 남는 세액공제 안내
@@ -507,7 +507,7 @@
       var unused = p.credits.total - p.credits.used;
       if (unused > 0) {
         items.push((i === 0 ? H : W) + "는 산출세액이 작아 세액공제 " + manwon(unused) +
-          "이 반영되지 않았습니다. 이만큼은 다른 쪽에 배분하는 편이 낫습니다.");
+          "이 반영되지 않았소. 이만큼은 다른 쪽에 배분하는 편이 낫소.");
       }
     });
 
@@ -623,13 +623,13 @@
     if (opt.total.prepaid <= 0) {
       var gap = out.bestSingle.total.determinedTax - opt.total.determinedTax;
       sentence = gap > 0
-        ? "배분만 바꿔도 결정세액이 <b>" + won(gap) + "</b> 줄어듭니다. " + (alloc ? alloc + "가 답입니다." : "")
-        : "두 사람의 세율 구간이 비슷해 배분에 따른 세금 차이가 거의 없습니다.";
+        ? "배분만 바꿔도 결정세액이 <b>" + won(gap) + "</b> 줄어드오. " + (alloc ? alloc + "가 답이오." : "")
+        : "두 사람의 세율 구간이 비슷해 배분에 따른 세금 차이가 거의 없소.";
     } else if (diff > 0) {
       sentence = (alloc ? "<b>" + alloc + "</b> — 이렇게 나누면 " : "") +
-        "한쪽에 몰아줄 때보다 <b class=\"is-good\">" + won(diff) + "</b> 더 돌려받습니다.";
+        "한쪽에 몰아줄 때보다 <b class=\"is-good\">" + won(diff) + "</b> 더 돌려받소.";
     } else {
-      sentence = "한쪽에 몰아주는 것과 최적 분할의 결과가 같습니다. 두 사람의 세율 구간과 문턱이 비슷하기 때문입니다.";
+      sentence = "한쪽에 몰아주는 것과 최적 분할의 결과가 같소. 두 사람의 세율 구간과 문턱이 비슷하기 때문이오.";
     }
 
     var local = (opt.total.refund >= 0 ? "+" : "−") + won(Math.abs(Math.floor(opt.total.refund * 1.1)));
@@ -671,12 +671,12 @@
     if (opt.total.prepaid <= 0) {
       var gap = out.bestSingle.total.determinedTax - opt.total.determinedTax;
       banner = gap > 0
-        ? '<div class="diff-banner">배분만 바꿔도 결정세액이 <strong>' + won(gap) + "</strong> 줄어듭니다. ‘최적 분할’이 그 배분입니다.</div>"
-        : '<div class="diff-banner zero">두 사람의 세율 구간이 비슷해 배분에 따른 세금 차이가 거의 없습니다.</div>';
+        ? '<div class="diff-banner">배분만 바꿔도 결정세액이 <strong>' + won(gap) + "</strong> 줄어드오. ‘최적 분할’이 그 배분이오.</div>"
+        : '<div class="diff-banner zero">두 사람의 세율 구간이 비슷해 배분에 따른 세금 차이가 거의 없소.</div>';
     } else if (diff > 0) {
       banner = "";
     } else {
-      banner = '<div class="diff-banner zero">한쪽에 몰아주는 것과 최적 분할의 결과가 같습니다. 두 사람의 세율 구간과 문턱이 비슷하기 때문입니다.</div>';
+      banner = '<div class="diff-banner zero">한쪽에 몰아주는 것과 최적 분할의 결과가 같소. 두 사람의 세율 구간과 문턱이 비슷하기 때문이오.</div>';
     }
 
     lastSummary = coupleSummary(out);
@@ -690,12 +690,12 @@
       scenarioCard("아내에게 몰아주기", out.wifeAll, false) +
       scenarioCard("최적 분할", opt, true) +
       "</div>" +
-      '<div class="plan"><h3>최적 분할은 이렇게 나뉩니다</h3><ul><li>' +
+      '<div class="plan"><h3>최적 분할은 이렇게 나뉘오</h3><ul><li>' +
       buildPlan(out).join("</li><li>") + "</li></ul></div>" +
       breakdownTable(opt.husband, "남편") +
       breakdownTable(opt.wife, "아내") +
-      '<p class="small-note">결과는 소득세 기준이며, 결정세액의 10%인 지방소득세가 함께 정산됩니다. ' +
-      "소기업·소상공인 공제부금, 우리사주, 외국납부세액, 혼인·출산·입양 세액공제, 난임시술비·미숙아 우대공제율은 반영하지 않았습니다.</p>" +
+      '<p class="small-note">결과는 소득세 기준이며, 결정세액의 10%인 지방소득세가 함께 정산되오. ' +
+      "소기업·소상공인 공제부금, 우리사주, 외국납부세액, 혼인·출산·입양 세액공제, 난임시술비·미숙아 우대공제율은 반영하지 않았소.</p>" +
       "</div>";
   }
 
@@ -730,8 +730,8 @@
       singlePlan(out).map(function (item) { return "<li>" + item + "</li>"; }).join("") +
       "</ul></div>" +
       breakdownTable(p, "본인") +
-      '<p class="small-note">결과는 소득세 기준이며, 결정세액의 10%인 지방소득세가 함께 정산됩니다. ' +
-      "소기업·소상공인 공제부금, 우리사주, 외국납부세액, 혼인·출산·입양 세액공제, 난임시술비·미숙아 우대공제율은 반영하지 않았습니다.</p>" +
+      '<p class="small-note">결과는 소득세 기준이며, 결정세액의 10%인 지방소득세가 함께 정산되오. ' +
+      "소기업·소상공인 공제부금, 우리사주, 외국납부세액, 혼인·출산·입양 세액공제, 난임시술비·미숙아 우대공제율은 반영하지 않았소.</p>" +
       "</div>";
   }
 
@@ -771,8 +771,8 @@
       '<div class="result-head"><h2>계산 결과</h2><span class="stamp">2026년 귀속</span></div>' +
       toolsBlock() +
       '<div class="empty-state">' +
-      "<strong>총급여를 입력하면 예상 환급액이 나타납니다</strong>" +
-      "<p>1단계 ‘소득과 기납부세액’에 총급여(만원)를 넣어 주세요. 원천징수영수증의 ‘총급여’ 칸 숫자입니다.</p>" +
+      "<strong>총급여를 입력하면 예상 환급액이 나타나오</strong>" +
+      "<p>1단계 ‘소득과 기납부세액’에 총급여(만원)를 넣으시오. 원천징수영수증의 ‘총급여’ 칸 숫자이오.</p>" +
       "</div></div>";
   }
 
@@ -783,7 +783,7 @@
     var value = $("miniValue");
     if (!bar || !label || !value) return;
     if (empty) {
-      label.textContent = "총급여를 적으면 판정이 나옵니다";
+      label.textContent = "총급여를 적으면 판정이 나오오";
       value.textContent = "—";
       value.style.color = "#16202e";
       return;

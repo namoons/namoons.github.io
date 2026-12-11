@@ -51,10 +51,19 @@
   function overflow(win, d) {
     var bad = [];
     if (d.documentElement.scrollWidth > win.innerWidth + 1) bad.push("scrollWidth " + d.documentElement.scrollWidth);
+    function scroller(el) {
+      var p = el.parentElement;
+      while (p && p !== d.body) {
+        if (/auto|scroll/.test(win.getComputedStyle(p).overflowX)) return true;
+        p = p.parentElement;
+      }
+      return false;
+    }
     Array.prototype.forEach.call(d.querySelectorAll("body *"), function (el) {
       if (el.closest(".mini-bar")) return;
       var cs = win.getComputedStyle(el);
       if (cs.position === "fixed" || cs.display === "none") return;
+      if (scroller(el)) return;
       var r = el.getBoundingClientRect();
       if (r.width > 0 && r.right > win.innerWidth + 1) {
         bad.push(el.tagName.toLowerCase() + (el.id ? "#" + el.id : "") + " right=" + Math.round(r.right));
@@ -71,7 +80,7 @@
 
     click(win, d, byText(d, ".result-tools .btn-tool", "내 장부 펴기")[0]);
     await sleep(220);
-    ok("빈 상태 안내", has(d, "총급여를 입력하면 예상 환급액이 나타납니다"));
+    ok("빈 상태 안내", has(d, "총급여를 입력하면 예상 환급액이 나타나오"));
     ok("빈 상태에서 근로소득공제 0만원 문장 없음", !has(d, "근로소득공제 0만원"));
     ok("빈 상태에서 예시 배지 사라짐", !d.querySelector(".demo-badge"));
     ok("도구가 장부 지우기/본보기 불러오기로 전환",
@@ -108,7 +117,7 @@
     /* 월세 요건 */
     setVal(win, d, "rent", "800");
     await sleep(240);
-    ok("월세 요건 미체크 시 공제 제외 안내", has(d, "무주택 세대주 요건") && has(d, "제외했습니다"));
+    ok("월세 요건 미체크 시 공제 제외 안내", has(d, "무주택 세대주 요건") && has(d, "제외했소"));
     var req = d.getElementById("rentEligible");
     req.checked = true; fire(win, req, "change");
     await sleep(240);
@@ -121,7 +130,7 @@
     setVal(win, d, "hPensionSaving", "600");
     setVal(win, d, "hIrp", "300");
     await sleep(260);
-    ok("연금저축 600 + IRP 300 = 합산 900만원이면 한도 초과 없음", !has(d, "넘어 공제되지 않았습니다"));
+    ok("연금저축 600 + IRP 300 = 합산 900만원이면 한도 초과 없음", !has(d, "넘어 공제되지 않았소"));
 
     /* 예시 → 모드 전환 */
     click(win, d, byText(d, ".result-tools .btn-tool", "본보기 불러오기")[0] || byText(d, "#formArea button", "본보기 불러오기")[0]);
@@ -151,7 +160,7 @@
 
     click(win, d, byText(d, ".result-tools .btn-tool", "내 장부 펴기")[0]);
     await sleep(220);
-    ok("빈 상태 안내", has(d, "연봉을 입력하면 결과가 나타납니다"));
+    ok("빈 상태 안내", has(d, "연봉을 입력하면 결과가 나타나오"));
     ok("빈 상태에서 예시 배지 사라짐", !d.querySelector(".demo-badge"));
 
     setVal(win, d, "salaryInput", "3000");

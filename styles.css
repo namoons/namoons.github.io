@@ -502,7 +502,7 @@ section[id], #results { scroll-margin-top: 86px; }
 }
 .card-title {
   display: flex; align-items: center; gap: 10px;
-  font-size: 16px; font-weight: 800; letter-spacing: -.022em; padding: 0; margin-bottom: 6px;
+  font-size: 16px; font-weight: 800; letter-spacing: -.022em; padding: 0 0 6px; margin-bottom: 6px;
 }
 .step {
   width: 24px; height: 24px; border-radius: 8px; background: var(--brand-weak); color: var(--brand);
