@@ -13,10 +13,28 @@
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://myeongse.kr/retire/</loc>
-    <lastmod>2026-12-11</lastmod>
+    <loc>https://myeongse.kr/severance/</loc>
+    <lastmod>2026-12-14</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://myeongse.kr/unemployment/</loc>
+    <lastmod>2026-12-14</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://myeongse.kr/annual-leave/</loc>
+    <lastmod>2026-12-14</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://myeongse.kr/retire/</loc>
+    <lastmod>2026-12-14</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
   </url>
   <url>
     <loc>https://myeongse.kr/health/</loc>

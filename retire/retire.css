@@ -60,3 +60,20 @@
   .result-big { font-size: 28px; }
   .calc-side { padding-top: 4px; }
 }
+
+/* ---------- 허브: 계산기 모음 카드 ---------- */
+.hub-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin-top: 6px; }
+@media (max-width: 760px) { .hub-grid { grid-template-columns: 1fr; } }
+.hub-card {
+  display: flex; flex-direction: column; gap: 6px; padding: 18px 18px 16px;
+  border: 1px solid #d6c39c; border-radius: 5px; background: linear-gradient(180deg, #fdf8ea, #f9f1dc);
+  text-decoration: none; color: inherit; transition: border-color .15s, box-shadow .15s, transform .15s;
+}
+.hub-card:hover { border-color: #9b2920; box-shadow: 0 4px 14px rgba(111, 29, 23, .1); transform: translateY(-1px); }
+.hub-tag {
+  align-self: flex-start; padding: 2px 9px; border-radius: 2px; background: #9b2920; color: #fdf1d8;
+  font-family: var(--serif); font-size: 12.5px; font-weight: 700;
+}
+.hub-card strong { font-family: var(--serif); font-size: 17px; color: #3a3026; letter-spacing: -.01em; }
+.hub-card p { margin: 0; font-size: 14px; line-height: 1.75; color: #463c30; }
+.hub-go { margin-top: 4px; font-size: 13px; font-weight: 700; color: #9b2920; }

@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>실업급여 계산기 2026 | 1일 구직급여·받는 일수·총액 — 명세</title>
+<meta name="description" content="마지막 근무일·월급여·고용보험 가입기간만 넣으면 1일 구직급여와 소정급여일수, 총 수급액이 바로 나옵니다. 2026년 상한 68,100원·하한 66,048원, 2027년 하한 68,480원과 상한 역전까지 공식 기준으로 정리했습니다.">
+<meta name="keywords" content="실업급여 계산기, 구직급여 계산, 2026 실업급여 상한 68100, 하한 66048, 2027 실업급여 68480, 소정급여일수, 피보험 단위기간 180일, 조기재취업수당">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="author" content="명세">
+<meta name="theme-color" content="#f3ead6">
+<link rel="canonical" href="https://myeongse.kr/unemployment/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:site_name" content="명세">
+<meta property="og:title" content="실업급여 계산기 — 1일 구직급여와 받는 일수">
+<meta property="og:description" content="1일 구직급여, 소정급여일수, 총 수급액을 한 번에. 2026·2027년 상한·하한과 조기재취업수당까지.">
+<meta property="og:url" content="https://myeongse.kr/unemployment/">
+<meta property="og:image" content="https://myeongse.kr/og-image-hanji.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="명세 — 실업급여 계산기">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="실업급여 계산기 — 명세">
+<meta name="twitter:description" content="1일 구직급여와 받는 일수, 총액을 바로 계산합니다.">
+<meta name="twitter:image" content="https://myeongse.kr/og-image-hanji.png">
+<link rel="icon" href="../favicon.ico" sizes="32x32">
+<link rel="icon" type="image/svg+xml" href="../favicon.svg">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&display=swap">
+<link rel="stylesheet" href="../styles.css">
+<link rel="stylesheet" href="unemployment.css">
+<!-- Google AdSense -->
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6744466373036767" crossorigin="anonymous"></script>
+</head>
+<body>
+<a class="skip" href="#calc">계산기로 바로 가기</a>
+
+<div class="joseon-bar">
+  <div class="wrap">
+    <span class="jb-seal" aria-hidden="true">官</span>
+    <span><b>호조(戶曹) 명세청</b> <span class="jb-sep">·</span> 백성의 곳간을 지키는 셈</span>
+    <span class="jb-long"><span class="jb-sep">·</span> 2026년 고용보험 기준 · 입력값은 브라우저 밖으로 나가지 않소</span>
+  </div>
+</div>
+
+<header class="site-head">
+  <div class="wrap head-inner">
+    <div class="head-left">
+      <a class="brand" href="../" aria-label="명세 홈">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 64 64" focusable="false" aria-hidden="true"><rect x="2" y="2" width="60" height="60" rx="8" fill="#9b2920"/><rect x="6.5" y="6.5" width="51" height="51" rx="5" fill="none" stroke="#f6e3bd" stroke-opacity=".55" stroke-width="2"/><path d="M44.8 17.2V25H34.7V17.2ZM32.1 16V28.6C32.1 36.8 30.8 43.7 23.7 49.1L24.2 49.6C30.7 46 33.2 40.8 34.1 35.4H44.8V45.4C44.8 46.1 44.5 46.3 43.7 46.3C42.7 46.3 37.8 46 37.8 46V46.6C39.9 46.9 41.1 47.2 41.8 47.6C42.4 48 42.7 48.7 42.8 49.5C46.8 49.1 47.3 47.7 47.3 45.7V17.7C48.1 17.5 48.7 17.2 49 16.9L45.7 14.4L44.4 16H35.1L32.1 14.7ZM44.8 26.2V34.3H34.3C34.6 32.4 34.7 30.5 34.7 28.6V26.2ZM17.5 17.8H24.9V26.7H17.5ZM15 16.7V42.8H15.4C16.7 42.8 17.5 42.1 17.5 41.9V38.1H24.9V41.2H25.2C26.1 41.2 27.3 40.6 27.3 40.3V18.4C28.1 18.2 28.8 17.8 29 17.5L25.9 15.1L24.5 16.7H17.9L15 15.5ZM17.5 27.8H24.9V36.9H17.5Z" fill="#fdf3dc"/></svg>
+        </span>
+        <span class="brand-text">명세</span>
+      </a>
+      <nav class="calc-switch" aria-label="계산기 선택">
+        <a class="calc-tab" href="../"><span class="tab-hanja" aria-hidden="true">稅</span>연말정산</a>
+        <a class="calc-tab" href="../salary/"><span class="tab-hanja" aria-hidden="true">俸</span><span class="tab-full">월급·이직 비교</span><span class="tab-short">월급</span></a>
+        <a class="calc-tab" href="../severance/"><span class="tab-hanja" aria-hidden="true">退</span><span class="tab-full">퇴직금</span><span class="tab-short">퇴직금</span></a>
+        <a class="calc-tab is-active" href="./" aria-current="page"><span class="tab-hanja" aria-hidden="true">給</span><span class="tab-full">실업급여</span><span class="tab-short">실업급여</span></a>
+        <a class="calc-tab" href="../annual-leave/"><span class="tab-hanja" aria-hidden="true">暇</span><span class="tab-full">연차수당</span><span class="tab-short">연차</span></a>
+        <a class="calc-tab" href="../health/"><span class="tab-hanja" aria-hidden="true">保</span><span class="tab-full">건보료·피부양자</span><span class="tab-short">건보료</span></a>
+      </nav>
+    </div>
+    <div class="head-right">
+      <nav class="head-nav" aria-label="페이지 안 길잡이">
+        <a href="#calc">셈해 보기</a>
+        <a href="#basis">수급 요건</a>
+        <a href="#cases">사례</a>
+        <a href="#faq">자주 묻는 질문</a>
+      </nav>
+      <a class="head-about" href="../about/">명세 소개</a>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="hero hero--page">
+    <div class="wrap hero-page-inner">
+      <p class="eyebrow">2026~2027년 실업급여 계산기 · 고용보험법 · 2026. 12. 14. 확인</p>
+      <h1>다음 녹봉까지,<br><span class="h1-sub">버틸 돈은 얼마인가?</span></h1>
+      <p class="lede">
+        구직급여는 <strong>이직 전 3개월 임금의 60%</strong>가 기본이오. 다만 1일 <strong>상한 68,100원</strong>과 <strong>하한 66,048원</strong> 사이에서 정해지고, 받는 날수는 나이와 고용보험 가입기간이 정하오. 세 칸만 넣으면 총액까지 바로 나오니 먼저 숫자부터 보시오.
+      </p>
+      <ul class="hero-badges">
+        <li>피보험 180일 요건</li>
+        <li>상한 68,100 · 하한 66,048</li>
+        <li>2027 하한 68,480원</li>
+        <li>입력값 저장·전송 없음</li>
+      </ul>
+      <div class="cross-links"><span class="cl-label">다른 셈</span><a href="../severance/">退 퇴직금</a><a href="../annual-leave/">暇 연차수당</a><a href="../salary/">俸 이직 세후 비교</a></div>
+    </div>
+  </section>
+
+  <nav class="mobile-toc" aria-label="페이지 목차">
+    <a href="#calc">계산기</a>
+    <a href="#basis">수급 요건</a>
+    <a href="#amount">금액 산정</a>
+    <a href="#cases">사례</a>
+    <a href="#early">조기재취업</a>
+    <a href="#faq">자주 묻는 질문</a>
+  </nav>
+
+  <section id="calc" class="wrap calc-wrap" aria-label="실업급여 계산기">
+    <div class="calc-main">
+      <form class="form" autocomplete="off" novalidate onsubmit="return false">
+        <fieldset class="card">
+          <legend class="card-title"><span class="step">1</span> 이직 정보</legend>
+          <p class="card-help">이직일은 마지막 근무일의 <strong>다음 날</strong>이고, 상한·하한액은 이직일이 속한 해의 기준을 씁니다.</p>
+          <div class="grid-2">
+            <label class="field"><span class="field-label">마지막 근무일</span>
+              <input id="lastWorkDate" type="date" value="2026-12-30"></label>
+            <label class="field"><span class="field-label">월급여 <em>(세전)</em></span>
+              <span class="input-wrap"><input id="monthlyWage" type="text" inputmode="numeric" value="4,000,000"><span class="unit">원</span></span></label>
+          </div>
+
+          <div class="chip-field">
+            <span class="field-label">고용보험 가입기간</span>
+            <div class="chips" role="radiogroup" aria-label="고용보험 가입기간">
+              <label class="chip"><input type="radio" name="insured" value="under12"><span>1년 미만</span></label>
+              <label class="chip"><input type="radio" name="insured" value="y1_3"><span>1~3년</span></label>
+              <label class="chip"><input type="radio" name="insured" value="y3_5"><span>3~5년</span></label>
+              <label class="chip"><input type="radio" name="insured" value="y5_10" checked><span>5~10년</span></label>
+              <label class="chip"><input type="radio" name="insured" value="over10"><span>10년 이상</span></label>
+            </div>
+          </div>
+          <label class="check"><input id="ageOver50" type="checkbox"> 만 50세 이상이거나 등록 장애인 <em>(받는 일수 +30일)</em></label>
+          <button type="button" class="calc-primary" id="calcBtn">실업급여 계산하기 <span class="calc-primary__arrow" aria-hidden="true">→</span></button>
+        </fieldset>
+
+        <details class="more-inputs" id="moreInputs">
+          <summary>
+            <span>더 정확하게 계산하기<span class="mi-sub">이직 사유·소정근로시간·3개월 임금을 넣으면 오차가 줄어듭니다</span></span>
+          </summary>
+          <div class="more-inputs__body">
+            <p class="card-help">비워 두면 월급여 × 3을 3개월 임금으로 보고, 1일 8시간 근무, 비자발적 이직으로 계산합니다.</p>
+            <div class="grid-2">
+              <label class="field"><span class="field-label">퇴직 전 3개월 임금총액 <em>(월급여×3 대신)</em></span>
+                <span class="input-wrap"><input id="wage3m" type="text" inputmode="numeric" placeholder="예: 12,000,000"><span class="unit">원</span></span></label>
+              <label class="field"><span class="field-label">1일 소정근로시간</span>
+                <span class="input-wrap"><input id="dailyHours" type="text" inputmode="numeric" value="8"><span class="unit">시간</span></span></label>
+              <label class="field"><span class="field-label">이직 사유</span>
+                <select id="reason">
+                  <option value="involuntary">권고사직·계약만료·폐업 (비자발적)</option>
+                  <option value="justified">자발적이나 정당한 사유 있음</option>
+                  <option value="voluntary">자발적 퇴사 (일반)</option>
+                </select></label>
+            </div>
+            <label class="check"><input id="reform" type="checkbox"> 2027년 상한 연동 개정안 반영 <em>(상한 약 70,568원, 공포 전)</em></label>
+            <div class="form-buttons"><button type="button" class="btn-ghost" id="resetBtn">처음 값으로</button></div>
+          </div>
+        </details>
+      </form>
+    </div>
+
+    <aside id="results" class="calc-side" aria-live="polite"></aside>
+  </section>
+
+  <aside class="ad-poster" aria-label="광고">
+    <div class="ad-poster__frame">
+      <span class="ad-poster__rope" aria-hidden="true"></span>
+      <span class="ad-poster__nail l" aria-hidden="true"></span>
+      <span class="ad-poster__nail r" aria-hidden="true"></span>
+      <div class="ad-poster__head">
+        <span class="ad-poster__seal" aria-hidden="true">官</span>
+        <strong class="ad-poster__title">관아 방서<em>(조정 공고)</em></strong>
+        <span class="ad-poster__tag">광고</span>
+      </div>
+      <div class="ad-poster__slot" data-ad-slot="unemployment-mid">
+        <div class="ad-poster__ph">
+          <span class="ad-poster__ph-k">광고 자리 · 아직 비어 있소</span>
+          <strong>이 자리에 조정의 방서가 붙을 것이오</strong>
+          <span class="ad-poster__ph-d">애드센스가 승인되면 저잣거리 협찬이 이 벽보에 실릴 것이오. 셈과 판정은 변함없이 무료요.</span>
+        </div>
+      </div>
+      <p class="ad-poster__foot"><b>백성들은 필히 숙지하라</b> · 저잣거리 상단 협찬</p>
+    </div>
+  </aside>
+
+  <section id="basis" class="wrap prose">
+    <h2>받을 수 있는지부터 — 세 가지 요건</h2>
+    <p class="sec-note">자격이 없으면 금액도 없소. 순서대로 확인하시오.</p>
+    <ol class="steps">
+      <li><strong>피보험 단위기간 180일 이상</strong> — 최종 이직일 이전 18개월 중 고용보험에 가입해 보수를 받은 날을 합산해 180일 이상이어야 하오. 유급휴일·휴가는 포함되고 무급휴직은 빠지오. 가입기간(피보험기간)과 다른 개념이오.</li>
+      <li><strong>비자발적 이직</strong> — 권고사직·계약만료·폐업·정리해고가 해당하오. 자발적으로 그만뒀다면 원칙적으로 제한되지만, 임금체불·최저임금 미달·근로조건 저하·직장 내 괴롭힘·통근 곤란(왕복 3시간 이상)·질병·육아 같은 사유는 고용보험법 시행규칙 별표 2의 정당한 사유로 인정될 수 있소.</li>
+      <li><strong>근로 의사와 능력</strong> — 재취업할 의사와 능력이 있고, 적극적으로 구직활동을 해야 하오. 수급기간 중 취업해 소득이 생기면 그 기간만큼 급여가 지급되지 않소.</li>
+    </ol>
+    <div class="note">
+      <h3>1년 미만으로 일했어도 받을 수 있소</h3>
+      <p>수급 요건은 근속 1년이 아니라 <strong>피보험 단위기간 180일</strong>이오. 6개월 이상 고용보험이 유지됐다면 1년 미만 근로자도 수급자격을 인정받을 수 있소. 반대로 1년을 넘게 일했어도 실제 보수를 받은 날이 180일에 모자라면 어려울 수 있으니, 이직확인서의 피보험 단위기간을 확인하시오.</p>
+    </div>
+  </section>
+
+  <section id="amount" class="wrap prose">
+    <h2>1일 구직급여는 네 단계로 정해지오</h2>
+    <p class="sec-note">평균임금의 60%에서 출발해 상한과 하한 사이로 맞추오.</p>
+    <div class="formula">
+      ① 기초일액 = 퇴직 전 3개월 임금총액 ÷ 그 기간의 총일수<br>
+      ② 기초일액이 <b>113,500원</b>을 넘으면 113,500원으로<br>
+      ③ ② × 60% → <b>68,100원</b>이 상한<br>
+      ④ ③이 하한(최저임금 × 1일 소정근로시간 × 80%)보다 적으면 하한 적용
+    </div>
+    <div class="table-wrap">
+      <table>
+        <caption class="sr-only">연도별 구직급여 상한·하한</caption>
+        <thead><tr><th scope="col">구분</th><th scope="col">2026년 이직</th><th scope="col">2027년 이직</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">최저임금(시간급)</th><td data-label="2026">10,320원</td><td data-label="2027">10,700원</td></tr>
+          <tr><th scope="row">기초일액 상한</th><td data-label="2026">113,500원</td><td data-label="2027">113,500원 (현행) / 117,614원 (개정안)</td></tr>
+          <tr><th scope="row">1일 상한액</th><td data-label="2026">68,100원</td><td data-label="2027">68,100원 (현행) / 약 70,568원 (개정안)</td></tr>
+          <tr><th scope="row">1일 하한액(8시간)</th><td data-label="2026">66,048원</td><td data-label="2027">68,480원</td></tr>
+          <tr><th scope="row">1일 하한액(4시간)</th><td data-label="2026">33,024원</td><td data-label="2027">34,240원</td></tr>
+          <tr><th scope="row">1시간당 하한</th><td data-label="2026">8,256원</td><td data-label="2027">8,560원</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="note">
+      <h3>2027년에는 하한이 상한을 넘소</h3>
+      <p>2027년 최저임금 10,700원으로 계산한 하한액은 1일 68,480원인데, 현행 시행령의 상한액은 68,100원이라 <strong>380원이 뒤집히오</strong>. 정부는 상한을 하한의 103%로 연동하는 시행령 개정안(기초일액 = 최저시급 × 8시간 × 1.374)을 2026년 9월 22일 입법예고했고, 공포되면 2027년 상한은 약 70,568원이 되오. 2026년 12월 14일 현재 공포 전이라 이 계산기는 현행 시행령을 기본으로 하고, 필요하면 개정안을 켜서 비교할 수 있소.</p>
+    </div>
+
+    <h3>받는 날수 — 나이와 가입기간이 정하오</h3>
+    <div class="table-wrap">
+      <table>
+        <caption class="sr-only">소정급여일수 표</caption>
+        <thead><tr><th scope="col">피보험기간</th><th scope="col">만 50세 미만</th><th scope="col">만 50세 이상·장애인</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">1년 미만</th><td data-label="50세 미만">120일</td><td data-label="50세 이상">120일</td></tr>
+          <tr><th scope="row">1년 이상~3년 미만</th><td data-label="50세 미만">150일</td><td data-label="50세 이상">180일</td></tr>
+          <tr><th scope="row">3년 이상~5년 미만</th><td data-label="50세 미만">180일</td><td data-label="50세 이상">210일</td></tr>
+          <tr><th scope="row">5년 이상~10년 미만</th><td data-label="50세 미만">210일</td><td data-label="50세 이상">240일</td></tr>
+          <tr><th scope="row">10년 이상</th><td data-label="50세 미만">240일</td><td data-label="50세 이상">270일</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>
+      나이는 <strong>이직일 현재 만 나이</strong>로 보고, 장애인은 장애인복지법에 따른 등록 장애인을 말하오. 1일 금액 × 소정급여일수가 총 수급액이오. 수급기간은 이직일부터 12개월이라, 그 안에 소정급여일수를 다 쓰지 못하면 남은 날은 사라지오. 대기기간은 2024년 1월 1일 이후 수급자격을 신청한 사람부터 14일이오.
+    </p>
+  </section>
+
+  <section id="cases" class="wrap prose">
+    <h2>같은 월급이라도 나이와 시간에 따라 갈리오</h2>
+    <p class="sec-note">세 사례 모두 2026년 이직 기준이오.</p>
+    <div class="table-wrap">
+      <table>
+        <caption class="sr-only">실업급여 사례</caption>
+        <thead><tr><th scope="col">사례</th><th scope="col">기초일액</th><th scope="col">1일 구직급여</th><th scope="col">받는 날수</th><th scope="col">총 수급액</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">만 45세 · 가입 10년 · 월 400만</th><td data-label="기초일액">113,500원(상한)</td><td data-label="1일">68,100원</td><td data-label="일수">240일</td><td data-label="총액">16,344,000원</td></tr>
+          <tr><th scope="row">만 52세 · 가입 5년 · 월 300만</th><td data-label="기초일액">97,826원</td><td data-label="1일">66,048원(하한)</td><td data-label="일수">240일</td><td data-label="총액">15,851,520원</td></tr>
+          <tr><th scope="row">만 30세 · 가입 2년 · 주 20시간·월 240만</th><td data-label="기초일액">26,087원</td><td data-label="1일">33,024원(하한)</td><td data-label="일수">150일</td><td data-label="총액">4,953,600원</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>
+      첫 사례는 월급이 높아 기초일액이 상한에 걸려 1일 68,100원이오. 둘째는 60% 금액이 58,696원이라 하한 66,048원으로 올라갔소. 셋째는 주 20시간 단시간 근로자로, 하한이 1일 소정근로 4시간에 비례해 33,024원이 되었소. <strong>월급이 낮을수록, 근로시간이 짧을수록 하한액이 실제 받는 금액을 정한다</strong>는 것을 보여 주오.
+    </p>
+    <h3>2027년에 이직하면</h3>
+    <div class="table-wrap">
+      <table>
+        <caption class="sr-only">2027년 이직자의 상한 적용 비교</caption>
+        <thead><tr><th scope="col">조건</th><th scope="col">1일 구직급여</th><th scope="col">240일 총액</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">현행 시행령(상한 68,100원)</th><td data-label="1일">68,480원 (하한이 더 큼)</td><td data-label="총액">16,435,200원</td></tr>
+          <tr><th scope="row">상한 연동 개정안(약 70,568원)</th><td data-label="1일">70,568원</td><td data-label="총액">16,936,320원</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="small-note">2027년 1월 1일 이후 이직자는 최저임금이 올라 하한액 자체가 2026년보다 2,432원 높소. 개정안이 공포되지 않으면 하한이 상한을 넘는 상태로 운용되오.</p>
+  </section>
+
+  <section id="early" class="wrap prose">
+    <h2>일찍 취업하면 조기재취업수당이 붙소</h2>
+    <p>
+      실업급여를 다 받기 전에 재취업하면 남은 급여의 절반을 한 번에 받을 수 있소. 요건은 이렇소.
+    </p>
+    <ul class="checklist">
+      <li>실업신고일(수급자격 인정 신청일)부터 <strong>14일이 지난 뒤</strong> 재취업했을 것</li>
+      <li>재취업한 날의 전날을 기준으로 <strong>남은 소정급여일수가 1/2 이상</strong>일 것</li>
+      <li><strong>12개월 이상 계속 고용</strong>되었거나 12개월 이상 사업을 계속 영위할 것</li>
+      <li>지급액 = 1일 구직급여 × 미지급일수 × 1/2, 재취업한 날부터 12개월이 지난 뒤 신청</li>
+    </ul>
+    <p>
+      최종 이직 사업주에게 다시 고용된 경우, 실업신고일 이전에 채용을 약속한 사업주에게 고용된 경우, 14일 안에 취업한 경우, 남은 일수가 1/2 미만인 경우, 고용노동부장관이 고시한 임금액(월 574만원, 2025.1.1.~2027.12.31.) 이상을 받는 경우, 공무원으로 채용된 경우에는 지급되지 않소. 최종 판정은 고용센터가 하오.
+    </p>
+    <h3>수급 중에 아르바이트를 하면</h3>
+    <p>
+      수급기간 중 취업해 소득이 생기면 실업인정 신청 때 신고해야 하오. 근로한 날은 급여가 지급되지 않고, 일정 금액 이상의 소득이 있으면 그 기간만큼 수급이 정지되오. 신고하지 않고 받으면 부정수급이 되어 전액 반환과 추가 징수, 수급 제한까지 붙으니 반드시 신고하시오.
+    </p>
+    <h3>퇴직금과는 따로 받소</h3>
+    <p>
+      퇴직금은 사용자가 주는 퇴직급여이고 실업급여는 고용보험의 구직급여라 서로 별개요. 퇴직금을 IRP로 받아도 실업급여 수급에는 영향을 주지 않소. 퇴직금 쪽 금액은 <a href="../severance/">퇴직금 계산기</a>에서, 미사용 연차 정산은 <a href="../annual-leave/">연차수당 계산기</a>에서 확인하시오.
+    </p>
+  </section>
+
+  <section id="faq" class="wrap prose">
+    <h2>자주 묻는 질문</h2>
+    <div class="faq">
+      <details>
+        <summary>자발적으로 그만뒀는데 실업급여를 받을 수 있나?</summary>
+        <p>원칙적으로 제한되오. 다만 임금체불, 최저임금 미달, 근로조건 저하, 직장 내 괴롭힘, 통근 곤란(왕복 3시간 이상), 질병·부상, 임신·출산·육아 같은 정당한 사유가 있으면 인정될 수 있소. 사유를 입증할 서류(급여명세서, 진단서, 통근 경로 등)를 준비해 고용센터에 제출하고, 최종 판정은 고용센터가 하오.</p>
+      </details>
+      <details>
+        <summary>피보험 단위기간 180일은 어떻게 세나?</summary>
+        <p>최종 이직일 이전 18개월 중 고용보험에 가입되어 보수를 받은 날을 합산하오. 유급휴일과 유급휴가는 포함되고, 무급휴직·무급정직 기간은 빠지오. 주 5일 근무자는 대략 6개월 남짓이면 180일을 채우오. 정확한 일수는 이직확인서의 피보험 단위기간으로 확인하시오.</p>
+      </details>
+      <details>
+        <summary>1년 미만으로 일했어도 받을 수 있나?</summary>
+        <p>받을 수 있오. 요건이 근속 1년이 아니라 피보험 단위기간 180일이기 때문이오. 계약직으로 6~7개월 일하고 계약이 만료됐다면 수급자격을 인정받을 수 있고, 받는 날수는 120일이오.</p>
+      </details>
+      <details>
+        <summary>월급이 높으면 실업급여도 많이 받나?</summary>
+        <p>어느 수준을 넘으면 더 오르지 않소. 기초일액 상한이 113,500원이라 1일 구직급여는 68,100원을 넘을 수 없소. 월급이 400만원이든 800만원이든 상한에 걸리면 같은 금액을 받소.</p>
+      </details>
+      <details>
+        <summary>단시간 근로자는 얼마나 받나?</summary>
+        <p>하한액이 1일 소정근로시간에 비례하오. 2026년 이직자는 1시간 8,256원, 4시간 33,024원, 8시간 66,048원이고, 2027년 이직자는 1시간 8,560원, 4시간 34,240원, 8시간 68,480원이오. 평균임금의 60%가 이보다 높으면 60% 금액을 받소. 1일 소정근로시간은 마지막 사업장 기준이오.</p>
+      </details>
+      <details>
+        <summary>실업급여를 받다가 취업하면 남은 급여는?</summary>
+        <p>남은 일수가 1/2 이상이면 조기재취업수당으로 절반을 받을 수 있소. 12개월 이상 계속 고용되어야 하고, 재취업한 날부터 12개월이 지난 뒤 신청하오. 남은 일수가 1/2 미만이면 조기재취업수당은 없소.</p>
+      </details>
+      <details>
+        <summary>2027년 실업급여 상한액은 확정됐나?</summary>
+        <p>2026년 12월 14일 현재 확정되지 않았소. 2027년 하한액 68,480원이 현행 상한 68,100원보다 높아 역전이 생기고, 상한을 하한의 103%로 연동하는 시행령 개정안이 공포되면 상한은 약 70,568원이 되오. 확정 전까지는 현행 시행령 기준으로 계산하시오.</p>
+      </details>
+      <details>
+        <summary>수급기간은 얼마나 되나?</summary>
+        <p>이직일부터 12개월이오. 그 안에 소정급여일수를 다 쓰지 못하면 남은 날은 소멸하오. 소정급여일수가 240일이면 8개월치라 여유가 있지만, 재취업이 늦어 실업인정을 미루면 12개월 안에 다 받지 못할 수 있으니 실업인정일을 지키시오.</p>
+      </details>
+    </div>
+  </section>
+
+  <section id="words" class="wrap prose">
+    <h2>용어 설명</h2>
+    <dl class="terms">
+      <dt>피보험 단위기간</dt>
+      <dd>고용보험에 가입되어 보수를 받은 날의 합계. 수급 요건 180일을 셀 때 쓰오.</dd>
+      <dt>기초일액</dt>
+      <dd>이직 전 3개월 임금총액을 그 기간의 총일수로 나눈 1일 평균임금. 상한 113,500원이 적용되오.</dd>
+      <dt>구직급여일액</dt>
+      <dd>실제로 하루에 받는 금액. 기초일액의 60%를 상한·하한 사이로 맞춘 값이오.</dd>
+      <dt>소정급여일수</dt>
+      <dd>나이와 피보험기간에 따라 정해진 받을 수 있는 날수. 120~270일이오.</dd>
+      <dt>대기기간</dt>
+      <dd>수급자격을 신청하고 급여가 시작되기까지 기다리는 14일. 2024.1.1. 이후 신청자부터 적용되오.</dd>
+      <dt>조기재취업수당</dt>
+      <dd>남은 일수가 1/2 이상일 때 재취업하면 미지급일수의 절반을 한 번에 받는 제도요.</dd>
+    </dl>
+  </section>
+
+  <section id="sources" class="wrap prose sources">
+    <h2>참고한 자료</h2>
+    <ul>
+      <li>국가법령정보센터 — 고용보험법 제40조·제45조·제46조·제50조·제64조·별표 1, 같은 법 시행령 제68조(기초일액 상한 113,500원)·제84조, 같은 법 시행규칙 별표 2(정당한 이직 사유)</li>
+      <li>고용노동부 1350 상담 — 2026년 이직자 상한 1일 68,100원·하한(8시간) 66,048원, 1일 소정근로시간별 하한액</li>
+      <li>최저임금위원회 — 2027년 적용 최저임금 고시(고용노동부 고시 제2026-60호, 2026.8.5., 시간급 10,700원)</li>
+      <li>고용노동부 — 2026년 9월 22일 고용보험법 시행령 일부개정령안 입법예고(상한 연동), 조기재취업수당 지급 요건 안내</li>
+      <li>법제처 찾기 쉬운 생활법령 — 구직급여 수급액·상한·하한 산정</li>
+    </ul>
+    <p class="small-note">기준일 2026년 12월 14일. 이 화면의 숫자는 참고용 모의계산이며, 실제 수급자격과 금액은 고용센터의 판정과 이직확인서 내용에 따르오.</p>
+  </section>
+
+  <section class="wrap prose">
+    <h2>다른 계산기</h2>
+    <div class="tool-grid">
+      <a class="tool-card" href="../severance/">
+        <strong>퇴직금 계산기</strong>
+        <span>법정 퇴직금과 퇴직소득세를 뺀 세후 실수령</span>
+      </a>
+      <a class="tool-card" href="../annual-leave/">
+        <strong>연차수당 계산기</strong>
+        <span>연차 발생일수와 미사용 수당 환산</span>
+      </a>
+      <a class="tool-card" href="../salary/">
+        <strong>월급·이직 비교</strong>
+        <span>2026 vs 2027 실수령과 이직 제안 비교</span>
+      </a>
+      <a class="tool-card" href="../retire/">
+        <strong>퇴직 정산 모음</strong>
+        <span>퇴직금·실업급여·IRP를 한 화면에서</span>
+      </a>
+    </div>
+  </section>
+</main>
+
+<footer class="site-foot">
+  <div class="wrap">
+    <p class="foot-note"><strong>명세</strong> · 모든 계산은 브라우저 안에서만 처리되오. 입력값은 저장·전송되지 않소. · <a href="../privacy/">개인정보처리방침</a></p>
+    <p class="foot-links"><a href="../">연말정산 계산기</a><span>·</span><a href="../salary/">월급·이직 비교</a><span>·</span><a href="../health/">건보료·피부양자</a><span>·</span><a href="../retire/">퇴직 정산 모음</a><span>·</span><a href="../about/">명세 소개</a><span>·</span>최근 업데이트 2026. 12. 14.</p>
+  </div>
+</footer>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "name": "실업급여(구직급여) 계산기",
+      "url": "https://myeongse.kr/unemployment/",
+      "publisher": { "@type": "Organization", "name": "명세", "url": "https://myeongse.kr/" },
+      "author": { "@type": "Organization", "name": "명세" },
+      "applicationCategory": "FinanceApplication",
+      "operatingSystem": "All",
+      "inLanguage": "ko-KR",
+      "dateModified": "2026-12-14",
+      "description": "이직 전 3개월 임금과 가입기간으로 1일 구직급여, 소정급여일수, 총 수급액을 계산합니다.",
+      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" },
+      "featureList": [
+        "피보험 단위기간 180일 수급 자격 판정",
+        "기초일액 상한 113,500원과 1일 상한 68,100원",
+        "최저임금 연동 하한액(8시간 66,048원)",
+        "나이·가입기간별 소정급여일수 120~270일",
+        "조기재취업수당 예상액"
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "명세", "item": "https://myeongse.kr/" },
+        { "@type": "ListItem", "position": 2, "name": "실업급여 계산기", "item": "https://myeongse.kr/unemployment/" }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        { "@type": "Question", "name": "자발적으로 그만뒀는데 실업급여를 받을 수 있나요?", "acceptedAnswer": { "@type": "Answer", "text": "원칙적으로 제한됩니다. 다만 임금체불, 최저임금 미달, 근로조건 저하, 직장 내 괴롭힘, 통근 곤란(왕복 3시간 이상), 질병·부상, 임신·출산·육아 같은 정당한 사유가 있으면 인정될 수 있으며 최종 판정은 고용센터가 합니다." } },
+        { "@type": "Question", "name": "피보험 단위기간 180일은 어떻게 세나요?", "acceptedAnswer": { "@type": "Answer", "text": "최종 이직일 이전 18개월 중 고용보험에 가입되어 보수를 받은 날을 합산합니다. 유급휴일과 유급휴가는 포함되고 무급휴직 기간은 빠집니다. 정확한 일수는 이직확인서의 피보험 단위기간으로 확인합니다." } },
+        { "@type": "Question", "name": "1년 미만으로 일했어도 실업급여를 받을 수 있나요?", "acceptedAnswer": { "@type": "Answer", "text": "받을 수 있습니다. 요건이 근속 1년이 아니라 피보험 단위기간 180일이기 때문입니다. 계약직으로 6~7개월 일하고 계약이 만료됐다면 수급자격을 인정받을 수 있고 받는 날수는 120일입니다." } },
+        { "@type": "Question", "name": "월급이 높으면 실업급여도 많이 받나요?", "acceptedAnswer": { "@type": "Answer", "text": "어느 수준을 넘으면 더 오르지 않습니다. 기초일액 상한이 113,500원이라 1일 구직급여는 68,100원을 넘을 수 없습니다." } },
+        { "@type": "Question", "name": "단시간 근로자는 실업급여를 얼마나 받나요?", "acceptedAnswer": { "@type": "Answer", "text": "하한액이 1일 소정근로시간에 비례합니다. 2026년 이직자는 1시간 8,256원, 4시간 33,024원, 8시간 66,048원이고 2027년 이직자는 1시간 8,560원, 4시간 34,240원, 8시간 68,480원입니다." } },
+        { "@type": "Question", "name": "실업급여를 받다가 취업하면 남은 급여는 어떻게 되나요?", "acceptedAnswer": { "@type": "Answer", "text": "남은 일수가 1/2 이상이면 조기재취업수당으로 절반을 받을 수 있습니다. 12개월 이상 계속 고용되어야 하고 재취업한 날부터 12개월이 지난 뒤 신청합니다." } },
+        { "@type": "Question", "name": "2027년 실업급여 상한액은 확정됐나요?", "acceptedAnswer": { "@type": "Answer", "text": "2026년 12월 14일 현재 확정되지 않았습니다. 2027년 하한액 68,480원이 현행 상한 68,100원보다 높아 역전이 생기며, 상한을 하한의 103%로 연동하는 개정안이 공포되면 상한은 약 70,568원이 됩니다." } },
+        { "@type": "Question", "name": "수급기간은 얼마나 되나요?", "acceptedAnswer": { "@type": "Answer", "text": "이직일부터 12개월입니다. 그 안에 소정급여일수를 다 쓰지 못하면 남은 날은 소멸합니다." } }
+      ]
+    }
+  ]
+}
+</script>
+<script src="calc.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>연차수당 계산기 2026 | 발생일수·미사용 수당 환산 — 명세</title>
+<meta name="description" content="입사일·기준일·월 통상임금만 넣으면 발생 연차일수와 미사용 연차수당이 바로 나옵니다. 1년 미만 1개월 개근 1일, 1년 이상 15일, 3년 이상 가산 최대 25일, 1일 통상임금 209시간 기준까지 정리했습니다.">
+<meta name="keywords" content="연차수당 계산기, 연차 발생일수, 미사용 연차수당, 1일 통상임금 209시간, 연차 25일 한도, 연차 소멸, 연차수당 퇴직 정산">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="author" content="명세">
+<meta name="theme-color" content="#f3ead6">
+<link rel="canonical" href="https://myeongse.kr/annual-leave/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:site_name" content="명세">
+<meta property="og:title" content="연차수당 계산기 — 발생일수와 미사용 수당">
+<meta property="og:description" content="발생 연차일수와 미사용 연차수당을 1일 통상임금으로 환산합니다. 1년 미만·가산·25일 한도까지.">
+<meta property="og:url" content="https://myeongse.kr/annual-leave/">
+<meta property="og:image" content="https://myeongse.kr/og-image-hanji.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="명세 — 연차수당 계산기">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="연차수당 계산기 — 명세">
+<meta name="twitter:description" content="발생 연차일수와 미사용 수당을 바로 계산합니다.">
+<meta name="twitter:image" content="https://myeongse.kr/og-image-hanji.png">
+<link rel="icon" href="../favicon.ico" sizes="32x32">
+<link rel="icon" type="image/svg+xml" href="../favicon.svg">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&display=swap">
+<link rel="stylesheet" href="../styles.css">
+<link rel="stylesheet" href="annual-leave.css">
+<!-- Google AdSense -->
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6744466373036767" crossorigin="anonymous"></script>
+</head>
+<body>
+<a class="skip" href="#calc">계산기로 바로 가기</a>
+
+<div class="joseon-bar">
+  <div class="wrap">
+    <span class="jb-seal" aria-hidden="true">官</span>
+    <span><b>호조(戶曹) 명세청</b> <span class="jb-sep">·</span> 백성의 곳간을 지키는 셈</span>
+    <span class="jb-long"><span class="jb-sep">·</span> 근로기준법 제60조 반영 · 입력값은 브라우저 밖으로 나가지 않소</span>
+  </div>
+</div>
+
+<header class="site-head">
+  <div class="wrap head-inner">
+    <div class="head-left">
+      <a class="brand" href="../" aria-label="명세 홈">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 64 64" focusable="false" aria-hidden="true"><rect x="2" y="2" width="60" height="60" rx="8" fill="#9b2920"/><rect x="6.5" y="6.5" width="51" height="51" rx="5" fill="none" stroke="#f6e3bd" stroke-opacity=".55" stroke-width="2"/><path d="M44.8 17.2V25H34.7V17.2ZM32.1 16V28.6C32.1 36.8 30.8 43.7 23.7 49.1L24.2 49.6C30.7 46 33.2 40.8 34.1 35.4H44.8V45.4C44.8 46.1 44.5 46.3 43.7 46.3C42.7 46.3 37.8 46 37.8 46V46.6C39.9 46.9 41.1 47.2 41.8 47.6C42.4 48 42.7 48.7 42.8 49.5C46.8 49.1 47.3 47.7 47.3 45.7V17.7C48.1 17.5 48.7 17.2 49 16.9L45.7 14.4L44.4 16H35.1L32.1 14.7ZM44.8 26.2V34.3H34.3C34.6 32.4 34.7 30.5 34.7 28.6V26.2ZM17.5 17.8H24.9V26.7H17.5ZM15 16.7V42.8H15.4C16.7 42.8 17.5 42.1 17.5 41.9V38.1H24.9V41.2H25.2C26.1 41.2 27.3 40.6 27.3 40.3V18.4C28.1 18.2 28.8 17.8 29 17.5L25.9 15.1L24.5 16.7H17.9L15 15.5ZM17.5 27.8H24.9V36.9H17.5Z" fill="#fdf3dc"/></svg>
+        </span>
+        <span class="brand-text">명세</span>
+      </a>
+      <nav class="calc-switch" aria-label="계산기 선택">
+        <a class="calc-tab" href="../"><span class="tab-hanja" aria-hidden="true">稅</span>연말정산</a>
+        <a class="calc-tab" href="../salary/"><span class="tab-hanja" aria-hidden="true">俸</span><span class="tab-full">월급·이직 비교</span><span class="tab-short">월급</span></a>
+        <a class="calc-tab" href="../severance/"><span class="tab-hanja" aria-hidden="true">退</span><span class="tab-full">퇴직금</span><span class="tab-short">퇴직금</span></a>
+        <a class="calc-tab" href="../unemployment/"><span class="tab-hanja" aria-hidden="true">給</span><span class="tab-full">실업급여</span><span class="tab-short">실업급여</span></a>
+        <a class="calc-tab is-active" href="./" aria-current="page"><span class="tab-hanja" aria-hidden="true">暇</span><span class="tab-full">연차수당</span><span class="tab-short">연차</span></a>
+        <a class="calc-tab" href="../health/"><span class="tab-hanja" aria-hidden="true">保</span><span class="tab-full">건보료·피부양자</span><span class="tab-short">건보료</span></a>
+      </nav>
+    </div>
+    <div class="head-right">
+      <nav class="head-nav" aria-label="페이지 안 길잡이">
+        <a href="#calc">셈해 보기</a>
+        <a href="#basis">발생 기준</a>
+        <a href="#money">수당 환산</a>
+        <a href="#faq">자주 묻는 질문</a>
+      </nav>
+      <a class="head-about" href="../about/">명세 소개</a>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="hero hero--page">
+    <div class="wrap hero-page-inner">
+      <p class="eyebrow">2026년 연차수당 계산기 · 근로기준법 제60조 · 2026. 12. 14. 확인</p>
+      <h1>쓰지 못한 휴가,<br><span class="h1-sub">돈으로 얼마인가?</span></h1>
+      <p class="lede">
+        연차수당은 <strong>1일 통상임금 × 미사용 일수</strong>요. 월 통상임금을 209시간으로 나눈 시간급에 8시간을 곱하면 1일치가 나오오. 발생 일수는 근속이 정하니, 입사일과 기준일만 넣으면 몇 일이 남았는지까지 바로 나오오.
+      </p>
+      <ul class="hero-badges">
+        <li>입력 3칸으로 시작</li>
+        <li>1년 미만 최대 11일</li>
+        <li>3년 이상 가산 · 최대 25일</li>
+        <li>입력값 저장·전송 없음</li>
+      </ul>
+      <div class="cross-links"><span class="cl-label">다른 셈</span><a href="../severance/">退 퇴직금</a><a href="../unemployment/">給 실업급여</a><a href="../salary/">俸 월급 실수령</a></div>
+    </div>
+  </section>
+
+  <nav class="mobile-toc" aria-label="페이지 목차">
+    <a href="#calc">계산기</a>
+    <a href="#basis">발생 기준</a>
+    <a href="#money">수당 환산</a>
+    <a href="#cases">사례</a>
+    <a href="#expire">소멸·정산</a>
+    <a href="#faq">자주 묻는 질문</a>
+  </nav>
+
+  <section id="calc" class="wrap calc-wrap" aria-label="연차수당 계산기">
+    <div class="calc-main">
+      <form class="form" autocomplete="off" novalidate onsubmit="return false">
+        <fieldset class="card">
+          <legend class="card-title"><span class="step">1</span> 근무 기간과 통상임금</legend>
+          <p class="card-help">기준일은 퇴사일이나 정산하려는 날입니다. 그날까지 채운 근속으로 발생 연차를 셉니다.</p>
+          <div class="grid-3">
+            <label class="field"><span class="field-label">입사일</span>
+              <input id="hireDate" type="date" value="2023-01-01"></label>
+            <label class="field"><span class="field-label">기준일 <em>(퇴사일·정산일)</em></span>
+              <input id="baseDate" type="date" value="2026-12-31"></label>
+            <label class="field"><span class="field-label">월 통상임금 <em>(세전)</em></span>
+              <span class="input-wrap"><input id="monthlyOrdinary" type="text" inputmode="numeric" value="3,000,000"><span class="unit">원</span></span></label>
+          </div>
+          <p class="hint">월 통상임금은 기본급과 매월 정해진 고정 수당을 합한 금액입니다. 상여·연장수당처럼 매달 달라지는 돈은 통상임금이 아닙니다.</p>
+          <button type="button" class="calc-primary" id="calcBtn">연차수당 계산하기 <span class="calc-primary__arrow" aria-hidden="true">→</span></button>
+        </fieldset>
+
+        <details class="more-inputs" id="moreInputs">
+          <summary>
+            <span>더 정확하게 계산하기<span class="mi-sub">사용한 연차·근로시간·미사용 일수를 직접 넣을 수 있습니다</span></span>
+          </summary>
+          <div class="more-inputs__body">
+            <p class="card-help">비워 두면 사용 연차 0일, 주 40시간 근무로 계산합니다. 회사 정산서의 미사용 일수를 알고 있으면 맨 아래 칸에 그대로 넣으세요.</p>
+            <div class="grid-2">
+              <label class="field"><span class="field-label">이미 사용한 연차</span>
+                <span class="input-wrap"><input id="usedDays" type="text" inputmode="decimal" placeholder="예: 5"><span class="unit">일</span></span></label>
+              <label class="field"><span class="field-label">1주 소정근로시간</span>
+                <span class="input-wrap"><input id="weeklyHours" type="text" inputmode="decimal" value="40"><span class="unit">시간</span></span></label>
+              <label class="field"><span class="field-label">미사용 연차 <em>(정산서 금액을 알 때)</em></span>
+                <span class="input-wrap"><input id="unusedDays" type="text" inputmode="decimal" placeholder="예: 7"><span class="unit">일</span></span></label>
+            </div>
+            <p class="hint">미사용 연차를 직접 넣으면 발생·사용 일수 대신 그 값을 씁니다. 주 40시간 미만 근로자는 실제 주 소정근로시간을 넣으세요(예: 주 20시간).</p>
+            <div class="form-buttons"><button type="button" class="btn-ghost" id="resetBtn">처음 값으로</button></div>
+          </div>
+        </details>
+      </form>
+    </div>
+
+    <aside id="results" class="calc-side" aria-live="polite"></aside>
+  </section>
+
+  <aside class="ad-poster" aria-label="광고">
+    <div class="ad-poster__frame">
+      <span class="ad-poster__rope" aria-hidden="true"></span>
+      <span class="ad-poster__nail l" aria-hidden="true"></span>
+      <span class="ad-poster__nail r" aria-hidden="true"></span>
+      <div class="ad-poster__head">
+        <span class="ad-poster__seal" aria-hidden="true">官</span>
+        <strong class="ad-poster__title">관아 방서<em>(조정 공고)</em></strong>
+        <span class="ad-poster__tag">광고</span>
+      </div>
+      <div class="ad-poster__slot" data-ad-slot="leave-mid">
+        <div class="ad-poster__ph">
+          <span class="ad-poster__ph-k">광고 자리 · 아직 비어 있소</span>
+          <strong>이 자리에 조정의 방서가 붙을 것이오</strong>
+          <span class="ad-poster__ph-d">애드센스가 승인되면 저잣거리 협찬이 이 벽보에 실릴 것이오. 셈과 판정은 변함없이 무료요.</span>
+        </div>
+      </div>
+      <p class="ad-poster__foot"><b>백성들은 필히 숙지하라</b> · 저잣거리 상단 협찬</p>
+    </div>
+  </aside>
+
+  <section id="basis" class="wrap prose">
+    <h2>연차는 근속이 정하오</h2>
+    <p class="sec-note">1년 미만은 한 달에 하루, 1년을 넘기면 15일에서 시작하오.</p>
+    <div class="table-wrap">
+      <table>
+        <caption class="sr-only">근속에 따른 연차 유급휴가 발생일수</caption>
+        <thead><tr><th scope="col">계속 근로</th><th scope="col">발생 일수</th><th scope="col">근거</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">1년 미만</th><td data-label="일수">1개월 개근 시 1일(최대 11일)</td><td data-label="근거">근로기준법 제60조 제2항</td></tr>
+          <tr><th scope="row">1년(출근율 80% 이상)</th><td data-label="일수">15일</td><td data-label="근거">같은 조 제1항</td></tr>
+          <tr><th scope="row">2년</th><td data-label="일수">15일</td><td data-label="근거">같은 조 제1항</td></tr>
+          <tr><th scope="row">3년</th><td data-label="일수">16일</td><td data-label="근거">같은 조 제4항</td></tr>
+          <tr><th scope="row">5년</th><td data-label="일수">17일</td><td data-label="근거">같은 조 제4항</td></tr>
+          <tr><th scope="row">10년</th><td data-label="일수">19일</td><td data-label="근거">같은 조 제4항</td></tr>
+          <tr><th scope="row">15년</th><td data-label="일수">22일</td><td data-label="근거">같은 조 제4항</td></tr>
+          <tr><th scope="row">20년</th><td data-label="일수">24일</td><td data-label="근거">같은 조 제4항</td></tr>
+          <tr><th scope="row">21년 이상</th><td data-label="일수">25일(한도)</td><td data-label="근거">같은 조 제4항</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>
+      계산식은 이러하오. 1년 이상이면 <strong>15일 + ⌊(근속연수 − 1) ÷ 2⌋</strong>에 25일 한도를 씌우오. 3년이면 16일, 10년이면 19일, 21년이면 25일이 되는 셈이오. 1년 미만은 1개월을 개근할 때마다 1일이 생기고, 최초 1년 동안 최대 11일이오.
+    </p>
+    <p>
+      1년간 출근율이 80%에 못 미치면 15일은 생기지 않고 1개월 개근 1일 방식으로 돌아가오. 업무상 부상·질병 휴업, 출산전후휴가, 육아휴직, 육아기·임신기 근로시간 단축 기간은 출근한 것으로 보오(같은 조 제6항).
+    </p>
+    <div class="note">
+      <h3>1년 계약직은 15일이 아니라 최대 11일이오</h3>
+      <p>연차 사용권은 1년간의 근로를 마친 <strong>다음 날</strong> 생기오. 그래서 계약만료일과 퇴사일이 같은 1년 기간제 근로자에게는 15일이 생기지 않고, 1개월 개근으로 쌓인 최대 11일만 정산 대상이 되오(대법원 2021다227100). 반대로 1년을 넘겨 2년 이하로 근무하면 최대 26일이 쌓일 수 있소(대법원 2022다245419).</p>
+    </div>
+  </section>
+
+  <section id="money" class="wrap prose">
+    <h2>1일 통상임금 — 209시간이 열쇠요</h2>
+    <p>
+      주 40시간 근무자의 월 소정근로시간은 (주 40시간 + 주휴 8시간) × 365 ÷ 7 ÷ 12 = 208.57시간이라, 실무에서는 <strong>209시간</strong>으로 잡소. 여기에 8시간을 곱해 1일치를 구하오.
+    </p>
+    <div class="formula">
+      1일 통상임금 = 월 통상임금 ÷ 209시간 × 8시간<br>
+      3,000,000원 ÷ 209 × 8 = <b>114,832원</b> (원 미만 버림)
+    </div>
+    <div class="table-wrap">
+      <table>
+        <caption class="sr-only">월 통상임금별 1일 통상임금</caption>
+        <thead><tr><th scope="col">월 통상임금</th><th scope="col">1일 통상임금</th><th scope="col">미사용 5일</th><th scope="col">미사용 10일</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">200만원</th><td data-label="1일">76,555원</td><td data-label="5일">382,775원</td><td data-label="10일">765,550원</td></tr>
+          <tr><th scope="row">300만원</th><td data-label="1일">114,832원</td><td data-label="5일">574,160원</td><td data-label="10일">1,148,320원</td></tr>
+          <tr><th scope="row">400만원</th><td data-label="1일">153,110원</td><td data-label="5일">765,550원</td><td data-label="10일">1,531,100원</td></tr>
+          <tr><th scope="row">500만원</th><td data-label="1일">191,387원</td><td data-label="5일">956,935원</td><td data-label="10일">1,913,870원</td></tr>
+          <tr><th scope="row">600만원</th><td data-label="1일">229,665원</td><td data-label="5일">1,148,325원</td><td data-label="10일">2,296,650원</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>
+      단시간 근로자는 월 소정근로시간을 (주 소정근로시간 + 주휴) × 365 ÷ 7 ÷ 12로 계산하고, 1일 소정근로시간은 주 소정근로시간 ÷ 5로 보오. 주 20시간이면 월 104.3시간, 1일 4시간이라 월 통상임금 120만원이면 1일 46,021원이오.
+    </p>
+    <p class="small-note">취업규칙이나 근로계약에서 연차수당을 통상임금이 아니라 평균임금으로 정했다면 그 기준을 따르오(근로기준법 제60조 제5항). 회사 규정이 근로자에게 더 유리한지 먼저 확인하시오.</p>
+  </section>
+
+  <section id="cases" class="wrap prose">
+    <h2>사례 — 근속과 남은 날이 만드는 차이</h2>
+    <p class="sec-note">모두 2026년 12월 31일 기준으로 정산한 경우요.</p>
+    <div class="table-wrap">
+      <table>
+        <caption class="sr-only">연차수당 사례</caption>
+        <thead><tr><th scope="col">사례</th><th scope="col">발생 연차</th><th scope="col">미사용</th><th scope="col">1일 통상임금</th><th scope="col">연차수당</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">2023-01-01 입사 · 월 300만</th><td data-label="발생">16일</td><td data-label="미사용">5일</td><td data-label="1일">114,832원</td><td data-label="수당">574,160원</td></tr>
+          <tr><th scope="row">2016-12-01 입사 · 월 500만</th><td data-label="발생">19일</td><td data-label="미사용">10일</td><td data-label="1일">191,387원</td><td data-label="수당">1,913,870원</td></tr>
+          <tr><th scope="row">2026-06-01 입사 · 월 240만</th><td data-label="발생">6일</td><td data-label="미사용">3일</td><td data-label="1일">91,866원</td><td data-label="수당">275,598원</td></tr>
+          <tr><th scope="row">2023-01-01 입사 · 주 20시간 · 월 120만</th><td data-label="발생">16일</td><td data-label="미사용">4일</td><td data-label="1일">46,021원</td><td data-label="수당">184,084원</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>
+      첫 사례는 근속 3년11개월이라 3년 가산이 붙어 16일이 발생했고, 그중 5일을 남겨 57만원을 받소. 셋째 사례는 1년 미만으로 6개월을 개근해 6일이 생겼소. 넷째처럼 근로시간이 짧으면 1일 통상임금이 46,021원으로 줄어, 같은 4일이라도 금액이 크게 작아지오.
+    </p>
+    <h3>경계값</h3>
+    <div class="table-wrap">
+      <table>
+        <caption class="sr-only">연차 발생 경계 사례</caption>
+        <thead><tr><th scope="col">근속</th><th scope="col">발생</th><th scope="col">이유</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">11개월</th><td data-label="발생">11일</td><td data-label="이유">1개월 개근 1일, 최초 1년 최대 11일</td></tr>
+          <tr><th scope="row">1년</th><td data-label="발생">15일</td><td data-label="이유">1년간 80% 이상 출근</td></tr>
+          <tr><th scope="row">1년 364일</th><td data-label="발생">15일</td><td data-label="이유">2년차 가산 전</td></tr>
+          <tr><th scope="row">3년</th><td data-label="발생">16일</td><td data-label="이유">최초 1년 초과 2년마다 1일 가산</td></tr>
+          <tr><th scope="row">21년</th><td data-label="발생">25일</td><td data-label="이유">가산 포함 25일 한도</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section id="expire" class="wrap prose">
+    <h2>소멸과 정산 — 언제까지 받아야 하나</h2>
+    <p>
+      연차는 발생일부터 <strong>1년 안에 쓰지 않으면 소멸</strong>하오. 다만 사용자의 귀책사유로 쓰지 못했다면 소멸하지 않고 수당으로 청구할 수 있소(근로기준법 제60조 제7항). 1년 미만 근로자의 월별 연차는 최초 1년의 근로가 끝날 때까지 쓰면 되오.
+    </p>
+    <div class="table-wrap">
+      <table>
+        <caption class="sr-only">연차 정산 시점</caption>
+        <thead><tr><th scope="col">상황</th><th scope="col">정산</th><th scope="col">설명</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">퇴직할 때</th><td data-label="정산">남은 연차 전부 수당으로</td><td data-label="설명">퇴직일 기준 미사용 일수를 1일 통상임금으로 환산해 지급</td></tr>
+          <tr><th scope="row">회계연도가 끝날 때</th><td data-label="정산">회사 규정에 따라</td><td data-label="설명">회계연도 기준으로 부여한 회사는 소멸·이월 규정을 취업규칙에서 확인</td></tr>
+          <tr><th scope="row">연차촉진을 했을 때</th><td data-label="정산">수당 지급 의무 없음</td><td data-label="설명">사용자가 서면으로 촉진하고 근로자가 쓰지 않으면 소멸</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <h3>회계연도 기준과 입사일 기준</h3>
+    <p>
+      회사가 1월 1일부터 12월 31일까지를 회계연도로 삼아 연차를 주는 경우가 있소. 이때는 입사 첫해 연차를 월 단위로 계산해 주고, 다음 해 1월 1일에 1년치를 주는 방식이오. 어느 쪽이든 근로자에게 불리하지 않아야 하고, 회계연도 기준으로 계산했을 때 근로자에게 유리한지 취업규칙을 확인하시오.
+    </p>
+    <p>
+      연차수당은 퇴직금과 별개로 받소. 퇴직하면서 정산받는 잔여 연차수당은 퇴직금의 평균임금에는 들어가지 않소. 퇴직금과 함께 정산 금액을 보고 싶다면 <a href="../severance/">퇴직금 계산기</a>를 함께 쓰시오.
+    </p>
+  </section>
+
+  <section id="faq" class="wrap prose">
+    <h2>자주 묻는 질문</h2>
+    <div class="faq">
+      <details>
+        <summary>연차수당은 어떤 임금으로 계산하나?</summary>
+        <p>1일 통상임금이 원칙이오. 월 통상임금을 209시간으로 나눈 시간급에 8시간을 곱하오. 취업규칙에서 평균임금으로 정했다면 그 기준을 따르는데, 평균임금이 통상임금보다 큰 경우가 많아 회사 규정을 확인할 가치가 있소.</p>
+      </details>
+      <details>
+        <summary>1년 미만인데 연차수당을 받을 수 있나?</summary>
+        <p>받을 수 있오. 1개월을 개근할 때마다 1일이 생기고 최대 11일이오. 그중 쓰지 못한 날은 퇴직할 때 수당으로 정산받소. 다만 1년 계약직으로 계약만료와 동시에 퇴사하면 15일은 생기지 않고 최대 11일만 인정되오.</p>
+      </details>
+      <details>
+        <summary>연차는 언제 소멸하나?</summary>
+        <p>발생일부터 1년이오. 그 안에 쓰지 않으면 소멸하고 수당도 받을 수 없소. 다만 사용자가 연차를 쓰지 못하게 했거나 사용촉진 절차를 지키지 않았다면 사용자의 귀책사유로 보아 수당을 청구할 수 있소.</p>
+      </details>
+      <details>
+        <summary>연차촉진을 하면 수당을 안 줘도 되나?</summary>
+        <p>근로기준법이 정한 절차대로 서면 촉진을 하고 근로자가 쓰지 않았다면 수당 지급 의무가 없소. 다만 촉진 시기와 방식이 법을 벗어나면 수당을 줘야 하오. 회사가 촉진했다는 사실만으로 자동 면제되는 것은 아니오.</p>
+      </details>
+      <details>
+        <summary>퇴직금 계산에도 연차수당이 들어가나?</summary>
+        <p>퇴직하면서 정산받는 잔여 연차수당은 퇴직금의 평균임금에 들어가지 않소. 반대로 퇴직 전 해에 이미 발생해 지급된 연차수당은 연간 금액의 3/12이 평균임금에 들어가오.</p>
+      </details>
+      <details>
+        <summary>주 15시간 미만 근로자도 연차가 있나?</summary>
+        <p>근로기준법 제60조의 연차 유급휴가는 4주 동안을 평균해 1주 소정근로시간이 15시간 이상인 근로자에게 적용되오. 15시간 미만이면 법정 연차는 없소. 다만 근로계약이나 취업규칙에서 따로 정했다면 그 기준을 따르오.</p>
+      </details>
+      <details>
+        <summary>연차수당에 세금이 붙나?</summary>
+        <p>붙소. 연차수당은 근로소득으로 보아 소득세와 지방소득세를 원천징수하고, 4대보험료 산정 대상 임금에도 들어가오. 퇴직금처럼 퇴직소득으로 분리과세되지 않소.</p>
+      </details>
+      <details>
+        <summary>회계연도 기준으로 주는 회사는 어떻게 계산하나?</summary>
+        <p>입사 첫해는 입사일부터 그 해 12월 31일까지의 기간에 비례해 월 단위로 주고, 다음 해 1월 1일부터 1년치를 주는 방식이 일반적이오. 회사 규정이 근로자에게 불리하면 입사일 기준으로 다시 계산해 차액을 청구할 수 있소.</p>
+      </details>
+    </div>
+  </section>
+
+  <section id="words" class="wrap prose">
+    <h2>용어 설명</h2>
+    <dl class="terms">
+      <dt>통상임금</dt>
+      <dd>정기적·일률적으로 지급하기로 정한 임금을 소정근로시간으로 나눈 금액. 연차수당의 기준이 되오.</dd>
+      <dt>소정근로시간</dt>
+      <dd>근로계약에서 정한 근로시간. 주 40시간이면 1일 8시간이오.</dd>
+      <dt>209시간</dt>
+      <dd>주 40시간 근무자의 월 소정근로시간. (40 + 주휴 8) × 365 ÷ 7 ÷ 12를 반올림한 값이오.</dd>
+      <dt>개근</dt>
+      <dd>해당 1개월 동안 결근 없이 출근한 것. 지각·조퇴와 휴가는 개근을 깨지 않소.</dd>
+      <dt>연차촉진</dt>
+      <dd>사용자가 연차를 쓰도록 서면으로 알리고 시기를 지정하는 절차. 절차를 지키면 미사용 연차의 수당 지급 의무가 없어지오.</dd>
+      <dt>출근율 80%</dt>
+      <dd>1년간 소정근로일 중 출근한 날의 비율. 80% 이상이어야 15일이 생기오.</dd>
+    </dl>
+  </section>
+
+  <section class="wrap prose sources">
+    <h2>참고한 자료</h2>
+    <ul>
+      <li>국가법령정보센터 — 근로기준법 제60조(연차 유급휴가) 제1항·제2항·제4항·제5항·제6항·제7항, 제18조 제3항(주 15시간 미만), 같은 법 시행령 제6조(통상임금)</li>
+      <li>고용노동부 — 연차유급휴가 미사용수당 상담 사례(1일 통상임금 = 월 통상임금 ÷ 209 × 8), 근속연수별 연차 발생 산정례</li>
+      <li>대법원 2021다227100, 2022다245419 — 1년 기간제 근로자의 연차 발생 범위</li>
+      <li>최저임금위원회 — 2027년 적용 최저임금 고시(고용노동부 고시 제2026-60호, 시간급 10,700원)</li>
+    </ul>
+    <p class="small-note">기준일 2026년 12월 14일. 이 화면의 숫자는 참고용 모의계산이며, 실제 정산액은 회사의 취업규칙과 통상임금 구성에 따라 달라질 수 있소.</p>
+  </section>
+
+  <section class="wrap prose">
+    <h2>다른 계산기</h2>
+    <div class="tool-grid">
+      <a class="tool-card" href="../severance/">
+        <strong>퇴직금 계산기</strong>
+        <span>법정 퇴직금과 퇴직소득세를 뺀 세후 실수령</span>
+      </a>
+      <a class="tool-card" href="../unemployment/">
+        <strong>실업급여 계산기</strong>
+        <span>1일 구직급여와 받는 일수, 총액</span>
+      </a>
+      <a class="tool-card" href="../salary/">
+        <strong>월급·이직 비교</strong>
+        <span>2026 vs 2027 실수령과 이직 제안 비교</span>
+      </a>
+      <a class="tool-card" href="../retire/">
+        <strong>퇴직 정산 모음</strong>
+        <span>퇴직금·실업급여·IRP를 한 화면에서</span>
+      </a>
+    </div>
+  </section>
+</main>
+
+<footer class="site-foot">
+  <div class="wrap">
+    <p class="foot-note"><strong>명세</strong> · 모든 계산은 브라우저 안에서만 처리되오. 입력값은 저장·전송되지 않소. · <a href="../privacy/">개인정보처리방침</a></p>
+    <p class="foot-links"><a href="../">연말정산 계산기</a><span>·</span><a href="../salary/">월급·이직 비교</a><span>·</span><a href="../health/">건보료·피부양자</a><span>·</span><a href="../retire/">퇴직 정산 모음</a><span>·</span><a href="../about/">명세 소개</a><span>·</span>최근 업데이트 2026. 12. 14.</p>
+  </div>
+</footer>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "name": "연차수당 계산기",
+      "url": "https://myeongse.kr/annual-leave/",
+      "publisher": { "@type": "Organization", "name": "명세", "url": "https://myeongse.kr/" },
+      "author": { "@type": "Organization", "name": "명세" },
+      "applicationCategory": "FinanceApplication",
+      "operatingSystem": "All",
+      "inLanguage": "ko-KR",
+      "dateModified": "2026-12-14",
+      "description": "입사일과 기준일로 발생 연차일수를 계산하고, 월 통상임금으로 미사용 연차수당을 환산합니다.",
+      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" },
+      "featureList": [
+        "1년 미만 1개월 개근 1일(최대 11일)",
+        "1년 이상 15일, 3년 이상 매 2년 1일 가산",
+        "가산 포함 최대 25일 한도",
+        "1일 통상임금 = 월 통상임금 ÷ 209 × 8",
+        "단시간 근로자 주 소정근로시간 환산"
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "명세", "item": "https://myeongse.kr/" },
+        { "@type": "ListItem", "position": 2, "name": "연차수당 계산기", "item": "https://myeongse.kr/annual-leave/" }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        { "@type": "Question", "name": "연차수당은 어떤 임금으로 계산하나요?", "acceptedAnswer": { "@type": "Answer", "text": "1일 통상임금이 원칙입니다. 월 통상임금을 209시간으로 나눈 시간급에 8시간을 곱합니다. 취업규칙에서 평균임금으로 정했다면 그 기준을 따릅니다." } },
+        { "@type": "Question", "name": "1년 미만인데 연차수당을 받을 수 있나요?", "acceptedAnswer": { "@type": "Answer", "text": "받을 수 있습니다. 1개월을 개근할 때마다 1일이 생기고 최대 11일입니다. 다만 1년 계약직으로 계약만료와 동시에 퇴사하면 15일은 생기지 않고 최대 11일만 인정됩니다." } },
+        { "@type": "Question", "name": "연차는 언제 소멸하나요?", "acceptedAnswer": { "@type": "Answer", "text": "발생일부터 1년입니다. 그 안에 쓰지 않으면 소멸합니다. 다만 사용자가 연차를 쓰지 못하게 했거나 사용촉진 절차를 지키지 않았다면 수당을 청구할 수 있습니다." } },
+        { "@type": "Question", "name": "연차촉진을 하면 수당을 주지 않아도 되나요?", "acceptedAnswer": { "@type": "Answer", "text": "근로기준법이 정한 절차대로 서면 촉진을 하고 근로자가 쓰지 않았다면 수당 지급 의무가 없습니다. 촉진 시기와 방식이 법을 벗어나면 수당을 지급해야 합니다." } },
+        { "@type": "Question", "name": "퇴직금 계산에도 연차수당이 들어가나요?", "acceptedAnswer": { "@type": "Answer", "text": "퇴직하면서 정산받는 잔여 연차수당은 퇴직금의 평균임금에 들어가지 않습니다. 퇴직 전 해에 이미 지급된 연차수당은 연간 금액의 3/12이 평균임금에 들어갑니다." } },
+        { "@type": "Question", "name": "주 15시간 미만 근로자도 연차가 있나요?", "acceptedAnswer": { "@type": "Answer", "text": "근로기준법 제60조의 연차 유급휴가는 4주 동안을 평균해 1주 소정근로시간이 15시간 이상인 근로자에게 적용됩니다. 15시간 미만이면 법정 연차는 없습니다." } },
+        { "@type": "Question", "name": "연차수당에 세금이 붙나요?", "acceptedAnswer": { "@type": "Answer", "text": "붙습니다. 연차수당은 근로소득으로 보아 소득세와 지방소득세를 원천징수하고 4대보험료 산정 대상 임금에도 들어갑니다." } },
+        { "@type": "Question", "name": "회계연도 기준으로 주는 회사는 어떻게 계산하나요?", "acceptedAnswer": { "@type": "Answer", "text": "입사 첫해는 입사일부터 그 해 12월 31일까지의 기간에 비례해 월 단위로 주고, 다음 해 1월 1일부터 1년치를 주는 방식이 일반적입니다. 회사 규정이 근로자에게 불리하면 입사일 기준으로 다시 계산해 차액을 청구할 수 있습니다." } }
+      ]
+    }
+  ]
+}
+</script>
+<script src="calc.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

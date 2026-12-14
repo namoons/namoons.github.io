@@ -2259,3 +2259,26 @@ input[type="date"]:focus {
 
 /* 양반 계급의 푸른 기운만 전통 소나무빛으로 (그림·계급 로직은 mood.js 그대로) */
 .mood[data-mood="happy"] { --mood: #345a48 !important; }
+
+/* ---------- 첫 페이지: 퇴직 정산 셈 바로가기 ---------- */
+.quick-links { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 14px; }
+.quick-links .ql-label { font-size: 12.5px; font-weight: 700; color: var(--muted); margin-right: 2px; }
+.quick-links a {
+  display: inline-flex; align-items: center; gap: 5px; padding: 8px 13px;
+  border: 1px solid var(--line); border-radius: 999px; background: #fff;
+  font-size: 13px; font-weight: 700; color: #33415c; text-decoration: none;
+  font-family: var(--serif);
+}
+.quick-links a:hover { border-color: #9b2920; color: #9b2920; }
+@media (max-width: 560px) { .quick-links a { padding: 7px 11px; font-size: 12.5px; } }
+
+/* ---------- 계산기 탭이 6개가 되며 한 줄 머리가 좁아질 때 (2026-12-14) ---------- */
+@media (max-width: 1380px) and (min-width: 721px) {
+  .tab-full { display: none; }
+  .tab-short { display: inline; }
+}
+@media (max-width: 1080px) and (min-width: 721px) {
+  .calc-switch { flex: 0 1 auto; min-width: 0; overflow-x: auto; scrollbar-width: none; }
+  .calc-switch::-webkit-scrollbar { display: none; }
+  .calc-tab { flex: 0 0 auto; }
+}
