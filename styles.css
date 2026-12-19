@@ -77,12 +77,18 @@ body {
   border-bottom: 1px solid rgba(15, 26, 46, .07);
   position: sticky; top: 0; z-index: 30;
 }
+/* 상단 머리 — 고정 2줄 구조 (2026-12-19)
+   윗줄: 브랜드 · 페이지 안 길잡이 · 명세 소개 / 아랫줄: 계산기 탭 전체 폭.
+   해상도에 따라 탭 이름·줄 수·순서가 바뀌지 않는다. */
 .head-inner {
-  display: flex; align-items: center; justify-content: space-between; gap: 16px; height: 68px;
+  display: flex; flex-direction: column; align-items: stretch; gap: 0; height: auto;
 }
-.head-left { display: flex; align-items: center; gap: 18px; min-width: 0; }
+.head-top {
+  display: flex; align-items: center; gap: 18px;
+  min-height: 52px; padding: 7px 0 5px;
+}
 .brand {
-  display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--ink);
+  display: flex; align-items: center; gap: 10px; flex: 0 0 auto; text-decoration: none; color: var(--ink);
   font-weight: 800; white-space: nowrap;
 }
 .brand-mark {
@@ -96,13 +102,16 @@ body {
   color: #0a1428;
 }
 
-/* 계산기를 같은 레벨의 탭으로 */
+/* 계산기를 같은 레벨의 탭으로 — 아랫줄 전체 폭, 항상 긴 이름 */
 .calc-switch {
-  display: flex; gap: 3px; padding: 4px; background: #f0f3fa;
-  border: 1px solid var(--line); border-radius: 14px; flex: 0 0 auto;
+  display: flex; align-items: stretch; gap: 4px; width: 100%;
+  padding: 0; margin: 0 0 -1px; background: transparent; border: 0; border-radius: 0; flex: 0 0 auto;
+  overflow-x: auto; scrollbar-width: none; -webkit-overflow-scrolling: touch;
 }
+.calc-switch::-webkit-scrollbar { display: none; }
 .calc-tab {
-  display: flex; align-items: center; padding: 7px 13px; border-radius: 10px;
+  flex: 1 1 0; min-width: 0; display: flex; align-items: center; justify-content: center;
+  padding: 7px 10px 8px; border-radius: 10px; text-align: center;
   font-size: 13.5px; font-weight: 700; letter-spacing: -.012em; color: #5b6884;
   text-decoration: none; white-space: nowrap; transition: color .16s, background .16s, box-shadow .16s;
 }
@@ -111,14 +120,15 @@ body {
   background: linear-gradient(135deg, var(--brand), var(--brand-dark));
   color: #fff; box-shadow: 0 8px 18px -10px rgba(47, 91, 255, .95);
 }
+/* 축약 이름은 쓰지 않는다 — 모든 폭에서 긴 이름(.tab-full) 고정 */
+.tab-short { display: none; }
 
-.head-nav { display: flex; gap: 16px; }
+.head-nav { display: flex; gap: 16px; margin-left: auto; }
 .head-nav a { color: var(--muted); text-decoration: none; font-size: 13.5px; font-weight: 600; white-space: nowrap; }
 .head-nav a:hover { color: var(--brand); }
 .head-nav a[aria-current="page"] { color: var(--ink); }
 
 /* 상단 우측 '소개' 링크 */
-.head-right { display: flex; align-items: center; gap: 18px; flex: 0 0 auto; min-width: 0; }
 .head-about {
   display: inline-flex; align-items: center; justify-content: center; flex: 0 0 auto;
   padding: 7px 13px; border: 1px solid var(--line-strong); border-radius: 999px;
@@ -129,19 +139,14 @@ body {
 .head-about:hover { color: var(--brand); border-color: rgba(47, 91, 255, .45); background: var(--brand-weak); }
 .head-about.is-active,
 .head-about[aria-current="page"] { color: var(--brand); border-color: rgba(47, 91, 255, .5); background: var(--brand-weak); }
-@media (max-width: 900px) { .head-nav { display: none; } .head-right { gap: 0; } }
-@media (max-width: 480px) {
-  .head-left { flex: 1 1 auto; min-width: 0; }
-  .calc-switch { flex: 1 1 auto; min-width: 0; overflow-x: auto; scrollbar-width: none; }
-  .calc-switch::-webkit-scrollbar { display: none; }
-}
+@media (max-width: 900px) { .head-nav { display: none; } }
 
-/* 모바일 목차 — 900px 이하에서 헤더 메뉴를 대신합니다 */
+/* 모바일 목차 — 900px 이하에서 헤더 길잡이를 대신합니다 (top은 --head-h로 맞춤) */
 .mobile-toc { display: none; }
 @media (max-width: 900px) {
   .mobile-toc {
     display: flex; gap: 8px; overflow-x: auto; -webkit-overflow-scrolling: touch;
-    padding: 10px 20px; position: sticky; top: 68px; z-index: 25;
+    padding: 10px 20px; position: sticky; top: var(--head-h, 96px); z-index: 25;
     background: rgba(244, 246, 251, .95); backdrop-filter: blur(10px);
     border-bottom: 1px solid var(--line); scrollbar-width: none;
   }
@@ -153,26 +158,23 @@ body {
   }
   .mobile-toc a:active { color: var(--brand); border-color: var(--brand); }
 }
-@media (max-width: 560px) {
-  .head-inner { height: 60px; gap: 8px; }
-  .head-left { gap: 8px; }
-  .brand { gap: 7px; }
-  .brand-mark { width: 29px; height: 29px; border-radius: 9px; }
-  .brand-text { font-size: 19px; letter-spacing: -.03em; }
-  .calc-tab { padding: 6px 9px; font-size: 12.5px; }
-  .head-about { padding: 5px 10px; font-size: 12.5px; }
-}
-@media (max-width: 400px) {
-  .calc-tab { padding: 4px 6px; font-size: 11.5px; }
+@media (max-width: 720px) {
+  .head-top { min-height: 0; padding: 8px 0 5px; gap: 10px; }
+  .brand { gap: 8px; }
+  .brand-mark { width: 31px; height: 31px; border-radius: 4px; }
+  .brand-text { font-size: 21px; letter-spacing: .05em; }
+  .head-about { padding: 5px 10px; font-size: 13px; }
+  .calc-switch { gap: 3px; }
+  .calc-tab { flex: 0 0 auto; padding: 6px 11px 7px; font-size: 13.5px; }
+  .tab-hanja { display: none; }
 }
 @media (max-width: 360px) {
-  .head-inner { gap: 6px; }
-  .head-left { gap: 6px; }
+  :root { --head-h: 79px; }
   .brand { gap: 5px; }
-  .brand-mark { width: 26px; height: 26px; border-radius: 8px; }
-  .brand-text { font-size: 18px; }
-  .calc-tab { padding: 5px 6px; font-size: 12px; }
-  .head-about { padding: 5px 8px; font-size: 12px; }
+  .brand-mark { width: 28px; height: 28px; }
+  .brand-text { font-size: 19px; }
+  .calc-tab { padding: 5px 9px 7px; font-size: 13px; }
+  .head-about { padding: 5px 8px; font-size: 12.5px; }
 }
 
 /* =====================================================================
@@ -1153,14 +1155,7 @@ ol.steps li::before {
   .calc-side .cmp-head .cmp-cell { font-size: 13px; letter-spacing: -.025em; }
 }
 
-/* 모바일 계산기 탭 라벨 축약 */
-.tab-short { display: none; }
-@media (max-width: 560px) {
-  .tab-full { display: none; }
-  .tab-short { display: inline; }
-  .mobile-toc { top: 60px; }
-  section[id], #results { scroll-margin-top: 118px; }
-}
+/* 계산기 탭 라벨 — 좁은 화면에서도 긴 이름(.tab-full) 고정, 축약(.tab-short) 없음 (2026-12-19) */
 
 /* =====================================================================
    조선 컨셉 레이어 — 관아 띠 · 관아 방서(광고) 프레임
@@ -1387,9 +1382,9 @@ input:focus-visible, select:focus-visible {
 
 /* 탭 — 서책·목판 라벨 */
 .calc-switch {
-  display: flex; align-items: stretch; gap: 4px;
+  display: flex; align-items: stretch; gap: 4px; width: 100%;
   padding: 0; background: transparent; border: 0; border-radius: 0;
-  align-self: flex-end; margin-bottom: -1px;
+  margin: 0 0 -1px;
 }
 .calc-tab {
   display: flex; align-items: center; gap: 0;
@@ -1995,40 +1990,6 @@ ol.steps li::before {
   body { background: #fff; }
 }
 
-/* ---------- 모바일 머리: 낙관·탭 두 줄 ---------- */
-@media (max-width: 720px) {
-  .head-inner {
-    display: grid; grid-template-columns: auto 1fr; grid-template-areas: "brand about" "tabs tabs";
-    height: auto; padding: 9px 20px 0; gap: 6px 10px;
-  }
-  .head-left { display: contents; }
-  .brand { grid-area: brand; }
-  .head-right { grid-area: about; justify-self: end; gap: 0; }
-  .calc-switch {
-    grid-area: tabs; justify-self: stretch; margin: 3px 0 0;
-    overflow-x: auto; scrollbar-width: none; -webkit-overflow-scrolling: touch;
-  }
-  .calc-switch::-webkit-scrollbar { display: none; }
-  .calc-tab { flex: 0 0 auto; }
-  .mobile-toc { top: 101px; }
-  section[id], #results { scroll-margin-top: 160px; }
-}
-@media (max-width: 560px) {
-  .head-inner { height: auto; padding: 7px 16px 0; gap: 5px 8px; }
-  .brand-mark { width: 32px; height: 32px; }
-  .brand-text { font-size: 21px; }
-  .calc-tab { padding: 6px 10px 7px; font-size: 13px; }
-  .mobile-toc { top: 99px; }
-  .tab-hanja { display: none; }
-  section[id], #results { scroll-margin-top: 157px; }
-}
-
-/* 한 줄 머리(721~900px) — 테두리 3px 만큼 목차를 조금 내립니다 */
-@media (max-width: 900px) and (min-width: 721px) {
-  .mobile-toc { top: 71px; }
-  section[id], #results { scroll-margin-top: 129px; }
-}
-
 /* =====================================================================
    가독성 — 작은 설명·도움말·각주 글씨를 전반적으로 올립니다 (2026-12-11)
    본문 16.5px · 도움말/라벨 14~15px · 각주 13.5px 이상
@@ -2225,18 +2186,7 @@ ol.steps li { font-size: 15.5px; line-height: 1.7; }
   .qc-badge { font-size: 13px; }
 }
 
-/* 머리 폭 다듬기 — 큰 글씨에서도 탭과 길잡이가 겹치지 않게 */
-.head-inner { gap: 12px; }
-.head-left { gap: 14px; }
-.brand-mark { width: 34px; height: 34px; }
-.brand-text { font-size: 23px; }
-.calc-switch { gap: 3px; }
-.calc-tab { padding: 7px 9px 8px; font-size: 14px; }
-.tab-hanja { font-size: 10.5px; margin-right: 4px; }
-.head-nav { gap: 11px; }
-.head-nav a { font-size: 13.5px; }
-.head-about { padding: 6px 10px; font-size: 13px; }
-@media (max-width: 1180px) { .head-nav { display: none; } }
+/* 머리 폭 다듬기 — 2줄 고정 구조라 해상도별 숨김·축약 없이 같은 크기를 쓴다 (2026-12-19) */
 
 /* 날짜 입력도 한지 장부 칸으로 */
 input[type="date"] {
@@ -2272,13 +2222,160 @@ input[type="date"]:focus {
 .quick-links a:hover { border-color: #9b2920; color: #9b2920; }
 @media (max-width: 560px) { .quick-links a { padding: 7px 11px; font-size: 12.5px; } }
 
-/* ---------- 계산기 탭이 6개가 되며 한 줄 머리가 좁아질 때 (2026-12-14) ---------- */
-@media (max-width: 1380px) and (min-width: 721px) {
-  .tab-full { display: none; }
-  .tab-short { display: inline; }
+
+/* =====================================================================
+   상단 머리 고정 2줄 구조 + 영의정 캐릭터 영역 강화 (2026-12-19)
+   - 해상도와 무관하게 윗줄(브랜드·길잡이·소개) / 아랫줄(탭 전체 폭, 긴 이름) 고정
+   - 헤더 실제 높이(--head-h)로 mobile-toc·scroll-margin-top을 맞춤
+   ===================================================================== */
+:root { --head-h: 94px; --toc-h: 0px; }
+.head-inner { display: flex; flex-direction: column; align-items: stretch; gap: 0; height: auto; }
+.head-top { display: flex; align-items: center; justify-content: flex-start; gap: 18px; min-height: 52px; padding: 7px 0 5px; }
+.brand { gap: 11px; flex: 0 0 auto; }
+.brand-mark { width: 35px; height: 35px; border-radius: 4px; }
+.brand-text { font-size: 23px; letter-spacing: .05em; }
+.head-nav { display: flex; gap: 16px; margin-left: auto; }
+.head-nav a { font-size: 13.5px; }
+.head-about { flex: 0 0 auto; margin-left: 0; padding: 6px 11px; font-size: 13px; }
+
+.calc-switch {
+  display: flex; align-items: stretch; gap: 4px; width: 100%; max-width: none;
+  margin: 0 0 -1px; padding: 0; background: transparent; border: 0; border-radius: 0;
+  flex: 0 0 auto; overflow-x: auto; scrollbar-width: none; -webkit-overflow-scrolling: touch;
 }
-@media (max-width: 1080px) and (min-width: 721px) {
-  .calc-switch { flex: 0 1 auto; min-width: 0; overflow-x: auto; scrollbar-width: none; }
-  .calc-switch::-webkit-scrollbar { display: none; }
-  .calc-tab { flex: 0 0 auto; }
+.calc-switch::-webkit-scrollbar { display: none; }
+.calc-tab {
+  flex: 1 1 0; min-width: 0; justify-content: center; text-align: center;
+  padding: 7px 10px 8px; font-size: 14px; font-family: var(--serif); font-weight: 700;
+  color: #5b4a33; background: linear-gradient(180deg, #f7eeda, #eee0c2);
+  border: 1px solid #c7b48d; border-bottom: 0; border-radius: 5px 5px 0 0;
+  box-shadow: inset 0 1px 0 #fffaeb, 0 1px 0 rgba(184, 160, 120, .35);
+  letter-spacing: -.005em;
+}
+.calc-tab:hover { color: var(--seal); background: linear-gradient(180deg, #fbf3e0, #f3e7cb); }
+.calc-tab.is-active {
+  background: linear-gradient(180deg, #a33227, #8b271e);
+  color: #fdf1d8; border-color: #7c2118;
+  box-shadow: inset 0 0 0 1px rgba(255, 240, 214, .28), inset 0 -2px 0 rgba(60, 12, 8, .35),
+    0 8px 14px -10px rgba(90, 20, 15, .8);
+}
+.tab-hanja { font-size: 10.5px; margin-right: 5px; color: #a87928; }
+.calc-tab:hover .tab-hanja { color: var(--seal); }
+.calc-tab.is-active .tab-hanja { color: #e8c27c; }
+.tab-full { display: inline; }
+.tab-short { display: none; }
+
+@media (max-width: 900px) {
+  :root { --toc-h: 58px; }
+  .head-nav { display: none; }
+  .head-about { margin-left: auto; }
+  .mobile-toc { top: var(--head-h); }
+}
+@media (max-width: 720px) {
+  :root { --head-h: 83px; }
+  .head-top { min-height: 0; padding: 8px 0 5px; gap: 10px; }
+  .brand { gap: 8px; }
+  .brand-mark { width: 31px; height: 31px; }
+  .brand-text { font-size: 21px; }
+  .head-about { padding: 5px 10px; font-size: 13px; }
+  .calc-switch { gap: 3px; }
+  .calc-tab { flex: 0 0 auto; padding: 6px 11px 7px; font-size: 13.5px; }
+  .tab-hanja { display: none; }
+}
+@media (max-width: 560px) {
+  :root { --head-h: 81px; }
+  .brand-mark { width: 30px; height: 30px; }
+  .brand-text { font-size: 20px; }
+  .calc-tab { padding: 6px 10px 7px; font-size: 13px; }
+  .head-about { padding: 5px 9px; font-size: 12.5px; }
+}
+@media (max-width: 360px) {
+  :root { --head-h: 79px; }
+  .brand { gap: 5px; }
+  .brand-mark { width: 28px; height: 28px; }
+  .brand-text { font-size: 19px; }
+  .calc-tab { padding: 5px 8px 7px; font-size: 13px; }
+  .head-about { padding: 5px 8px; font-size: 12px; }
+}
+section[id], #results { scroll-margin-top: calc(var(--head-h) + var(--toc-h) + 16px); }
+
+/* ---------- 홈 히어로: 영의정(김명세) 캐릭터 영역 확대·강조 ---------- */
+.hr-mood {
+  position: relative; display: grid; grid-template-columns: 112px minmax(0, 1fr) auto;
+  align-items: center; gap: 4px 12px;
+  margin-top: 22px; padding: 10px 14px 10px 8px;
+  border-radius: 5px; border: 1px solid #b8913f; border-left: 5px solid var(--seal);
+  background:
+    radial-gradient(90% 150% at 6% 50%, rgba(255, 228, 160, .8), rgba(255, 228, 160, 0) 62%),
+    linear-gradient(115deg, #f1dcaa 0%, #fbf1d6 46%, #f3e0b4 100%);
+  box-shadow: inset 0 0 0 1px rgba(255, 251, 236, .8), 0 12px 20px -16px rgba(80, 35, 10, .7);
+}
+.hr-mood-fig {
+  position: relative; grid-column: 1; justify-self: center;
+  width: 112px; height: 112px; margin: -26px 0 -12px -6px; flex: 0 0 auto;
+}
+.hr-mood-fig::before {
+  content: ""; position: absolute; inset: -14% -18% -8%; z-index: 0;
+  background: radial-gradient(52% 52% at 50% 52%, rgba(255, 226, 150, .95) 0%, rgba(255, 214, 120, .55) 38%, rgba(255, 214, 120, 0) 72%);
+}
+.hr-mood-fig svg, .hr-mood-fig img { position: relative; z-index: 1; display: block; width: 100%; height: 100%; object-fit: contain; }
+.hr-mood-fig img { filter: drop-shadow(0 7px 9px rgba(70, 30, 10, .42)); }
+.hr-mood-say {
+  grid-column: 2; margin: 0; flex: 1 1 auto; min-width: 0;
+  font-family: var(--serif); font-size: 15.5px; font-weight: 800; line-height: 1.5;
+  color: #2b1d10; letter-spacing: -.01em;
+}
+.hr-mood-say b { color: #9b2920; font-weight: 800; }
+.hr-mood-tag {
+  grid-column: 3; justify-self: end; align-self: center;
+  display: inline-grid; place-items: center; min-width: 54px; padding: 9px 8px;
+  font-family: var(--serif); font-size: 15px; font-weight: 800; line-height: 1.15; letter-spacing: .05em;
+  color: #fdf1d8; background: linear-gradient(160deg, #ab362b, #85221a);
+  border: 1px solid #7c2118; border-radius: 4px;
+  box-shadow: inset 0 0 0 2px rgba(255, 240, 214, .35), 0 6px 10px -6px rgba(60, 12, 8, .75);
+  transform: rotate(-3deg); white-space: nowrap;
+}
+@media (max-width: 560px) {
+  .hr-mood {
+    grid-template-columns: 90px minmax(0, 1fr); gap: 6px 8px;
+    margin-top: 18px; padding: 8px 12px 10px 4px;
+  }
+  .hr-mood-fig { grid-column: 1; grid-row: 1 / span 2; width: 90px; height: 90px; margin: -20px 0 -8px -2px; }
+  .hr-mood-say { grid-column: 2; font-size: 14px; line-height: 1.45; }
+  .hr-mood-tag {
+    display: inline-grid; grid-column: 2; justify-self: start; min-width: 0;
+    padding: 4px 10px; margin-top: 2px; font-size: 13px; letter-spacing: .04em;
+  }
+}
+
+/* ---------- 계산기 결과: 캐릭터 리액션(.mood) 확대·강조 (전 페이지 공통) ---------- */
+.mood { align-items: center; gap: 8px; margin: 18px 0 12px; }
+.mood-fig { width: 144px; height: 144px; margin: 0 0 -8px -10px; }
+.mood-fig::before {
+  inset: -12% -16% -8%;
+  background: radial-gradient(54% 54% at 50% 52%, rgba(214, 158, 62, .5) 0%, rgba(250, 228, 175, .55) 38%, rgba(252, 246, 232, 0) 72%);
+}
+.mood-fig img { filter: drop-shadow(0 10px 12px rgba(70, 30, 10, .32)); }
+.mood-seal { width: 26px; height: 26px; font-size: 15px; left: 0; bottom: 14px; border-radius: 4px; }
+.mood-say {
+  margin: 0 0 10px 6px; padding: 10px 14px 11px;
+  background: linear-gradient(172deg, #fffaf0 0%, #f8efd9 100%);
+  border: 2px solid #c39a4e; border-radius: 6px;
+  box-shadow: 0 14px 24px -18px rgba(90, 45, 10, .65), inset 0 1px 0 #fffdf6;
+}
+.mood-say::before {
+  left: -7px; bottom: 14px; width: 11px; height: 11px;
+  background: #f9f1dd; border-left: 2px solid #c39a4e; border-bottom: 2px solid #c39a4e;
+}
+.mood-tag { font-size: 13px; color: #7c6338; }
+.mood-tag b { font-size: 13.5px; }
+.mood-quote { font-size: 16.5px; line-height: 1.5; color: #241a0f; }
+.mood-scale i { width: 4px; height: 12px; }
+@media (max-width: 560px) {
+  .mood { gap: 4px; margin: 14px 0 10px; }
+  .mood-fig { width: 112px; height: 112px; margin: 0 0 -6px -8px; }
+  .mood-seal { width: 22px; height: 22px; font-size: 12.5px; left: 0; bottom: 11px; }
+  .mood-say { padding: 8px 11px 9px; margin: 0 0 8px 4px; }
+  .mood-quote { font-size: 14.5px; line-height: 1.45; }
+  .mood-tag { font-size: 12px; }
 }
