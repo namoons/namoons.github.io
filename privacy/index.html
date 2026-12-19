@@ -78,6 +78,7 @@
       <a class="calc-tab" href="../unemployment/"><span class="tab-hanja" aria-hidden="true">給</span><span class="tab-full">실업급여</span><span class="tab-short">실업급여</span></a>
       <a class="calc-tab" href="../annual-leave/"><span class="tab-hanja" aria-hidden="true">暇</span><span class="tab-full">연차수당</span><span class="tab-short">연차</span></a>
     </nav>
+    <script>/* 명세: 좁은 화면에서 활성 계산기 탭이 잘리지 않게 가로 스크롤 위치를 맞춤 */(function(){var n=document.querySelector(".calc-switch");if(!n)return;var a=function(){if(n.scrollWidth<=n.clientWidth)return;var t=n.querySelector(".calc-tab.is-active");if(!t)return;n.style.scrollBehavior="auto";var r=n.getBoundingClientRect(),c=t.getBoundingClientRect();n.scrollLeft=Math.max(0,Math.min(n.scrollWidth-n.clientWidth,c.left-r.left+n.scrollLeft-(n.clientWidth-c.width)/2));};a();if(document.fonts&&document.fonts.ready)document.fonts.ready.then(a);})();</script>
   </div>
 </header>
 
