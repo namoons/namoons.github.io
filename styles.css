@@ -2245,7 +2245,7 @@ input[type="date"]:focus {
 }
 .calc-switch::-webkit-scrollbar { display: none; }
 .calc-tab {
-  flex: 1 1 0; min-width: 0; justify-content: center; text-align: center;
+  flex: 1 1 auto; min-width: 0; justify-content: center; text-align: center;
   padding: 7px 10px 8px; font-size: 14px; font-family: var(--serif); font-weight: 700;
   color: #5b4a33; background: linear-gradient(180deg, #f7eeda, #eee0c2);
   border: 1px solid #c7b48d; border-bottom: 0; border-radius: 5px 5px 0 0;
@@ -2270,6 +2270,13 @@ input[type="date"]:focus {
   .head-nav { display: none; }
   .head-about { margin-left: auto; }
   .mobile-toc { top: var(--head-h); }
+}
+/* 721~900px: 탭이 7개(시급·주휴 포함)여도 긴 이름이 칸을 넘지 않게 살짝 조임 */
+@media (max-width: 900px) and (min-width: 721px) {
+  :root { --head-h: 90px; }
+  .calc-switch { gap: 3px; }
+  .calc-tab { padding: 6px 7px 7px; font-size: 13px; }
+  .tab-hanja { font-size: 10px; margin-right: 4px; }
 }
 @media (max-width: 720px) {
   :root { --head-h: 83px; }
