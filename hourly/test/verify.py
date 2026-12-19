@@ -287,6 +287,37 @@ def main() -> int:
             tabs: Array.from(document.querySelectorAll('.calc-switch .calc-tab')).map(a => Math.round(a.getBoundingClientRect().height))})""")
         ok("1120 헤더 한 줄·넘침 없음", hd2["sw"] <= hd2["iw"] + 1 and hd2["headH"] <= 70, json.dumps(hd2))
         page.screenshot(path=str(SHOTS / "hourly-desktop-1120.png"), full_page=False)
+
+        # 18) 사이트 전체 배선 확인 — 9개 기존 페이지에 시급 탭·바닥 링크가 있고 헤더가 넘치지 않는다
+        repo = TEST.parent.parent
+        pages = ["index.html", "salary/index.html", "health/index.html", "severance/index.html",
+                 "unemployment/index.html", "annual-leave/index.html", "retire/index.html",
+                 "about/index.html", "privacy/index.html"]
+        for rel in pages:
+            pg = browser.new_page(viewport={"width": 1280, "height": 900})
+            pg.goto((repo / rel).resolve().as_uri())
+            pg.wait_for_timeout(250)
+            info = pg.evaluate("""() => {
+                const tabs = Array.from(document.querySelectorAll('.calc-switch .calc-tab'));
+                const hr = tabs.find(a => (a.getAttribute('href') || '').endsWith('hourly/'));
+                const foot = Array.from(document.querySelectorAll('.foot-links a'))
+                    .some(a => (a.getAttribute('href') || '').endsWith('hourly/'));
+                const about = document.querySelector('.head-about').getBoundingClientRect();
+                return { tabs: tabs.length, hourlyHref: hr ? hr.getAttribute('href') : null, foot: foot,
+                         sw: document.documentElement.scrollWidth, iw: window.innerWidth,
+                         aboutRight: Math.round(about.right),
+                         headH: Math.round(document.querySelector('.head-inner').getBoundingClientRect().height) };
+            }""")
+            ok(f"배선 {rel}: 시급 탭·바닥 링크", info["hourlyHref"] is not None and info["foot"] and info["tabs"] == 7,
+               str({k: info[k] for k in ('tabs', 'hourlyHref', 'foot')}))
+            ok(f"배선 {rel}: 1280 헤더 넘침 없음", info["sw"] <= info["iw"] + 1 and info["aboutRight"] <= info["iw"] and info["headH"] <= 70,
+               str({k: info[k] for k in ('sw', 'iw', 'aboutRight', 'headH')}))
+            pg.set_viewport_size({"width": 390, "height": 844})
+            pg.wait_for_timeout(150)
+            mob = pg.evaluate("() => ({sw: document.documentElement.scrollWidth, iw: window.innerWidth})")
+            ok(f"배선 {rel}: 390 가로 넘침 없음", mob["sw"] <= mob["iw"] + 1, json.dumps(mob))
+            pg.close()
+
         browser.close()
 
     passed = sum(1 for _, cond, _ in checks if cond)
