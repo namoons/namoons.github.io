@@ -72,6 +72,33 @@
       <a class="calc-tab" href="../annual-leave/"><span class="tab-hanja" aria-hidden="true">暇</span><span class="tab-full">연차수당</span><span class="tab-short">연차</span></a>
       <a class="calc-tab is-active" href="./" aria-current="page"><span class="tab-hanja" aria-hidden="true">時</span><span class="tab-full">시급·주휴</span><span class="tab-short">시급</span></a>
     </nav>
+    <script>/* 명세: 좁은 화면에서 활성 계산기 탭이 잘리지 않게 가로 스크롤 위치를 맞춤
+       — Android Brave(Custom Tab)의 지연 레이아웃·스크롤 복원(0으로 되돌림)과
+         bfcache 복원(pageshow) 뒤에도 다시 맞추고, 사용자가 탭바를 직접 만진 뒤에는 건드리지 않음 */
+    (function(){
+      var n=document.querySelector(".calc-switch");if(!n)return;
+      var touched=false;
+      ["touchstart","pointerdown","wheel"].forEach(function(ev){
+        n.addEventListener(ev,function(){touched=true;},{passive:true});
+      });
+      var a=function(){
+        if(n.scrollWidth<=n.clientWidth)return;
+        var t=n.querySelector(".calc-tab.is-active");if(!t)return;
+        var r=n.getBoundingClientRect(),c=t.getBoundingClientRect();
+        var left=Math.max(0,Math.min(n.scrollWidth-n.clientWidth,c.left-r.left+n.scrollLeft-(n.clientWidth-c.width)/2));
+        n.style.scrollBehavior="auto";
+        n.scrollLeft=left;
+        if(typeof n.scrollTo==="function"){try{n.scrollTo({left:left,behavior:"instant"});}catch(e){n.scrollTo(left,0);}}
+      };
+      var run=function(){if(!touched)a();};
+      a();
+      requestAnimationFrame(function(){run();requestAnimationFrame(run);});
+      document.addEventListener("DOMContentLoaded",run);
+      window.addEventListener("load",run);
+      window.addEventListener("pageshow",function(e){if(!e||!e.persisted)return;touched=false;a();setTimeout(run,50);});
+      if(document.fonts&&document.fonts.ready)document.fonts.ready.then(run);
+      setTimeout(run,60);setTimeout(run,200);setTimeout(run,500);
+    })();</script>
   </div>
 </header>
 
