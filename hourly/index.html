@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>시급 계산기 2027 | 주휴수당·최저임금 월급 환산 — 명세</title>
+<meta name="description" content="시급 한 칸만 넣으면 일급·주급(주휴수당 포함)·월급·연봉이 바로 환산됩니다. 2027년 최저임금 10,700원·월 2,236,300원 기준으로 주 15시간·개근 주휴수당 판정과 최저임금 미달 차액까지 계산합니다.">
+<meta name="keywords" content="시급 계산기, 주휴수당 계산기, 2027년 최저임금, 최저임금 월급, 알바비 계산기, 시급 월급 환산, 주휴수당 15시간, 209시간">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="author" content="명세">
+<meta name="theme-color" content="#f3ead6">
+<link rel="canonical" href="https://myeongse.kr/hourly/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:site_name" content="명세">
+<meta property="og:title" content="시급·주휴수당 계산기 — 2027 최저임금 월급 환산">
+<meta property="og:description" content="시급으로 일급·주급(주휴수당 포함)·월급·연봉을 환산하고, 주 15시간·개근 판정과 최저임금 미달 차액을 계산합니다.">
+<meta property="og:url" content="https://myeongse.kr/hourly/">
+<meta property="og:image" content="https://myeongse.kr/og-image-hanji.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="명세 — 시급·주휴수당 계산기">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="시급·주휴수당 계산기 — 명세">
+<meta name="twitter:description" content="시급 하나로 주휴수당과 월급, 최저임금 충족 여부를 바로 계산합니다.">
+<meta name="twitter:image" content="https://myeongse.kr/og-image-hanji.png">
+<link rel="icon" href="../favicon.ico" sizes="32x32">
+<link rel="icon" type="image/svg+xml" href="../favicon.svg">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&display=swap">
+<link rel="stylesheet" href="../styles.css">
+<link rel="stylesheet" href="hourly.css">
+<!-- Google AdSense -->
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6744466373036767" crossorigin="anonymous"></script>
+</head>
+<body>
+<a class="skip" href="#calc">계산기로 바로 가기</a>
+
+<div class="joseon-bar">
+  <div class="wrap">
+    <span class="jb-seal" aria-hidden="true">官</span>
+    <span><b>호조(戶曹) 명세청</b> <span class="jb-sep">·</span> 백성의 곳간을 지키는 셈</span>
+    <span class="jb-long"><span class="jb-sep">·</span> 2027년 최저임금 고시 제2026-60호 반영 · 입력값은 브라우저 밖으로 나가지 않소</span>
+  </div>
+</div>
+
+<header class="site-head">
+  <div class="wrap head-inner">
+    <div class="head-left">
+      <a class="brand" href="../" aria-label="명세 홈">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 64 64" focusable="false" aria-hidden="true"><rect x="2" y="2" width="60" height="60" rx="8" fill="#9b2920"/><rect x="6.5" y="6.5" width="51" height="51" rx="5" fill="none" stroke="#f6e3bd" stroke-opacity=".55" stroke-width="2"/><path d="M44.8 17.2V25H34.7V17.2ZM32.1 16V28.6C32.1 36.8 30.8 43.7 23.7 49.1L24.2 49.6C30.7 46 33.2 40.8 34.1 35.4H44.8V45.4C44.8 46.1 44.5 46.3 43.7 46.3C42.7 46.3 37.8 46 37.8 46V46.6C39.9 46.9 41.1 47.2 41.8 47.6C42.4 48 42.7 48.7 42.8 49.5C46.8 49.1 47.3 47.7 47.3 45.7V17.7C48.1 17.5 48.7 17.2 49 16.9L45.7 14.4L44.4 16H35.1L32.1 14.7ZM44.8 26.2V34.3H34.3C34.6 32.4 34.7 30.5 34.7 28.6V26.2ZM17.5 17.8H24.9V26.7H17.5ZM15 16.7V42.8H15.4C16.7 42.8 17.5 42.1 17.5 41.9V38.1H24.9V41.2H25.2C26.1 41.2 27.3 40.6 27.3 40.3V18.4C28.1 18.2 28.8 17.8 29 17.5L25.9 15.1L24.5 16.7H17.9L15 15.5ZM17.5 27.8H24.9V36.9H17.5Z" fill="#fdf3dc"/></svg>
+        </span>
+        <span class="brand-text">명세</span>
+      </a>
+      <nav class="calc-switch" aria-label="계산기 선택">
+        <a class="calc-tab" href="../"><span class="tab-hanja" aria-hidden="true">稅</span>연말정산</a>
+        <a class="calc-tab" href="../salary/"><span class="tab-hanja" aria-hidden="true">俸</span><span class="tab-full">월급·이직 비교</span><span class="tab-short">월급</span></a>
+        <a class="calc-tab" href="../severance/"><span class="tab-hanja" aria-hidden="true">退</span><span class="tab-full">퇴직금</span><span class="tab-short">퇴직금</span></a>
+        <a class="calc-tab" href="../unemployment/"><span class="tab-hanja" aria-hidden="true">給</span><span class="tab-full">실업급여</span><span class="tab-short">실업급여</span></a>
+        <a class="calc-tab" href="../annual-leave/"><span class="tab-hanja" aria-hidden="true">暇</span><span class="tab-full">연차수당</span><span class="tab-short">연차</span></a>
+        <a class="calc-tab is-active" href="./" aria-current="page"><span class="tab-hanja" aria-hidden="true">時</span><span class="tab-full">시급·주휴</span><span class="tab-short">시급</span></a>
+        <a class="calc-tab" href="../health/"><span class="tab-hanja" aria-hidden="true">保</span><span class="tab-full">건보료·피부양자</span><span class="tab-short">건보료</span></a>
+      </nav>
+    </div>
+    <div class="head-right">
+      <nav class="head-nav" aria-label="페이지 안 길잡이">
+        <a href="#calc">셈해 보기</a>
+        <a href="#minwage">최저임금</a>
+        <a href="#holiday">주휴수당</a>
+        <a href="#faq">자주 묻는 질문</a>
+      </nav>
+      <a class="head-about" href="../about/">명세 소개</a>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="hero hero--page">
+    <div class="wrap hero-page-inner">
+      <p class="eyebrow">2027년 시급·주휴수당 계산기 · 최저임금 10,700원 · 2026. 12. 19. 확인</p>
+      <h1>시급 하나로,<br><span class="h1-sub">한 주와 한 달이 보이오</span></h1>
+      <p class="lede">
+        시급과 주 소정근로시간만 넣으면 <strong>주휴수당</strong>과 주급, 월급, 연봉이 한 번에 나오오. 2027년 최저임금 <strong>10,700원</strong>(월 2,236,300원)을 기준으로 모자란 시급은 차액까지 짚어 주오.
+      </p>
+      <ul class="hero-badges">
+        <li>시급·일급·주급·월급·연봉 환산</li>
+        <li>주 15시간·개근 자동 판정</li>
+        <li>2026·2027 최저임금 대조</li>
+        <li>입력값 저장·전송 없음</li>
+      </ul>
+      <div class="cross-links"><span class="cl-label">다른 셈</span><a href="../salary/">俸 월급 실수령</a><a href="../annual-leave/">暇 연차수당</a><a href="../severance/">退 퇴직금</a><a href="../health/">保 건보료</a></div>
+    </div>
+  </section>
+
+  <nav class="mobile-toc" aria-label="페이지 목차">
+    <a href="#calc">계산기</a>
+    <a href="#minwage">최저임금</a>
+    <a href="#holiday">주휴수당</a>
+    <a href="#cases">사례</a>
+    <a href="#faq">자주 묻는 질문</a>
+  </nav>
+
+  <section id="calc" class="wrap calc-wrap" aria-label="시급·주휴수당 계산기">
+    <div class="calc-main">
+      <form class="form" autocomplete="off" novalidate onsubmit="return false">
+        <fieldset class="card">
+          <legend class="card-title"><span class="step">1</span> 기준 연도와 금액</legend>
+          <p class="card-help">금액을 넣은 칸을 고르고 값을 적으세요. 나머지 네 칸은 저절로 바뀝니다.</p>
+          <div class="mode-tabs hw-tabs" role="tablist" aria-label="금액 기준 칸">
+            <button type="button" class="mode-tab is-active" role="tab" aria-selected="true" data-source="hourly">시급<span class="mt-sub">원/시간</span></button>
+            <button type="button" class="mode-tab" role="tab" aria-selected="false" data-source="daily">일급<span class="mt-sub">원/일</span></button>
+            <button type="button" class="mode-tab" role="tab" aria-selected="false" data-source="weekly">주급<span class="mt-sub">원/주</span></button>
+            <button type="button" class="mode-tab" role="tab" aria-selected="false" data-source="monthly">월급<span class="mt-sub">원/월</span></button>
+            <button type="button" class="mode-tab" role="tab" aria-selected="false" data-source="annual">연봉<span class="mt-sub">원/년</span></button>
+          </div>
+          <div class="grid-2">
+            <label class="field"><span class="field-label">기준 연도 <em>(최저임금)</em></span>
+              <select id="year">
+                <option value="2027" selected>2027년 · 최저 10,700원</option>
+                <option value="2026">2026년 · 최저 10,320원</option>
+              </select></label>
+            <label class="field"><span class="field-label">금액 <em>(세전)</em></span>
+              <span class="input-wrap"><input id="amount" type="text" inputmode="decimal" value="10,700"><span class="unit">원</span></span></label>
+          </div>
+          <p class="hint" id="amountHint">시간당 받는 시급을 넣으세요. 예: 10,700</p>
+          <button type="button" class="calc-primary" id="calcBtn">시급·주휴수당 계산하기 <span class="calc-primary__arrow" aria-hidden="true">→</span></button>
+        </fieldset>
+
+        <details class="more-inputs" id="moreInputs">
+          <summary>
+            <span>더 정확하게 계산하기<span class="mi-sub">주 소정근로시간·개근·수습 여부</span></span>
+          </summary>
+          <div class="more-inputs__body">
+            <p class="card-help">주 40시간이 기본입니다. 아르바이트라면 실제 주 소정근로시간을 넣으세요. 40시간을 넘겨 넣으면 소정근로 40시간까지만 계산하고 초과분은 연장근로로 안내합니다.</p>
+            <div class="grid-2">
+              <label class="field"><span class="field-label">1주 소정근로시간</span>
+                <span class="input-wrap"><input id="weeklyHours" type="text" inputmode="decimal" value="40"><span class="unit">시간</span></span></label>
+            </div>
+            <label class="check"><input type="checkbox" id="attended" checked> 이번 주 소정근로일을 모두 개근했습니다</label>
+            <label class="check"><input type="checkbox" id="probation"> 수습 3개월 이내입니다 (1년 이상 계약·단순노무직 제외, 최저임금 90% 적용)</label>
+            <p class="hint">개근하지 않은 주에는 그 주의 주휴수당이 없습니다. 주휴수당은 4주 평균 1주 소정근로시간이 15시간 이상일 때 생깁니다.</p>
+            <div class="form-buttons"><button type="button" class="btn-ghost" id="resetBtn">처음 값으로</button></div>
+          </div>
+        </details>
+      </form>
+    </div>
+
+    <aside id="results" class="calc-side" aria-live="polite"></aside>
+  </section>
+
+  <aside class="ad-poster" aria-label="광고">
+    <div class="ad-poster__frame">
+      <span class="ad-poster__rope" aria-hidden="true"></span>
+      <span class="ad-poster__nail l" aria-hidden="true"></span>
+      <span class="ad-poster__nail r" aria-hidden="true"></span>
+      <div class="ad-poster__head">
+        <span class="ad-poster__seal" aria-hidden="true">官</span>
+        <strong class="ad-poster__title">관아 방서<em>(조정 공고)</em></strong>
+        <span class="ad-poster__tag">광고</span>
+      </div>
+      <div class="ad-poster__slot" data-ad-slot="hourly-mid">
+        <div class="ad-poster__ph">
+          <span class="ad-poster__ph-k">광고 자리 · 아직 비어 있소</span>
+          <strong>이 자리에 조정의 방서가 붙을 것이오</strong>
+          <span class="ad-poster__ph-d">애드센스가 승인되면 저잣거리 협찬이 이 벽보에 실릴 것이오. 셈과 판정은 변함없이 무료요.</span>
+        </div>
+      </div>
+      <p class="ad-poster__foot"><b>백성들은 필히 숙지하라</b> · 저잣거리 상단 협찬</p>
+    </div>
+  </aside>
+
+  <section id="minwage" class="wrap prose">
+    <h2>2027년 최저임금 — 시간급 10,700원</h2>
+    <p class="sec-note">2026년 10,320원에서 380원(3.68%) 올랐소. 업종 구분 없이 모든 사업장에 똑같이 적용되오.</p>
+    <div class="table-wrap">
+      <table>
+        <caption class="sr-only">2026·2027년 최저임금 고시 금액</caption>
+        <thead><tr><th scope="col">연도</th><th scope="col">시간급</th><th scope="col">일급 (8시간)</th><th scope="col">월 환산 (209시간)</th><th scope="col">근거</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">2026년</th><td data-label="시간급">10,320원</td><td data-label="일급">82,560원</td><td data-label="월 환산">2,156,880원</td><td data-label="근거">고용노동부 고시 제2025-47호</td></tr>
+          <tr><th scope="row">2027년</th><td data-label="시간급"><strong>10,700원</strong></td><td data-label="일급"><strong>85,600원</strong></td><td data-label="월 환산"><strong>2,236,300원</strong></td><td data-label="근거">고용노동부 고시 제2026-60호 (2026. 8. 5.)</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>
+      2027년 최저임금은 <strong>시간급 10,700원</strong>, <strong>월 환산 2,236,300원</strong>이오(고용노동부 고시 제2026-60호). 월 환산액은 주 소정근로 40시간을 근무할 때의 월 환산 기준시간 수 <strong>209시간</strong>(주당 유급주휴 8시간 포함)을 곱한 값이오. 2027년 1월 1일부터 12월 31일까지 사업의 종류 구분 없이 모든 사업장에 똑같이 적용되오.
+    </p>
+    <p>
+      일급은 시간급에 8시간을 곱한 85,600원이오. 2026년 일급 82,560원보다 3,040원, 월 환산액은 2,156,880원보다 <strong>79,420원</strong> 올랐소.
+    </p>
+    <h3>2027년 최저임금으로 일할 때 — 주휴수당과 월급</h3>
+    <p>개근한 주를 기준으로 한 세전 금액이오. 주 40시간 미만은 (주 소정근로 + 주휴시간) × 4.345주로 월 소정근로시간을 구했소.</p>
+    <div class="table-wrap">
+      <table>
+        <caption class="sr-only">2027년 최저임금 10,700원 기준 주휴수당과 월급</caption>
+        <thead><tr><th scope="col">주 소정근로</th><th scope="col">주휴시간</th><th scope="col">주휴수당</th><th scope="col">주급 (주휴 포함)</th><th scope="col">월 소정근로</th><th scope="col">월급 (주휴 포함)</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">주 15시간</th><td data-label="주휴시간">3시간</td><td data-label="주휴수당">32,100원</td><td data-label="주급">192,600원</td><td data-label="월 시간">78.2시간</td><td data-label="월급">836,740원</td></tr>
+          <tr><th scope="row">주 20시간</th><td data-label="주휴시간">4시간</td><td data-label="주휴수당">42,800원</td><td data-label="주급">256,800원</td><td data-label="월 시간">104.3시간</td><td data-label="월급">1,116,010원</td></tr>
+          <tr><th scope="row">주 25시간</th><td data-label="주휴시간">5시간</td><td data-label="주휴수당">53,500원</td><td data-label="주급">321,000원</td><td data-label="월 시간">130.4시간</td><td data-label="월급">1,395,280원</td></tr>
+          <tr><th scope="row">주 30시간</th><td data-label="주휴시간">6시간</td><td data-label="주휴수당">64,200원</td><td data-label="주급">385,200원</td><td data-label="월 시간">156.4시간</td><td data-label="월급">1,673,480원</td></tr>
+          <tr><th scope="row">주 35시간</th><td data-label="주휴시간">7시간</td><td data-label="주휴수당">74,900원</td><td data-label="주급">449,400원</td><td data-label="월 시간">182.5시간</td><td data-label="월급">1,952,750원</td></tr>
+          <tr><th scope="row">주 40시간</th><td data-label="주휴시간">8시간</td><td data-label="주휴수당">85,600원</td><td data-label="주급">513,600원</td><td data-label="월 시간">209시간</td><td data-label="월급">2,236,300원</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="note">
+      <h3>수습 3개월은 최저임금의 90%까지 — 2027년 9,630원</h3>
+      <p>1년 이상의 기간을 정해 근로계약을 맺고 수습을 시작한 날부터 3개월 이내인 근로자는 최저임금의 90%까지 받을 수 있소(최저임금법 제5조). 2027년 <strong>9,630원</strong>, 2026년 <strong>9,288원</strong>이오. 단순노무업무 직종은 수습이어도 최저임금 100%를 지급해야 하오.</p>
+    </div>
+  </section>
+
+  <section id="holiday" class="wrap prose">
+    <h2>주휴수당 — 15시간과 개근이 관문이오</h2>
+    <p class="sec-note">4주 평균 1주 소정근로시간 15시간 이상, 그리고 그 주 소정근로일 개근이오.</p>
+    <ol class="steps">
+      <li><strong>15시간 이상</strong> — 4주 동안을 평균해 1주 소정근로시간이 15시간 이상이어야 하오(근로기준법 제18조 제3항). 실제로 일한 시간이 아니라 근로계약으로 일하기로 정한 시간이오.</li>
+      <li><strong>개근</strong> — 그 주의 소정근로일을 모두 출근해야 하오(같은 법 시행령 제30조 제1항).</li>
+      <li><strong>주휴시간</strong> = 1주 소정근로시간 ÷ 40 × 8. 주 40시간 이상은 8시간이오.</li>
+      <li><strong>주휴수당</strong> = 주휴시간 × 시급. 상시 5인 미만 사업장도 똑같이 적용되오.</li>
+    </ol>
+    <div class="formula">
+      주휴시간 = 1주 소정근로시간 ÷ 40 × 8 (40시간 이상은 8시간)<br>
+      주휴수당 = 주휴시간 × 시급<br>
+      예) 주 20시간 · 시급 10,700원 → 20 ÷ 40 × 8 = <b>4시간</b> → 4시간 × 10,700원 = <b>42,800원</b>
+    </div>
+    <p>
+      주급은 (주 소정근로시간 × 시급) + 주휴수당이오. 월급은 (주 소정근로시간 + 주휴시간) × 4.345주(365 ÷ 7 ÷ 12)로 월 소정근로시간을 구해 시급을 곱하오. 주 40시간이면 (40 + 8) × 4.345주 = 208.6시간이라, 최저임금 고시처럼 <strong>209시간</strong>으로 잡소.
+    </p>
+    <p>
+      주 15시간 문턱은 4주 평균으로 보오. 10시간·20시간·10시간·20시간처럼 주마다 다르면 4주 평균이 15시간 이상인지로 따지오. 연장근로는 소정근로시간이 아니니 주휴시간 계산에서 빼오. 주 40시간을 넘겨 일하기로 정한 경우에도 주휴수당은 8시간분이오.
+    </p>
+    <div class="note">
+      <h3>15시간 미만, 그리고 개근하지 않은 주</h3>
+      <p>4주 평균 1주 소정근로시간이 15시간 미만이면 법정 주휴수당이 없소. 15시간 이상이어도 그 주에 결근하면 그 주의 주휴수당은 없고, 다음 주에 개근하면 다시 생기오. 지각·조퇴의 개근 인정은 취업규칙과 근로계약에 따라 갈리니 회사에 확인하시오.</p>
+    </div>
+    <div class="note">
+      <h3>퇴사하는 마지막 주의 주휴수당</h3>
+      <p>실무에서는 퇴사하는 주에 주휴수당을 주지 않는 경우가 많소. 다만 마지막 주까지 소정근로일을 모두 채웠다면 지급을 요구할 근거가 있으니, 근무기록과 급여명세서를 챙겨 두고 관할 고용노동관서에 문의해 보시오.</p>
+    </div>
+  </section>
+
+  <section id="cases" class="wrap prose">
+    <h2>사례 — 시급과 시간이 만드는 차이</h2>
+    <p class="sec-note">모두 2027년 최저임금 10,700원을 기준으로 한 세전 금액이오.</p>
+    <div class="table-wrap">
+      <table>
+        <caption class="sr-only">시급·주휴수당 사례</caption>
+        <thead><tr><th scope="col">사례</th><th scope="col">주휴시간</th><th scope="col">주휴수당</th><th scope="col">주급 (주휴 포함)</th><th scope="col">월급 (주휴 포함)</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">편의점 주 15시간 · 시급 10,700원</th><td data-label="주휴시간">3시간</td><td data-label="주휴수당">32,100원</td><td data-label="주급">192,600원</td><td data-label="월급">836,740원</td></tr>
+          <tr><th scope="row">카페 주 20시간 · 시급 10,700원</th><td data-label="주휴시간">4시간</td><td data-label="주휴수당">42,800원</td><td data-label="주급">256,800원</td><td data-label="월급">1,116,010원</td></tr>
+          <tr><th scope="row">주 25시간 · 시급 12,000원</th><td data-label="주휴시간">5시간</td><td data-label="주휴수당">60,000원</td><td data-label="주급">360,000원</td><td data-label="월급">1,564,800원</td></tr>
+          <tr><th scope="row">주 40시간 · 시급 10,700원 (최저임금)</th><td data-label="주휴시간">8시간</td><td data-label="주휴수당">85,600원</td><td data-label="주급">513,600원</td><td data-label="월급">2,236,300원</td></tr>
+          <tr><th scope="row">주 40시간 · 시급 10,000원 (최저임금 미달)</th><td data-label="주휴시간">8시간</td><td data-label="주휴수당">80,000원</td><td data-label="주급">480,000원</td><td data-label="월급">2,090,000원 <span class="case-tag warn">월 146,300원 부족</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>
+      둘째 사례는 주 20시간이라 주휴시간이 4시간으로 줄지만, 시급 12,000원짜리 25시간 아르바이트(셋째 사례)는 주휴수당만 60,000원이오. 넷째 사례는 2027년 최저임금에 딱 맞는 주 40시간이고, 다섯째처럼 시급이 10,000원이면 시간당 700원, 월로 146,300원이 모자라오.
+    </p>
+    <h3>최저임금 미달 — 얼마가 모자라나 (2027년 · 주 40시간)</h3>
+    <div class="table-wrap">
+      <table>
+        <caption class="sr-only">2027년 최저임금 미달 시 부족액</caption>
+        <thead><tr><th scope="col">시급</th><th scope="col">시간당 부족</th><th scope="col">월 부족 (209시간)</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">10,699원</th><td data-label="시간당 부족">1원</td><td data-label="월 부족">209원</td></tr>
+          <tr><th scope="row">10,500원</th><td data-label="시간당 부족">200원</td><td data-label="월 부족">41,800원</td></tr>
+          <tr><th scope="row">10,320원 (2026년 최저임금)</th><td data-label="시간당 부족">380원</td><td data-label="월 부족">79,420원</td></tr>
+          <tr><th scope="row">10,000원</th><td data-label="시간당 부족">700원</td><td data-label="월 부족">146,300원</td></tr>
+          <tr><th scope="row">9,630원</th><td data-label="시간당 부족">1,070원</td><td data-label="월 부족">223,630원</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <h3>경계값</h3>
+    <div class="table-wrap">
+      <table>
+        <caption class="sr-only">주휴수당·최저임금 경계 사례</caption>
+        <thead><tr><th scope="col">조건</th><th scope="col">결과</th><th scope="col">이유</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">주 14.9시간</th><td data-label="결과">주휴수당 0원</td><td data-label="이유">15시간 미만 — 주휴 규정 적용 제외</td></tr>
+          <tr><th scope="row">주 15시간</th><td data-label="결과">3시간 · 32,100원</td><td data-label="이유">15시간 이상이면 딱 15시간도 발생</td></tr>
+          <tr><th scope="row">주 39.9시간</th><td data-label="결과">7.98시간 · 85,386원</td><td data-label="이유">소정근로시간에 비례</td></tr>
+          <tr><th scope="row">주 40시간</th><td data-label="결과">8시간 · 85,600원</td><td data-label="이유">주 40시간 이상은 8시간</td></tr>
+          <tr><th scope="row">주 45시간 입력</th><td data-label="결과">8시간 · 85,600원</td><td data-label="이유">소정근로는 40시간까지, 초과 5시간은 연장근로</td></tr>
+          <tr><th scope="row">시급 10,699원 (2027년)</th><td data-label="결과">1원 미달 · 월 209원 부족</td><td data-label="이유">최저임금 10,700원</td></tr>
+          <tr><th scope="row">시급 10,320원 (2027년 기준)</th><td data-label="결과">380원 미달 · 월 79,420원 부족</td><td data-label="이유">2026년에는 통과, 2027년에는 미달</td></tr>
+          <tr><th scope="row">시급 9,630원 (2027년 수습)</th><td data-label="결과">수습 기준 통과</td><td data-label="이유">최저임금 90% · 1년 이상 계약, 단순노무직 제외</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section id="faq" class="wrap prose">
+    <h2>자주 묻는 질문</h2>
+    <div class="faq">
+      <details>
+        <summary>주휴수당은 누가 받나요?</summary>
+        <p>근로기준법상 근로자로서 4주 평균 1주 소정근로시간이 15시간 이상이고, 그 주의 소정근로일을 개근하면 받소. 상시 5인 미만 사업장도 똑같이 적용되오.</p>
+      </details>
+      <details>
+        <summary>주 15시간 미만이면 주휴수당이 정말 없나요?</summary>
+        <p>네. 4주 동안을 평균해 1주 소정근로시간이 15시간 미만이면 근로기준법 제55조가 적용되지 않소(같은 법 제18조 제3항). 다만 한 주가 15시간 미만이어도 4주 평균이 15시간 이상이면 받을 수 있으니 주별 시간을 합쳐 4로 나눠 보시오.</p>
+      </details>
+      <details>
+        <summary>주휴수당에 연장근로 시간도 들어가나요?</summary>
+        <p>아니오. 소정근로시간만 봅니다. 주 40시간을 넘겨 일한 시간은 주휴시간 산정에서 빼오. 주 40시간을 넘겨 일하기로 정한 경우에도 주휴수당은 8시간분이오.</p>
+      </details>
+      <details>
+        <summary>2027년 최저임금은 얼마인가요?</summary>
+        <p>시간급 10,700원, 월 환산 2,236,300원(주 40시간·209시간 기준)이오. 2026년 10,320원·2,156,880원보다 380원(3.68%), 월 79,420원 올랐소. 2027년 1월 1일부터 12월 31일까지 모든 사업장에 같은 금액이 적용되오.</p>
+      </details>
+      <details>
+        <summary>최저임금에 주휴수당이 포함되나요?</summary>
+        <p>법정 주휴수당은 최저임금에 산입되는 임금이고, 월 환산 기준시간 209시간에도 주휴 8시간이 들어 있소. 그래서 최저임금 월 환산액 2,236,300원에는 주휴수당 몫이 포함돼 있소. 시급제라면 계약 시급이 10,700원 이상이어야 하고, 주휴수당은 그와 별도로 붙어 지급되어야 하오.</p>
+      </details>
+      <details>
+        <summary>수습 기간에는 최저임금을 덜 줘도 되나요?</summary>
+        <p>1년 이상의 기간을 정해 근로계약을 맺고 수습을 시작한 날부터 3개월 이내인 사람은 최저임금의 90%(2027년 9,630원)까지 감액할 수 있소(최저임금법 제5조). 단순노무업무 직종은 수습이어도 최저임금 100%를 지급해야 하오.</p>
+      </details>
+      <details>
+        <summary>월급제인데 주휴수당이 따로 있나요?</summary>
+        <p>월급에 주휴수당이 포함되어 있는 경우가 많소. 월급을 209시간으로 나눈 금액이 시급이 되어 최저임금 이상인지 보면 되오. 이 계산기에 월급을 넣으면 시급과 최저임금 충족 여부를 바로 보여 주오.</p>
+      </details>
+      <details>
+        <summary>퇴사하는 주에도 주휴수당을 받나요?</summary>
+        <p>실무에서는 퇴사하는 주에 주휴수당을 주지 않는 경우가 많소. 다만 마지막 주까지 소정근로일을 모두 채웠다면 지급을 요구할 근거가 있으니, 근무기록과 급여명세서를 남겨 두고 관할 고용노동관서에 문의해 보시오.</p>
+      </details>
+      <details>
+        <summary>시급을 월급으로 바꿀 때 왜 209시간을 곱하나요?</summary>
+        <p>(주 40시간 + 주휴 8시간) × 365일 ÷ 7일 ÷ 12개월 = 208.57시간이라, 최저임금 고시와 실무에서는 209시간으로 잡소. 주 40시간 미만은 (주 소정근로 + 주휴시간) × 4.345주로 계산하면 되오.</p>
+      </details>
+    </div>
+  </section>
+
+  <section id="words" class="wrap prose">
+    <h2>용어 설명</h2>
+    <dl class="terms">
+      <dt>소정근로시간</dt>
+      <dd>근로계약에서 일하기로 정한 근로시간. 연장근로나 실제 근무시간과 다르오.</dd>
+      <dt>주휴수당</dt>
+      <dd>주휴일(유급휴일)에 받는 하루치 임금. 15시간 이상·개근이면 생기오.</dd>
+      <dt>주휴시간</dt>
+      <dd>주휴수당을 계산하는 시간. 1주 소정근로시간 ÷ 40 × 8이고, 주 40시간 이상은 8시간이오.</dd>
+      <dt>209시간</dt>
+      <dd>주 40시간 근로자의 월 소정근로시간. (40 + 주휴 8) × 365 ÷ 7 ÷ 12 = 208.57시간을 고시처럼 반올림한 값이오.</dd>
+      <dt>4주 평균</dt>
+      <dd>주마다 근로시간이 다를 때 4주 동안의 소정근로시간을 합쳐 4로 나눈 시간. 15시간 기준을 판정할 때 쓰오.</dd>
+      <dt>개근</dt>
+      <dd>그 주의 소정근로일을 모두 출근한 것. 결근한 주에는 주휴수당이 없소.</dd>
+      <dt>수습 감액</dt>
+      <dd>1년 이상 계약으로 수습 시작일부터 3개월 이내인 근로자에게 최저임금의 90%까지 감액할 수 있는 제도(단순노무직 제외).</dd>
+    </dl>
+  </section>
+
+  <section class="wrap prose sources">
+    <h2>참고한 자료</h2>
+    <ul>
+      <li>최저임금위원회 — 2027년 적용 최저임금 고시(고용노동부 고시 제2026-60호, 2026. 8. 5.): 시간급 10,700원, 월 환산 2,236,300원(209시간 기준), 2027. 1. 1.~12. 31.</li>
+      <li>최저임금위원회 — 2026년 적용 최저임금 고시(고용노동부 고시 제2025-47호, 2025. 8. 5.): 시간급 10,320원, 월 환산 2,156,880원</li>
+      <li>국가법령정보센터 — 근로기준법 제55조(유급휴일), 제18조 제3항(15시간 미만), 같은 법 시행령 제30조(휴일), 제9조·별표 2(단시간 근로자)</li>
+      <li>국가법령정보센터 — 최저임금법 제5조(수습 감액), 제6조(최저임금의 효력·산입 범위), 같은 법 시행령 제5조(임금의 환산)</li>
+      <li>고용노동부 노동포털 — 최저임금제도 안내(2026년 일급 82,560원, 수습 3개월 90% 감액), 최저임금제도 업무처리지침(최저임금 적용기준 시간 수)</li>
+      <li>토스뱅크 — 주휴수당 조건·계산법(2027 최저임금 기준, 2026. 12. 3.) — 2차 확인</li>
+    </ul>
+    <div class="note">
+      <h3>참고용 모의계산입니다</h3>
+      <p>이 화면의 결과는 2026년 12월 19일 기준 법령·고시로 계산한 참고용 모의계산이오. 실제 급여는 근로계약·취업규칙·소정근로시간·수습 여부·상여금 등에 따라 달라질 수 있으니, 다툼이 있으면 관할 고용노동관서나 노무사에게 확인하시오. 입력값은 브라우저 밖으로 전송·저장되지 않소.</p>
+    </div>
+    <p class="small-note">기준일 2026년 12월 19일. 모든 금액은 세전 기준이오.</p>
+  </section>
+
+  <section class="wrap prose">
+    <h2>다른 계산기</h2>
+    <div class="tool-grid">
+      <a class="tool-card" href="../salary/">
+        <strong>월급·이직 비교</strong>
+        <span>2026 vs 2027 실수령과 이직 제안 비교</span>
+      </a>
+      <a class="tool-card" href="../annual-leave/">
+        <strong>연차수당 계산기</strong>
+        <span>발생 연차일수와 미사용 수당 환산</span>
+      </a>
+      <a class="tool-card" href="../severance/">
+        <strong>퇴직금 계산기</strong>
+        <span>법정 퇴직금과 퇴직소득세를 뺀 세후 실수령</span>
+      </a>
+      <a class="tool-card" href="../unemployment/">
+        <strong>실업급여 계산기</strong>
+        <span>1일 구직급여와 받는 일수, 총액</span>
+      </a>
+    </div>
+  </section>
+</main>
+
+<footer class="site-foot">
+  <div class="wrap">
+    <p class="foot-note"><strong>명세</strong> · 모든 계산은 브라우저 안에서만 처리되오. 입력값은 저장·전송되지 않소. · <a href="../privacy/">개인정보처리방침</a></p>
+    <p class="foot-links"><a href="../">연말정산 계산기</a><span>·</span><a href="../salary/">월급·이직 비교</a><span>·</span><a href="../health/">건보료·피부양자</a><span>·</span><a href="../retire/">퇴직 정산 모음</a><span>·</span><a href="../about/">명세 소개</a><span>·</span>최근 업데이트 2026. 12. 19.</p>
+  </div>
+</footer>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "name": "시급·주휴수당·최저임금 계산기",
+      "url": "https://myeongse.kr/hourly/",
+      "publisher": { "@type": "Organization", "name": "명세", "url": "https://myeongse.kr/" },
+      "author": { "@type": "Organization", "name": "명세" },
+      "applicationCategory": "FinanceApplication",
+      "operatingSystem": "All",
+      "inLanguage": "ko-KR",
+      "dateModified": "2026-12-19",
+      "description": "시급을 일급·주급(주휴수당 포함)·월급·연봉으로 양방향 환산하고, 주 15시간·개근 주휴수당 판정과 2027년 최저임금 미달 차액을 계산합니다.",
+      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" },
+      "featureList": [
+        "시급·일급·주급·월급·연봉 양방향 환산",
+        "2027년 최저임금 10,700원·월 2,236,300원 기준",
+        "주 15시간·개근 주휴수당 자동 판정과 단계별 계산식",
+        "최저임금 미달 차액 표시",
+        "수습 3개월 90% 기준 대조"
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "명세", "item": "https://myeongse.kr/" },
+        { "@type": "ListItem", "position": 2, "name": "시급·주휴수당 계산기", "item": "https://myeongse.kr/hourly/" }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        { "@type": "Question", "name": "주휴수당은 누가 받나요?", "acceptedAnswer": { "@type": "Answer", "text": "근로기준법상 근로자로서 4주 평균 1주 소정근로시간이 15시간 이상이고 그 주의 소정근로일을 개근하면 받습니다. 상시 5인 미만 사업장도 적용됩니다." } },
+        { "@type": "Question", "name": "주 15시간 미만이면 주휴수당이 정말 없나요?", "acceptedAnswer": { "@type": "Answer", "text": "4주 동안을 평균해 1주 소정근로시간이 15시간 미만이면 근로기준법 제55조가 적용되지 않습니다. 다만 한 주가 15시간 미만이어도 4주 평균이 15시간 이상이면 받을 수 있습니다." } },
+        { "@type": "Question", "name": "주휴수당에 연장근로 시간도 들어가나요?", "acceptedAnswer": { "@type": "Answer", "text": "소정근로시간만 봅니다. 주 40시간을 넘겨 일한 시간은 주휴시간 산정에서 빼며, 주 40시간을 넘겨 일하기로 정한 경우에도 주휴수당은 8시간분입니다." } },
+        { "@type": "Question", "name": "2027년 최저임금은 얼마인가요?", "acceptedAnswer": { "@type": "Answer", "text": "시간급 10,700원, 월 환산 2,236,300원(주 40시간·209시간 기준)입니다. 2026년 10,320원·2,156,880원보다 380원(3.68%) 올랐고 2027년 1월 1일부터 12월 31일까지 모든 사업장에 적용됩니다." } },
+        { "@type": "Question", "name": "최저임금에 주휴수당이 포함되나요?", "acceptedAnswer": { "@type": "Answer", "text": "법정 주휴수당은 최저임금에 산입되는 임금이고 월 환산 기준시간 209시간에도 주휴 8시간이 포함됩니다. 시급제라면 계약 시급이 10,700원 이상이어야 하고 주휴수당은 그와 별도로 지급되어야 합니다." } },
+        { "@type": "Question", "name": "수습 기간에는 최저임금을 덜 줘도 되나요?", "acceptedAnswer": { "@type": "Answer", "text": "1년 이상의 기간을 정해 근로계약을 맺고 수습을 시작한 날부터 3개월 이내인 사람은 최저임금의 90%(2027년 9,630원)까지 감액할 수 있습니다. 단순노무업무 직종은 수습이어도 100%를 지급해야 합니다." } },
+        { "@type": "Question", "name": "월급제인데 주휴수당이 따로 있나요?", "acceptedAnswer": { "@type": "Answer", "text": "월급에 주휴수당이 포함된 경우가 많습니다. 월급을 209시간으로 나눈 시급이 최저임금 이상인지 확인하면 됩니다." } },
+        { "@type": "Question", "name": "퇴사하는 주에도 주휴수당을 받나요?", "acceptedAnswer": { "@type": "Answer", "text": "실무에서는 퇴사하는 주에 주휴수당을 주지 않는 경우가 많습니다. 마지막 주까지 소정근로일을 모두 채웠다면 지급을 요구할 근거가 있으니 근무기록과 급여명세서를 남겨 두고 관할 고용노동관서에 문의하는 것이 좋습니다." } },
+        { "@type": "Question", "name": "시급을 월급으로 바꿀 때 왜 209시간을 곱하나요?", "acceptedAnswer": { "@type": "Answer", "text": "(주 40시간 + 주휴 8시간) × 365일 ÷ 7일 ÷ 12개월 = 208.57시간이라 최저임금 고시와 실무에서는 209시간으로 잡습니다. 주 40시간 미만은 (주 소정근로 + 주휴시간) × 4.345주로 계산합니다." } }
+      ]
+    }
+  ]
+}
+</script>
+<script src="calc.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

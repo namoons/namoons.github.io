@@ -1,0 +1,107 @@
+/* 시급·주휴수당·최저임금 계산기 전용 스타일 (공통 스타일은 ../styles.css) */
+
+.bk-list { margin-top: 2px; }
+
+/* ---------- 1차 입력 + 큰 버튼 ---------- */
+.calc-primary {
+  display: flex; align-items: center; justify-content: center; gap: 8px;
+  width: 100%; margin-top: 14px; padding: 15px 18px; border: 0; border-radius: 5px;
+  background: linear-gradient(180deg, #a63228, #8f271f); color: #fdf3dc;
+  font: inherit; font-size: 16px; font-weight: 700; letter-spacing: .01em;
+  font-family: var(--serif); cursor: pointer;
+  box-shadow: 0 3px 0 #6f1d17, 0 8px 18px rgba(111, 29, 23, .18);
+}
+.calc-primary:hover { background: linear-gradient(180deg, #b03a2f, #982b22); }
+.calc-primary:active { transform: translateY(2px); box-shadow: 0 1px 0 #6f1d17; }
+.calc-primary__arrow { font-size: 15px; opacity: .85; }
+
+/* ---------- 기준 칸 고르기 (시급·일급·주급·월급·연봉) ---------- */
+.hw-tabs { display: flex; width: 100%; gap: 5px; margin-bottom: 14px; padding: 0; }
+.hw-tabs .mode-tab {
+  flex: 1 1 0; min-width: 0; padding: 9px 6px; text-align: center; white-space: nowrap;
+}
+.hw-tabs .mode-tab .mt-sub { display: block; font-size: 11px; font-weight: 500; opacity: .72; margin-top: 1px; }
+@media (max-width: 400px) {
+  .hw-tabs .mode-tab { padding: 8px 3px; font-size: 13.5px; }
+  .hw-tabs .mode-tab .mt-sub { display: none; }
+}
+
+/* ---------- 접힌 추가 입력(점진적 공개) ---------- */
+.more-inputs {
+  margin-top: 12px; border: 1px solid #d8c6a0; border-radius: 4px; background: #f9f2e1;
+}
+.more-inputs > summary {
+  display: flex; align-items: center; justify-content: space-between; gap: 10px;
+  padding: 13px 15px; cursor: pointer; list-style: none;
+  font-size: 14px; font-weight: 700; color: #5b4a33;
+}
+.more-inputs > summary::-webkit-details-marker { display: none; }
+.more-inputs > summary::after {
+  content: "＋"; font-size: 15px; color: #9b2920; border: 1px solid #d8c6a0;
+  border-radius: 3px; width: 22px; height: 22px; display: grid; place-items: center; flex: 0 0 auto;
+}
+.more-inputs[open] > summary::after { content: "－"; }
+.more-inputs > summary .mi-sub { display: block; margin-top: 3px; font-size: 12.5px; font-weight: 500; color: #8a7550; }
+.more-inputs__body { padding: 0 15px 15px; border-top: 1px solid #e7d9bc; }
+.more-inputs__body .card-help { margin-top: 12px; }
+.more-inputs__body .check { margin-top: 11px; }
+
+/* ---------- 결과 안의 근거 접기 ---------- */
+.more-detail { margin-top: 12px; border-top: 1px solid #eadfc6; }
+.more-detail > summary {
+  display: flex; align-items: baseline; justify-content: space-between; gap: 10px;
+  padding: 11px 0 9px; cursor: pointer; list-style: none;
+  font-size: 13px; font-weight: 700; color: #5b4a33;
+}
+.more-detail > summary::-webkit-details-marker { display: none; }
+.more-detail > summary::after { content: "▾"; font-size: 11px; color: #a08a63; }
+.more-detail[open] > summary::after { content: "▴"; }
+.more-detail > summary span:last-child { font-size: 12px; font-weight: 500; color: #8a7550; }
+
+.result-links { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+.result-links a { text-decoration: none; display: inline-block; }
+
+/* ---------- 최저임금 판정 띠 ---------- */
+.mw-check {
+  margin-top: 12px; padding: 11px 13px; border-radius: 4px; border: 1px solid #d6c39c;
+  background: #f9f2e1; font-size: 13.5px; line-height: 1.6; color: #3d3325;
+}
+.mw-check strong { display: block; font-family: var(--serif); font-size: 14.5px; font-weight: 800; letter-spacing: .01em; }
+.mw-check span { display: block; margin-top: 2px; }
+.mw-check.ok { background: #eaeeda; border-color: #c4cba6; color: #2f5c44; }
+.mw-check.ok strong { color: #24503a; }
+.mw-check.bad { background: #f6e2da; border-color: #dcbcb2; color: #7c2a22; }
+.mw-check.bad strong { color: #8b241b; }
+.mw-check.warn { background: #f7ecd0; border-color: #dcb97a; color: #7a4f0c; }
+.mw-check.warn strong { color: #6f4509; }
+
+/* ---------- 결과 안 계산 단계 ---------- */
+.hw-steps { margin: 8px 0 2px; gap: 8px; }
+.hw-steps li { padding: 9px 12px 9px 40px; border-radius: 4px; font-size: 13.5px; line-height: 1.65; }
+.hw-steps li::before { left: 10px; top: 8px; width: 21px; height: 21px; font-size: 11.5px; }
+.hw-steps li b { color: #211a13; font-variant-numeric: tabular-nums; }
+
+/* ---------- 계산 기준 표의 단계 표시 ---------- */
+.formula {
+  margin: 14px 0; padding: 14px 16px; border-left: 3px solid #b39d75; background: #fbf6e8;
+  font-size: 14px; line-height: 1.75; color: #3a3026;
+}
+.formula b { font-variant-numeric: tabular-nums; }
+
+/* ---------- 용어 설명 ---------- */
+.terms { margin: 14px 0 0; }
+.terms dt {
+  margin-top: 13px; font-size: 14.5px; font-weight: 700; color: #3a3026;
+  font-family: var(--serif); letter-spacing: .01em;
+}
+.terms dt:first-child { margin-top: 0; }
+.terms dd { margin: 4px 0 0; font-size: 14.5px; line-height: 1.8; color: #463c30; }
+
+/* ---------- 작은 화면 ---------- */
+@media (max-width: 560px) {
+  .result-big { font-size: 30px; }
+  .calc-primary { padding: 14px 16px; font-size: 15.5px; }
+  .more-inputs > summary { padding: 12px 13px; font-size: 13.5px; }
+  .more-inputs__body { padding: 0 13px 13px; }
+  .hw-steps li { font-size: 13px; }
+}
