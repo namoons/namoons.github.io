@@ -267,7 +267,8 @@ def main() -> int:
         tbl = page.evaluate("""() => Array.from(document.querySelectorAll('#minwage table:nth-of-type(1) tbody tr')).map(tr => tr.innerText)""")
         ok("최저임금 표 2027 2,236,300", any("10,700" in r and "2,236,300" in r for r in tbl), str(tbl)[:160])
 
-        # 17) 데스크톱 1280·1120 레이아웃(탭 한 줄·가로 넘침 없음)
+        # 17) 데스크톱 1280·1120 레이아웃 — 2026-12-19 고정 2줄 헤더(윗줄 브랜드·길잡이 / 아랫줄 탭) 기준
+        #     · 탭 7개는 한 줄에 모두 같은 높이, 헤더·문서 가로 넘침 없음
         page.set_viewport_size({"width": 1280, "height": 900})
         page.wait_for_timeout(250)
         page.evaluate("() => document.querySelector('#moreInputs').open = true")
@@ -276,7 +277,7 @@ def main() -> int:
             headH: document.querySelector('.head-inner').getBoundingClientRect().height,
             tabsRight: Math.round(document.querySelector('.calc-switch').getBoundingClientRect().right),
             navRight: Math.round(document.querySelector('.head-about').getBoundingClientRect().right)})""")
-        ok("데스크톱 1280 헤더 넘침 없음", hd["sw"] <= hd["iw"] + 1 and hd["navRight"] <= hd["iw"], json.dumps(hd))
+        ok("데스크톱 1280 헤더 넘침 없음", hd["sw"] <= hd["iw"] + 1 and hd["navRight"] <= hd["iw"] and hd["headH"] <= 100, json.dumps(hd))
         page.screenshot(path=str(SHOTS / "hourly-desktop.png"), full_page=False)
 
         page.set_viewport_size({"width": 1120, "height": 900})
@@ -284,8 +285,12 @@ def main() -> int:
         hd2 = page.evaluate("""() => ({sw: document.documentElement.scrollWidth, iw: window.innerWidth,
             headH: Math.round(document.querySelector('.head-inner').getBoundingClientRect().height),
             navRight: Math.round(document.querySelector('.head-about').getBoundingClientRect().right),
+            topBottom: Math.round(document.querySelector('.head-top').getBoundingClientRect().bottom),
+            csTop: Math.round(document.querySelector('.calc-switch').getBoundingClientRect().top),
             tabs: Array.from(document.querySelectorAll('.calc-switch .calc-tab')).map(a => Math.round(a.getBoundingClientRect().height))})""")
-        ok("1120 헤더 한 줄·넘침 없음", hd2["sw"] <= hd2["iw"] + 1 and hd2["headH"] <= 70, json.dumps(hd2))
+        ok("1120 고정 2줄 헤더·탭 한 줄·넘침 없음",
+           hd2["sw"] <= hd2["iw"] + 1 and hd2["headH"] <= 100 and hd2["csTop"] >= hd2["topBottom"] - 1
+           and len(hd2["tabs"]) == 7 and len(set(hd2["tabs"])) == 1 and hd2["tabs"][0] <= 48, json.dumps(hd2))
         page.screenshot(path=str(SHOTS / "hourly-desktop-1120.png"), full_page=False)
 
         # 18) 사이트 전체 배선 확인 — 9개 기존 페이지에 시급 탭·바닥 링크가 있고 헤더가 넘치지 않는다
@@ -310,7 +315,7 @@ def main() -> int:
             }""")
             ok(f"배선 {rel}: 시급 탭·바닥 링크", info["hourlyHref"] is not None and info["foot"] and info["tabs"] == 7,
                str({k: info[k] for k in ('tabs', 'hourlyHref', 'foot')}))
-            ok(f"배선 {rel}: 1280 헤더 넘침 없음", info["sw"] <= info["iw"] + 1 and info["aboutRight"] <= info["iw"] and info["headH"] <= 70,
+            ok(f"배선 {rel}: 1280 헤더 넘침 없음", info["sw"] <= info["iw"] + 1 and info["aboutRight"] <= info["iw"] and info["headH"] <= 100,
                str({k: info[k] for k in ('sw', 'iw', 'aboutRight', 'headH')}))
             pg.set_viewport_size({"width": 390, "height": 844})
             pg.wait_for_timeout(150)
