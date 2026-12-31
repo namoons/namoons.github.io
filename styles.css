@@ -2386,3 +2386,7 @@ section[id], #results { scroll-margin-top: calc(var(--head-h) + var(--toc-h) + 1
   .mood-quote { font-size: 14.5px; line-height: 1.45; }
   .mood-tag { font-size: 12px; }
 }
+
+/* 상단 우측 '가이드'·'명세 소개' 두 링크 — 모바일에서도 나란히 오른쪽에 붙도록(2026-12-31) */
+.head-top .head-about + .head-about { margin-left: 0; }
+
