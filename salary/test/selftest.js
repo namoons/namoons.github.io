@@ -32,13 +32,16 @@
   check("2027 국민연금 월 300만", 150000, i27.monthly.np);
   check("2027 건강보험 월 300만", 107850, i27.monthly.hi);
   check("2027 장기요양 월 300만", 14991, i27.monthly.ltc);
-  check("2027 고용보험 월 300만", 27000, i27.monthly.ei);
+  check("2027 고용보험 요율 1.0% 확정", 0.010, C.RATES[2027].ei);
+  check("2026 고용보험 요율 0.9% 유지", 0.009, C.RATES[2026].ei);
+  check("2027 고용보험 월 300만", 30000, i27.monthly.ei);
   checkClose("2027 장기요양 소득 대비 0.9994%", 0.009994, C.RATES[2027].hi * 2 * C.RATES[2027].ltcRatio, 0.000001);
   check("2027 장기요양 요율(건보 대비)", 0.139, C.RATES[2027].ltcRatio);
 
   var i26 = SalCalc.socialInsurance(3000000, 2026);
   check("2026 장기요양 월 300만", 14171, i26.monthly.ltc);
   check("2026 국민연금 월 300만", 142500, i26.monthly.np);
+  check("2026 고용보험 월 300만(0.9%)", 27000, i26.monthly.ei);
 
   var cap27 = SalCalc.socialInsurance(9000000, 2027);
   check("2027 국민연금 상한 적용", 329500, cap27.monthly.np);
@@ -54,25 +57,25 @@
   /* 3. 실수령액 기준 케이스 */
   var c5000 = SalCalc.compareYears({ annualSalary: 50000000, monthlyNonTaxable: 200000, dependents: 2, children: 1 });
   check("2026 월 실수령(5,000만)", 3617893, c5000.y2026.monthly.net);
-  check("2027 월 실수령(5,000만)", 3608707, c5000.y2027.monthly.net);
-  check("월 차이(5,000만)", -9186, c5000.diff.monthlyNet);
-  check("연 차이(5,000만)", -110230, c5000.diff.annualNet);
+  check("2027 월 실수령(5,000만)", 3605395, c5000.y2027.monthly.net);
+  check("월 차이(5,000만)", -12498, c5000.diff.monthlyNet);
+  check("연 차이(5,000만)", -149980, c5000.diff.annualNet);
   checkClose("연 실수령 = 월×12", c5000.y2027.annual.net, c5000.y2027.monthly.net * 12, 12);
 
   var c3000 = SalCalc.compareYears({ annualSalary: 30000000, monthlyNonTaxable: 200000, dependents: 2, children: 1 });
   check("2026 월 실수령(3,000만)", 2276501, c3000.y2026.monthly.net);
-  check("2027 월 실수령(3,000만)", 2270122, c3000.y2027.monthly.net);
+  check("2027 월 실수령(3,000만)", 2267822, c3000.y2027.monthly.net);
   check("3,000만 소득세 0(2027)", 0, c3000.y2027.monthly.incomeTax);
 
   var c8000 = SalCalc.compareYears({ annualSalary: 80000000, monthlyNonTaxable: 200000, dependents: 3, children: 2 });
   check("2026 월 실수령(8,000만·4인)", 5554774, c8000.y2026.monthly.net);
-  check("2027 월 실수령(8,000만·4인)", 5539884, c8000.y2027.monthly.net);
+  check("2027 월 실수령(8,000만·4인)", 5535124, c8000.y2027.monthly.net);
 
   var c1eok = SalCalc.compareYears({ annualSalary: 100000000, monthlyNonTaxable: 200000, dependents: 2, children: 1 });
   check("2026 월 실수령(1억)", 6679850, c1eok.y2026.monthly.net);
-  check("2027 월 실수령(1억)", 6662244, c1eok.y2027.monthly.net);
-  check("1억 월 차이", -17606, c1eok.diff.monthlyNet);
-  check("1억 연 차이", -211279, c1eok.diff.annualNet);
+  check("2027 월 실수령(1억)", 6656257, c1eok.y2027.monthly.net);
+  check("1억 월 차이", -23593, c1eok.diff.monthlyNet);
+  check("1억 연 차이", -283119, c1eok.diff.annualNet);
 
   /* 4. 2027이 항상 2026보다 적은지 (같은 조건) */
   var allLower = true;
@@ -89,12 +92,11 @@
     (c5000.y2027.monthly.incomeTax - c5000.y2026.monthly.incomeTax) +
     (c5000.y2027.monthly.localTax - c5000.y2026.monthly.localTax));
 
-  /* 6. 고용보험 개정안 반영 */
+  /* 6. 고용보험 1.0% 확정 — 종전 개정안 플래그와 무관하게 2027년은 1.0% */
   var reform = SalCalc.compareYears({ annualSalary: 50000000, monthlyNonTaxable: 200000, dependents: 2, children: 1, ei2027Reform: true });
-  check("개정안 반영 시 고용보험 월액", 39667, reform.y2027.monthly.ei);
-  check("개정안 반영 시 실수령 3~4천원 감소", true,
-    (c5000.y2027.monthly.net - reform.y2027.monthly.net) > 3000 &&
-    (c5000.y2027.monthly.net - reform.y2027.monthly.net) < 4000);
+  check("2027 고용보험 월액(5,000만)", 39667, c5000.y2027.monthly.ei);
+  check("종전 개정안 플래그는 결과를 바꾸지 않는다", c5000.y2027.monthly.net, reform.y2027.monthly.net);
+  check("2027 4대보험 월액(5,000만)", 400421, c5000.y2027.monthly.insurance);
 
   /* 7. 입력 가드 */
   var capNon = SalCalc.normalizePerson({ annualSalary: 50000000, monthlyNonTaxable: 900000 });
@@ -134,8 +136,8 @@
     offer: { annualSalary: 58000000, monthlyNonTaxable: 200000, incentive: 0 },
     dependents: 2, children: 1
   });
-  check("이직 5,000→5,800 월 세후 차액", 506531, o.diff.monthlyNet);
-  check("이직 5,000→5,800 연 세후 차액", 6078357, o.diff.annualNet);
+  check("이직 5,000→5,800 월 세후 차액", 505973, o.diff.monthlyNet);
+  check("이직 5,000→5,800 연 세후 차액", 6071675, o.diff.annualNet);
   check("명목 인상률 16%", 0.16, o.diff.nominalRaise);
   checkClose("실질 인상률 14.0%", 0.1400, o.diff.realRaise, 0.001);
   check("퇴직금 1년분(5,000만)", 4166666, o.severance.current);
@@ -147,7 +149,7 @@
     dependents: 2, children: 1
   });
   check("인센티브 포함 총보상(6,500만)", 65000000, o2.offerTotal);
-  check("인센티브 포함 2027 월 실수령", 4558450, o2.offer.monthly.net);
+  check("인센티브 포함 2027 월 실수령", 4554094, o2.offer.monthly.net);
   check("인센티브 포함 퇴직금 1년분", 5416666, o2.severance.offer);
 
   var same = SalCalc.compareOffer({
@@ -166,7 +168,7 @@
   /* 12. 월 소득세 합리성 */
   var t5 = SalCalc.computePerson({ annualSalary: 50000000, monthlyNonTaxable: 200000, dependents: 2, children: 1 }, 2027);
   check("5,000만 한계세율 15%", 0.15, t5.tax.margin);
-  check("5,000만 2027 월 소득세", 146823, t5.monthly.incomeTax);
+  check("5,000만 2027 월 소득세", 146228, t5.monthly.incomeTax);
   check("공제율 13%대", true, t5.effectiveRate > 0.13 && t5.effectiveRate < 0.14);
 
 

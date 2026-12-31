@@ -1,6 +1,8 @@
 /*!
  * 2027 월급 실수령액 · 이직 연봉 비교 계산 엔진
- * 기준: 2026년 / 2027년 1월 시행 요율 (2026년 11월 21일 확인)
+ * 기준: 2026년 / 2027년 1월 시행 요율 (2026년 12월 31일 확인)
+ *  - 고용보험 실업급여 2.0%(근로자 1.0%): 고용산재보험료징수법 시행령(대통령령 제37053호,
+ *    2026. 12. 31. 공포, 2027. 1. 1. 시행)으로 확정
  * 의존성 없음. 브라우저(window.SalCalc)와 자체 검증 페이지에서 함께 씁니다.
  */
 (function (root, factory) {
@@ -46,11 +48,12 @@
         npCapH2: 6590000,          // 2027.7분부터는 미고시 → 6,590,000원 가정
         hi: 0.03595,               // 건강보험 7.19% 동결
         ltcRatio: 0.1390,          // 장기요양 = 건강보험료 × 13.90% (소득 대비 0.9994%)
-        ei: 0.009                  // 현행 법령. 개정안 반영 시 1.0%
+        ei: 0.010                  // 고용보험 실업급여 근로자 1.0% (시행령 제37053호, 2027.1.1. 시행)
       }
     },
 
-    EI_REFORM_2027: 0.010          // 고용보험 개정안(근로자 1.0%) — 2026.11 기준 미확정
+    /* 종전 개정안 체크박스 호환용 — 이제 2027년 기본값과 같은 1.0% */
+    EI_REFORM_2027: 0.010
   };
 
   var TAX_BRACKETS = [
@@ -242,7 +245,7 @@
     var annualTaxable = Math.max(0, annualGross - annualNonTaxable);
     var monthlyTaxable = Math.max(0, monthlyGross - p.monthlyNonTaxable);
 
-    var eiRate = (year === 2027 && p.ei2027Reform) ? C.EI_REFORM_2027 : rates.ei;
+    var eiRate = rates.ei;
     var ins = socialInsurance(monthlyTaxable, year, eiRate);
 
     /* 소득세: 근로소득공제 → 인적공제 → 연금보험료공제 → (건강·고용보험료 특별소득공제) */

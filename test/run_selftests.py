@@ -46,5 +46,5 @@ if __name__ == "__main__":
         for r in d["rows"]:
             if not (r.get("ok") if "ok" in r else r.get("pass")):
                 total_fail += 1
-                print(f"  FAIL #{r['name']} | 기대 {r['expected']} | 계산 {r['actual']} | {r['note']}")
+                print(f"  FAIL #{r['name']} | 기대 {r['expected']} | 계산 {r['actual']} | {r.get('note', '')}")
     sys.exit(1 if total_fail else 0)

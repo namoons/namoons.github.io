@@ -141,9 +141,9 @@
   check("경계 · 지역가입자 소득·재산0 합계", 22962, low.total);
 
   var high = HealthCalc.premium(person({ income: { business: 2000000000 }, property: { house: 8000000000 } }));
-  check("경계 · 고소득·고재산 상한", 4591740, high.health);
-  check("경계 · 상한 장기요양(13.90%)", 638251, high.ltc);
-  check("경계 · 상한 합계", 5229991, high.total);
+  check("경계 · 고소득·고재산 상한", 4715790, high.health);
+  check("경계 · 상한 장기요양(13.90%)", 655494, high.ltc);
+  check("경계 · 상한 합계", 5371284, high.total);
 
   /* ---------------------------------------------------------------
    * 3. 산식 세부

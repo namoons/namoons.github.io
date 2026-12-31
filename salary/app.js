@@ -102,8 +102,7 @@
       preschoolChildren: numOf("preschoolA"),
       dependents: numOf("dependentsA"),
       children: numOf("childrenA"),
-      creditChildren: numOf("creditChildrenA"),
-      ei2027Reform: $("eiReformA").checked
+      creditChildren: numOf("creditChildrenA")
     };
   }
 
@@ -123,8 +122,7 @@
       preschoolChildren: numOf("preschoolB"),
       dependents: numOf("dependentsB"),
       children: numOf("childrenB"),
-      creditChildren: numOf("creditChildrenB"),
-      ei2027Reform: $("eiReformB").checked
+      creditChildren: numOf("creditChildrenB")
     };
   }
 
@@ -419,8 +417,8 @@
       taxDetail(b, "2027년") +
       taxDetail(a, "2026년") +
       '<p class="small-note">월 소득세는 연말정산 기준 세액을 12로 나눈 예상치이오. 2027년 국민연금 기준소득월액 상한은 6,590,000원(2027년 6월분까지 확정)으로 계산했고, ' +
-      "7월분부터의 상한은 아직 고시 전이라 같은 금액을 가정했소. 고용보험은 현행 0.9% 기준이며, " +
-      "개정안(근로자 1.0%)을 켜면 반영되오.</p>" +
+      "7월분부터의 상한은 아직 고시 전이라 같은 금액을 가정했소. 고용보험은 2027년 1월 1일 시행 시행령에 따라 " +
+      "실업급여 2.0%의 근로자 몫 1.0%를 반영했소.</p>" +
       "</div>";
   }
 
@@ -638,7 +636,7 @@
       var el = $(id);
       if (el) el.value = "0";
     });
-    ["sevIncludedA", "eiReformA", "curSevIncluded", "offSevIncluded", "eiReformB"].forEach(function (id) {
+    ["sevIncludedA", "curSevIncluded", "offSevIncluded"].forEach(function (id) {
       if ($(id)) $(id).checked = false;
     });
   }
